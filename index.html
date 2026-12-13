@@ -1,0 +1,1785 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Seeing the Invisible · Grade 10 Science</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#19192d;--muted:#5c6074;--purple:#6241dc;--line:#e4e4ef;--light:#f1edff;--paper:#fcfcff}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.48 "Segoe UI",system-ui,sans-serif}
+button,input{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:white;border:1px solid var(--line);border-radius:12px;font-size:14px;font-weight:600;line-height:1.2;padding:10px 15px;transition:background .15s,box-shadow .15s,transform .15s}
+button:hover{background:#f5f3ff;box-shadow:0 2px 6px #3024570d}
+button:active{transform:scale(.97)}
+:focus-visible{outline:3px solid #926cff;outline-offset:3px}
+svg{flex:none;width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.defs{width:0;height:0;position:absolute}
+h1,h2,h3,p{margin:0}
+header{background:white;border-bottom:1px solid var(--line)}
+.wrap{width:min(1120px,92%);margin:auto}
+.bar,.brand,.actions,.row,.tools,.pill,.eyebrow,.legend,.task,.steps,.kinetic{display:flex;align-items:center}
+.bar,.row,.tools{justify-content:space-between}
+.bar{height:76px}
+.brand{font-weight:750;letter-spacing:-.75px;font-size:21px;gap:10px}
+.brand svg{width:43px;height:43px}
+.actions{gap:12px}
+.actions svg{width:18px;height:18px}
+#reset{border-color:transparent}
+main{padding:34px 0 40px}
+.eyebrow{font-size:12px;letter-spacing:1.65px;font-weight:750;color:var(--purple);text-transform:uppercase;gap:12px}
+.eyebrow span{width:4px;height:4px;border-radius:50%;background:#9582df}
+h1{font-size:clamp(36px,3.7vw,50px);line-height:1.14;letter-spacing:-.048em;margin:7px 0 10px;font-weight:730}
+.intro{color:var(--muted);font-size:17px}
+.lab{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(371px,1fr);gap:22px;margin:26px 0 20px}
+.stage,.panel{border:1px solid var(--line);border-radius:24px;position:relative;overflow:hidden}
+.stage{isolation:isolate;background-color:#edecff;background-image:radial-gradient(#c4c2ec8c 1px,transparent 1.3px),radial-gradient(ellipse at 45% 52%,#f7f7ff 0%,#eeedff 58%,#e8e8ff 100%);background-size:21px 21px,100% 100%;border-color:#dbd9fa;min-height:466px}
+canvas{width:100%;height:100%;display:block;position:absolute;inset:0}
+.tools{position:absolute;left:20px;right:20px;pointer-events:none}
+.tools button{pointer-events:auto}
+.top{top:19px}
+.bottom{bottom:18px}
+.tools button,.pill,.kinetic{border:1px solid #deddf0;background:#fff;box-shadow:0 2px 3px #30275708;border-radius:30px}
+.tools button:hover{background:#f9f8ff;border-color:#b7acec}
+.pill{gap:6px;font-weight:650;font-size:14px;padding:8px 15px 8px 12px}
+.pill svg{height:21px;width:21px}
+.circle{height:42px;width:42px;padding:0;border-radius:50%}
+.kinetic{padding:0 3px}
+.kinetic button{border:0;box-shadow:none;width:41px;height:40px;padding:0;background:transparent}
+.kinetic:before{content:"";height:18px;width:1px;background:#e0deee;order:1;margin:0 2px}
+#speed{order:2;width:46px;font-variant-numeric:tabular-nums}
+#track{height:42px}
+#track[aria-pressed=true]{background:var(--ink);color:#fff}
+#track[aria-pressed=true] svg{color:#ffdf55}
+.panel{background:white;padding:26px 28px 23px;box-shadow:0 3px 7px #14134504}
+h2,.label{font-weight:680;letter-spacing:-.5px;font-size:20px}
+output{color:var(--purple);font-size:34px;font-weight:700;letter-spacing:-1.6px;line-height:1.2;font-variant-numeric:tabular-nums}
+output span{font-size:24px;letter-spacing:-1px;margin-left:3px}
+.slide{position:relative;margin:15px 0 25px}
+input[type=range]{appearance:none;-webkit-appearance:none;background:transparent;width:100%;margin:0;height:32px;display:block;position:relative;z-index:1}
+.trackbar{height:9px;background:linear-gradient(90deg,#488cf9,#78c8ff 24%,#b0dfdc 39%,#ffcd76 62%,#ff8963 82%,#ff524e);border-radius:8px;position:absolute;left:0;right:0;top:12px}
+input::-webkit-slider-thumb{-webkit-appearance:none;width:25px;height:25px;border:4px solid white;border-radius:50%;background:var(--purple);box-shadow:0 0 0 1px #4b329739,0 2px 6px #33298852;cursor:grab}
+input::-moz-range-thumb{width:17px;height:17px;border:4px solid white;border-radius:50%;background:var(--purple);box-shadow:0 0 0 1px #4b329739,0 2px 6px #33298852}
+.ticks{position:relative;height:22px;margin:0 12.5px;color:var(--muted);font-size:12.5px;font-weight:500}
+.ticks span{position:absolute;transform:translateX(-50%);padding-top:6px}
+.ticks span:before{content:"";width:1px;height:5px;position:absolute;background:#aaaabd;top:0;left:50%}
+.ticks span:last-child{left:100%}
+.choices{display:grid;grid-template-columns:repeat(3,1fr);gap:11px}
+.choices button{flex-direction:column;border-radius:15px;padding:12px 0 11px;gap:7px;font-size:15px;border:1.5px solid #dedeea}
+.choices svg{width:51px;height:46px}
+.choices button[aria-pressed=true]{color:var(--purple);background:#f2efff;border-color:var(--purple);box-shadow:inset 0 0 0 1.2px var(--purple)}
+.detail{border-top:1px solid var(--line);margin-top:23px;padding-top:19px}
+.detail p{font-size:15.5px;line-height:1.55;margin:7px 0 18px;color:#515467;min-height:4.65em}
+.legend{gap:19px;color:#515467;font-size:13px;font-weight:500}
+.legend span{display:flex;align-items:center;gap:7px}
+.atom{border:1.6px solid #252642;width:16px;height:16px;border-radius:50%;background:#ff645e;box-shadow:inset -2px -3px 0 #cf3541;position:relative}
+.atom:before{content:"";position:absolute;border-radius:50%;top:2px;left:3px;background:#fff9;width:4px;height:3px}
+.atom.h{background:white;box-shadow:inset -2px -3px 0 #cfd8f6;width:13px;height:13px}
+.task{background:#fff9e9;border:1px solid #f5e6bc;border-radius:20px;padding:20px 24px;gap:18px;min-height:100px}
+.task>svg{width:46px;height:50px}
+.task h2{font-size:17px;margin-bottom:3px;letter-spacing:-.2px}
+.task p{font-size:15px;color:#464557}
+.steps{gap:10px;margin-left:auto}
+.steps span{font-size:14px;font-weight:600;white-space:nowrap;color:#635941;margin-right:6px;font-variant-numeric:tabular-nums}
+.steps button{border-color:#e8ddbc;width:37px;height:37px}
+.steps button:last-child{background:var(--ink);color:white;border-color:var(--ink)}
+.steps button:hover{transform:translateY(-2px)}
+dialog{padding:28px;width:min(476px,92vw);border:0;border-radius:22px;color:var(--ink);box-shadow:0 24px 90px #19192d30}
+dialog::backdrop{background:#17163270;backdrop-filter:blur(3px)}
+dialog h2{font-size:26px}
+dialog h3{font-size:16px;margin:17px 0 4px}
+dialog p{font-size:15px;line-height:1.6;color:var(--muted)}
+dialog .note{padding:14px;background:#f4f2ff;border-radius:12px;font-size:14px;margin-top:20px}
+body.large{overflow:hidden}
+.large .lab{position:fixed;inset:0;z-index:10;background:var(--paper);margin:0;padding:16px;grid-template-columns:1fr 386px;overflow:auto}
+.large .panel{align-self:center}
+.large .stage{min-height:470px}
+@media(max-width:980px){
+.panel{padding:22px}.lab{gap:15px}.wrap{width:94%}.tools{left:13px;right:13px}
+}
+@media(max-width:800px){
+.wrap{width:min(94%,640px)}.bar{height:64px}.brand{font-size:18px;gap:6px}.brand svg{width:35px;height:35px}
+main{padding-top:23px}.lab,.large .lab{grid-template-columns:100%;gap:14px;margin:18px 0}
+.stage,.large .stage{min-height:0;aspect-ratio:1.32}.large .lab{margin:0;padding:8px;display:flex;flex-direction:column}.large .stage{flex:1 0 50vh;width:100%}.large .panel{width:100%}
+.detail p{min-height:0}.task{flex-wrap:wrap;gap:12px;padding:18px}.task>div:first-of-type{flex:1;min-width:70%}
+.task>svg{width:36px}.steps{margin-left:auto}.actions{gap:5px}.actions button{padding:10px}.intro{font-size:15px}
+}
+@media(max-width:560px){
+.wrap{width:92%}.bar{height:58px}.actions button span{display:none}.brand{font-size:17px}.brand svg{width:32px}.actions button{border:0;background:#f6f6fc;padding:9px}
+.eyebrow{font-size:10px}h1{font-size:clamp(27px,7.4vw,36px);margin:6px 0 7px}
+.stage,.panel,.task{border-radius:18px}.stage{aspect-ratio:1.12}.tools{left:10px;right:10px}.top{top:10px}.bottom{bottom:10px}
+.tools button,.pill{font-size:12px;height:36px;padding:0 11px;gap:5px}.tools .circle{width:36px;padding:0}.pill svg{width:17px}.pill{height:32px;padding:0 9px}.kinetic button{width:35px;height:34px}#speed{width:37px}#track{height:36px}
+.panel{padding:17px 19px 19px}.label,h2{font-size:18px}output{font-size:28px}output span{font-size:20px}.slide{margin:8px 0 18px}
+.choices button{font-size:14px;padding:8px 0;gap:4px}.choices svg{width:41px;height:36px}.detail{margin-top:16px;padding-top:15px}
+.detail p{font-size:15px;margin:5px 0 13px}.task{align-items:flex-start}.task>svg{width:31px;height:36px}.task p{font-size:14px}
+}
+
+/* Printed outlines and paper colours from the student planner. */
+:root{--ink:#1b2559;--muted:#515c85;--purple:#5535bb;--paper:#f4f6fc;--line:#dfe4f3;--yellow:#ffd23f;--lime:#b6ea5c;--sky:#62ccf5;--violet:#b7a6ff}
+body{background-image:radial-gradient(#dfe4f3 1.1px,transparent 1.3px);background-size:22px 22px;font-family:Figtree,"Segoe UI",system-ui,sans-serif}
+header{border-bottom:2px solid var(--ink)}
+h1,h2,.brand,.label,output{font-family:"Bricolage Grotesque","Trebuchet MS",system-ui,sans-serif;font-weight:800}
+h1{display:inline-block;position:relative;z-index:0;letter-spacing:-.05em}
+h1:after{content:"";position:absolute;bottom:3px;right:-4px;width:46%;height:23%;background:var(--yellow);z-index:-1;transform:rotate(-2deg);border-radius:2px 9px 4px 3px}
+h1:before{content:"";position:absolute;width:.59em;height:.64em;right:-.86em;top:.08em;background:linear-gradient(110deg,transparent 38%,var(--ink) 40% 57%,transparent 59%) left top/40% 48%,linear-gradient(145deg,transparent 41%,var(--ink) 43% 55%,transparent 57%) 95% 37%/60% 50%,linear-gradient(8deg,transparent 35%,var(--ink) 37% 62%,transparent 64%) right bottom/50% 35%;background-repeat:no-repeat}
+.eyebrow{color:#535d8a}
+.eyebrow span{background:var(--ink)}
+button{font-weight:700}
+#help,.stage,.panel,.task,.steps button,.tools>button,.kinetic,.pill,.choices button,dialog{border:2px solid var(--ink);box-shadow:0 3px 0 var(--ink)}
+#help{background:#e9e3ff}
+.stage,.panel,.task{box-shadow:0 4px 0 var(--ink);border-radius:20px}
+.stage{background-color:#e9e3ff;background-image:radial-gradient(#c6bdeb 1.1px,transparent 1.3px);background-size:21px 21px}
+.task{background:#fff3c4;position:relative}
+.task:before{content:"";position:absolute;top:-9px;left:28px;transform:rotate(-5deg);width:67px;height:18px;background:#ffdc63a8;clip-path:polygon(0 0,100% 0,97% 25%,100% 49%,97% 78%,100% 100%,0 100%,3% 73%,0 51%,3% 23%)}
+.task h2{font-size:19px}
+.task p,.detail p,.legend,.ticks{color:#444e78}
+.steps button:last-child{background:var(--yellow);color:var(--ink)}
+.pill{background:#d9f2fd;box-shadow:none}
+.tools button:hover,#help:hover{border-color:var(--ink);background:#fff3c4}
+.choices button:hover{background:#f2f0ff}
+.choices button[aria-pressed=true]{background:var(--sky);color:var(--ink);box-shadow:0 3px 0 var(--ink)}
+.choices button:first-child[aria-pressed=true]{background:var(--violet)}
+.choices button:last-child[aria-pressed=true]{background:var(--lime)}
+.choices button[aria-pressed=true]:after{content:"";position:absolute;width:15px;height:15px;right:6px;top:6px;background:var(--ink);border-radius:100%}
+.choices button{position:relative}
+.choices button[aria-pressed=true]:before{content:"";position:absolute;right:10px;top:10px;width:6px;height:3px;border:solid white;border-width:0 0 2px 2px;transform:rotate(-45deg);z-index:1}
+.choices button:active,.steps button:active,#help:active,.tools>button:active{transform:translateY(3px);box-shadow:none}
+.trackbar{border:1.7px solid var(--ink);height:12px;top:10px}
+input::-webkit-slider-thumb{background:var(--yellow);border:2.5px solid var(--ink);box-shadow:0 2px 0 var(--ink)}
+input::-moz-range-thumb{background:var(--yellow);border:2.5px solid var(--ink);box-shadow:0 2px 0 var(--ink)}
+output{color:var(--ink)}
+.detail{border-top:2px dashed var(--line)}
+#track[aria-pressed=true]{background:var(--yellow);color:var(--ink)}
+#track[aria-pressed=true] svg{color:var(--ink)}
+@media(max-width:560px){.tools>button,.kinetic{box-shadow:0 2px 0 var(--ink)}.task:before{left:10px}.lab{gap:17px}.choices button[aria-pressed=true]:after{right:3px;top:3px}.choices button[aria-pressed=true]:before{right:7px;top:7px}}
+
+@media(min-width:801px) and (max-height:840px){
+ .bar{height:62px}main{padding:18px 0 20px}h1{font-size:39px;margin:3px 0 4px}.intro{font-size:16px}
+ .lab{margin:17px 0}.panel{padding:18px 24px}.stage{min-height:416px}
+ .slide{margin:8px 0 18px}.choices button{padding:9px 0;gap:4px}.detail{margin-top:19px;padding-top:13px}.detail p{margin:5px 0 13px}
+ .task{min-height:82px;padding:12px 21px}
+}
+@media(min-width:801px) and (max-width:1170px){.detail p{min-height:6.2em}}
+@media(max-width:800px){.large .stage{min-height:320px}}
+
+[hidden]{display:none!important}
+#learner,.strong,.paper,.stamp,.trail button,.pad,.box{border:2px solid var(--ink);box-shadow:0 3px 0 var(--ink);border-radius:13px}
+#learner{background:#fff3c4;max-width:200px}
+#learner span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dashboard{display:flex;align-items:center;justify-content:space-between;gap:15px}
+.scorebar,.reportActions,.profileActions,.flexline,.points,.stamp{display:flex;align-items:center;gap:12px}
+.scorebar{gap:22px}
+.points{gap:8px;font-size:17px;font-weight:750;font-variant-numeric:tabular-nums}
+.points svg{width:23px;height:23px;fill:var(--yellow)}
+.meter{display:flex;gap:4px;margin-top:5px}
+.meter i{flex:1;background:white;height:9px;border:1.6px solid var(--ink);border-radius:5px}
+.meter i.earned{background:var(--lime)}
+.strong{background:var(--ink);color:white;box-shadow:0 3px 0 #a39ad3}
+.strong:hover{background:#374687}
+#openReport{padding:13px 17px}
+#openReport svg{stroke-width:1.8}
+.stamp{background:var(--lime);padding:7px 11px;font-weight:700;font-size:14px;white-space:nowrap;gap:7px}
+.stamp svg{width:25px;height:27px}
+.task.success{background:#e7f8c6}
+.task.success:before{background:#b6ea5ca8}
+.task.success #next{background:var(--lime)}
+.task.success #taskTitle{color:#215526}
+.trail{display:grid;grid-template-columns:repeat(6,1fr);gap:11px;margin:20px 0 27px}
+.trail button{justify-content:flex-start;padding:11px 10px;box-shadow:0 2px 0 #c3c9df;border-color:#c3c9df;gap:8px}
+.trail button[aria-current=true]{background:#e9e3ff;border-color:var(--ink);box-shadow:0 3px 0 var(--ink)}
+.trail b{display:grid;place-items:center;background:#f4f6fc;border:1.5px solid var(--ink);border-radius:50%;width:25px;height:25px;font-size:13px;flex:none}
+.trail .done b{background:var(--lime)}
+.pad,.paper,.box{background:white;padding:24px;border-radius:20px}
+.pad .row{gap:10px}
+.pad h2,.paper h2{font-size:24px}
+.mini,.pad p,.paper p,.paper td{font-size:14px;color:#495581}
+.mini{margin:12px 0 0}
+.mini button{padding:4px;border:0;background:none;text-decoration:underline}
+.pad label,dialog label{display:block;font-size:15px;font-weight:700;margin:15px 0 6px}
+textarea,.field{display:block;font:inherit;color:var(--ink);background:#fafaff;width:100%;border:1.5px solid #bcc2d9;border-radius:10px;padding:10px 12px}
+textarea{resize:vertical;font-size:15px;min-height:68px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.paper,.pad{overflow-wrap:anywhere}
+#saved{font-size:13px;color:#44567a;text-align:right}
+.profileActions,.reportActions{justify-content:flex-end;flex-wrap:wrap;margin-top:20px;gap:9px}
+#profileForm .note{margin:14px 0 0}
+#remove{color:#a62d41}
+#profileForm .strong{flex:1}
+#profileForm p{font-size:14px}
+#profileForm .row{margin-bottom:12px}
+#profileForm h2{font-size:24px}
+#profiles{margin:12px 0;display:flex;gap:8px;flex-wrap:wrap}
+#profiles button{overflow-wrap:anywhere;max-width:100%;background:#f0efff}
+#report{max-width:840px;padding-top:24px}
+#report .reportActions{justify-content:space-between;margin:0 0 18px}
+.paper{padding:32px}
+.paper h2{font-size:32px;margin:5px 0}
+.paper h3{font-size:18px;margin:19px 0 6px}
+.paper .row{flex-wrap:wrap;gap:12px}
+.paper table{width:100%;border-collapse:collapse;font-size:15px;text-align:left}
+.paper th,.paper td{border-bottom:1px solid var(--line);padding:7px 5px;vertical-align:top}
+.paper th{width:27%}
+.paper td:last-child{font-weight:700;text-align:right;width:15%}
+.paper .wide td{text-align:left;width:auto;font-weight:400}
+.paper .response{white-space:pre-wrap}
+.paper .totals{padding:15px;background:#e9e3ff;margin:18px 0;border-radius:12px;font-weight:700}
+#reportScore{font-size:22px}
+#feedback{background:#eff9dc;border-radius:12px;padding:14px;margin-top:15px}
+#storageNotice{padding:10px 12px;background:#fff3c4;color:var(--ink);font-size:14px;border-radius:10px;margin-bottom:10px}
+#puddle .stage{display:flex;flex-direction:column;justify-content:center;gap:12px;padding:22px}
+#puddle .panel{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:16px}
+#puddle .panel p{font-size:15px;color:#424f79}
+#puddle h2{font-size:26px;line-height:1.2}
+#puddle .panel .strong{width:100%;padding:14px}
+#puddle svg.diagram{display:block;width:100%;height:auto;stroke:none}
+#puddle svg text{fill:var(--ink);font-size:17px;font-weight:700}
+#puddle .flexline{justify-content:space-between;font-size:14px;font-weight:600}
+#puddle progress{accent-color:var(--purple);width:100%}
+#puddle .eyebrow{font-size:11px}
+#puddle button:disabled{opacity:.72;cursor:default}
+#puddle .tempNote{font-size:13px}
+#puddle .diagram .model{font-size:13px;fill:#43567c}
+@media(max-width:1050px){.trail{grid-template-columns:repeat(3,1fr)}.scorebar{gap:10px}.stamp{font-size:12px;padding:6px}.grid3{gap:10px}}
+@media(max-width:800px){
+ .dashboard{align-items:flex-start;flex-direction:column;gap:13px}
+ .scorebar{width:100%;justify-content:space-between}
+ #openReport{padding:10px 12px}
+ .grid3{grid-template-columns:1fr;gap:0}
+ #learner{max-width:132px}
+ .actions #reset span,.actions #help span{display:none}
+ #puddle .stage{aspect-ratio:auto;padding:12px}
+ #puddle .panel{gap:11px}
+}
+@media(max-width:560px){
+ #learner{max-width:104px;padding:8px;gap:4px;font-size:12px}
+ .brand{font-size:15px}.brand svg{width:29px}
+ .actions{gap:4px}.actions button{padding:7px}
+ .points{font-size:15px}.stamp{font-size:11px;gap:3px;padding:4px}.stamp svg{width:21px}
+ .trail{grid-template-columns:repeat(2,1fr);gap:10px}
+ .trail button{font-size:13px;padding:9px}
+ .pad,.paper,dialog{padding:17px}
+ .pad h2{font-size:19px}
+ #saved{font-size:12px;max-width:45%}
+ .paper h2{font-size:25px}.paper th,.paper td{font-size:13px}
+ .paper th{width:31%}.paper td:last-child{width:18%}
+ .paper .wide td{width:auto}
+ .reportActions button{padding:9px;font-size:13px}
+ .scorebar{flex-wrap:wrap}
+ #openReport{font-size:13px}
+ .task .steps{width:100%;justify-content:flex-end}
+ .task .steps span{margin-right:auto}
+ .task>div:first-of-type{min-width:65%}
+ #puddle .flexline{font-size:12px}
+}
+@media(max-width:395px){.brand{max-width:122px;line-height:1.05}.scorebar .stamp{order:3}.bar{gap:3px}#learner{max-width:90px}.actions svg{width:16px}.actions button{padding:6px}}
+@media print{
+ @page{margin:14mm}
+ header,#activity,dialog,.reportActions,.noPrint,body>svg{display:none!important}
+ body{background:white;overflow:visible!important}
+ #report{display:block!important;padding:0;width:100%;max-width:none}
+ .paper{padding:0;border:0;box-shadow:none}
+ .paper h2{font-size:23pt}
+ .paper h3{break-after:avoid;font-size:13pt;margin:12px 0 4px}
+ .paper tr,.paper .totals,.paper p{break-inside:avoid}
+ .paper td,.paper th,.paper p{font-size:10pt;padding:5px 2px}
+ .paper .totals,.paper #feedback{border:1px solid #b2b9d2;padding:9px;margin:10px 0}
+ .paper .stamp{box-shadow:none}
+}
+
+.recap{margin-top:24px}
+.recap article{padding:16px;border-radius:14px;background:#e9e3ff}
+.recap article:nth-child(2){background:#d9f2fd}
+.recap article:nth-child(3){background:#e7f8c6}
+.recap h3{margin:16px 0 6px;font-size:18px}
+.recap article h3{margin:6px 0}
+.recap .grid3{gap:14px;margin-top:16px}
+.recap svg{display:block;width:100%;height:96px}
+.recap details{border-top:1px solid #dfe4f3}
+.recap summary{padding:12px 0;cursor:pointer;font-weight:650}
+.recap details p{padding-bottom:15px;font-size:15px;max-width:78ch}
+#jumpNotes{border:0;background:transparent;color:var(--purple);text-decoration:underline;padding:0 0 0 6px;font-weight:600}
+#jumpNotes:hover{box-shadow:none}
+#notebook{scroll-margin:16px}
+#notebook .profileActions{justify-content:flex-start}
+#notebook .profileActions p{margin-right:auto}
+@media(min-width:801px) and (max-width:1130px){#jumpNotes{display:block;padding:4px 0 0}}
+@media(max-width:800px){.recap article{padding:12px 16px}.recap svg{height:84px}.recap summary{font-size:15px}}
+
+#home,#work{padding-top:30px}
+#home .dashboard,#work .dashboard{gap:20px}
+#home h1,#work h1{display:block;width:fit-content;max-width:94%;font-size:clamp(29px,3.3vw,45px)}
+#home .intro,#work .intro{font-size:16px;max-width:680px}
+#home h1:after,#work h1:after{display:none}
+#home h1 em,#work h1 em{font-style:normal;background:linear-gradient(transparent 71%,#ffd23f 71% 92%,transparent 92%)}
+#home h1,#work h1{max-width:100%;width:auto}
+#home .dashboard>div:first-child{flex:auto}
+@media(max-width:560px){#learner svg{display:none}#learner{padding:8px 7px}#home .dashboard{align-items:stretch}#visual svg text{font-size:19px}}
+#home h1:before,#work h1:before{display:none}
+#overview{display:flex;gap:18px;align-items:center;padding:14px 19px;border:2px solid var(--ink);border-radius:18px;box-shadow:0 3px var(--ink);background:#fff3c4;flex:none}
+#total{font-size:24px;font-weight:800;letter-spacing:-1px;white-space:nowrap}
+#badgeTotal{font-size:14px;font-weight:600}
+#tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:21px;margin:29px 0}
+#tiles button,#tiles .summary{border-radius:19px;overflow:hidden;border:2px solid var(--ink);box-shadow:0 4px var(--ink);padding:0;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:0;text-align:left;background:white}
+#tiles button:hover{transform:translateY(-3px);box-shadow:0 7px var(--ink)}
+#tiles button:active{transform:translateY(2px);box-shadow:0 1px var(--ink)}
+.art{position:relative;background-color:var(--tint);background-image:radial-gradient(#1b25591c 1px,transparent 1.5px);background-size:16px 16px;border-bottom:2px solid var(--ink);padding:4px}
+.art svg{width:100%;height:118px;display:block}
+.art b{position:absolute;top:10px;left:10px;border-radius:20px;background:#fff;border:1.8px solid var(--ink);padding:4px 8px;font-size:12px}
+.tileBody{padding:14px 16px 15px;display:flex;flex:1;gap:10px;flex-direction:column}
+#tiles strong{font:800 20px/1.08 "Trebuchet MS",sans-serif;letter-spacing:-.6px}
+#tiles small{color:#515c85;font-weight:500;line-height:1.4;font-size:14px}
+#tiles .row{margin-top:auto;font-size:13px}
+#tiles .row svg{border:1.8px solid var(--ink);border-radius:50%;padding:4px;width:26px;height:26px;background:var(--tint)}
+#tiles .summary{padding:20px;background:#e9e3ff;justify-content:center;gap:12px}
+#tiles .summary>svg{height:60px;width:65px}
+#tiles .summary b{font-size:28px}
+#tiles button#summaryReport{padding:10px 14px;color:white;text-align:center;background:var(--ink);display:block;border-radius:12px;box-shadow:0 3px #9988cb}
+#overview .strong{min-height:44px}
+#home .mini{font-size:14px}
+#home .mini button{font-weight:700;color:var(--purple)}
+#lessons{background:var(--ink);color:white;border-color:var(--ink)}
+#workspace{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(350px,1fr);gap:22px}
+#visual{display:flex;flex-direction:column;justify-content:center;align-items:center;min-height:400px;padding:16px;background-color:var(--tint);background-image:radial-gradient(#1b25591c 1px,transparent 1.5px);background-size:18px 18px}
+#visual>svg{display:block;stroke:var(--ink);stroke-width:2.4;width:100%;height:auto;max-height:374px;overflow:visible}
+#visual svg text,.art svg text{stroke:none;fill:var(--ink);font:700 17px "Segoe UI",sans-serif}
+#visual svg text.tiny{font-size:14px}
+#visual .caption{padding:6px 14px;font-size:14px;text-align:center;font-weight:650;background:white;border:1.7px solid var(--ink);border-radius:20px}
+#controls{display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:13px;padding:23px;min-width:0}
+#controls h2{font-size:25px;line-height:1.12}
+#controls p,#concept{font-size:15px;color:#39456b}
+#tools{display:grid;gap:10px}
+#tools button,.move{border:2px solid var(--ink);box-shadow:0 2px var(--ink);background:white;min-height:38px;padding:9px 12px}
+#tools button:hover,.move:hover{background:#fff3c4}
+#tools .go,#tools [aria-pressed=true],.move{background:var(--yellow)}
+#tools button:disabled{opacity:.5;pointer-events:none}
+#tools button:active,.move:active{transform:translateY(2px);box-shadow:none}
+#tools .flexline{gap:8px;flex-wrap:wrap}
+#tools .flexline button{flex:auto}
+#tools .count{display:flex;align-items:center;gap:12px;font-weight:700}
+.count span{margin-right:auto;font-size:14px}
+.count button{width:36px}
+#tools input[type=range]{width:100%;background:#b7a6ff;border-radius:18px;height:12px;border:2px solid var(--ink);margin:10px 0}
+#tools label{font-weight:650;font-size:15px}
+#tools select{padding:9px;border-radius:10px;font:inherit;width:100%;background:white;color:var(--ink);border:2px solid}
+#concept{padding-top:12px;border-top:2px dashed #dfe4f3}
+#work .trail{grid-template-columns:repeat(3,1fr);margin:22px 0}
+#work .trail button{justify-content:center}
+#work .trail button[aria-current=true]{background:var(--tint)}
+#work .task{margin:20px 0;min-height:88px}
+#work .task .flexline{gap:8px;flex:none;margin-left:auto}
+#work .task strong{font-size:17px}
+#work .task p{margin-top:3px}
+#work .task.success{background:#e7f8c6}
+#work #again{font-size:13px}
+#work .dashboard .strong{white-space:nowrap}
+#lessonScore{font-weight:700;font-size:16px;white-space:nowrap}
+#work .paper{margin-top:20px}
+#work label{font-size:15px}
+#courseReturn{margin-top:18px}
+#courseResults article{break-inside:avoid;margin-top:18px;padding-top:12px;border-top:2px dashed #d5d9ea}
+#courseResults .row{align-items:baseline}
+#courseResults h3{margin:0}
+#courseResults article p{margin-top:8px;white-space:pre-wrap}
+#courseResults .noteItem{background:#f6f6ff;padding:9px;border-radius:8px}
+#courseResults .row b{font-size:14px}
+#courseResults .courseMark{color:#294b18}
+#bookmark{font-size:14px}
+#backup{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+#fileMsg{font-weight:600}
+#home .band{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:25px}
+#home .band p{margin:0}
+#work .eyebrow{font-size:11px}
+#work #visual .motion{animation:grow 1.1s ease-out both;transform-origin:center}
+@keyframes grow{from{transform:scale(.18)}to{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){#work #visual .motion{animation:none}}
+@media(max-width:1050px){#tiles{grid-template-columns:repeat(3,1fr)}#home .dashboard{flex-wrap:wrap}#overview{padding:10px 14px}#workspace{gap:14px}}
+@media(max-width:800px){
+ #tiles{grid-template-columns:repeat(2,1fr);gap:16px}#workspace{grid-template-columns:1fr}#visual{min-height:0;padding:12px}
+ #work .task{flex-wrap:wrap}#work .task .flexline{width:100%;justify-content:space-between}
+ #work .dashboard{gap:12px}#work .scorebar{justify-content:space-between}
+ #home,#work{padding-top:19px}#overview{width:100%;justify-content:space-between}
+ #home .dashboard{gap:16px}#tiles{margin-top:20px}#controls{padding:17px}
+ #work .trail{gap:8px}#work .trail button{font-size:13px;gap:5px;padding:9px 5px}
+ #work .trail b{width:21px;height:21px;font-size:12px}
+ .art svg{height:102px}
+}
+@media(max-width:560px){
+ #tiles{gap:13px}#tiles strong{font-size:17px}#tiles small{font-size:12px}
+ .tileBody{padding:12px 10px;gap:8px}#tiles .row{font-size:12px}
+ #home h1,#work h1{font-size:28px;max-width:100%}
+ #home .intro,#work .intro{font-size:14px}
+ #total{font-size:20px}#overview .strong{padding:9px 12px}
+ .art svg{height:92px;margin-top:9px} .art b{top:5px;left:5px;font-size:10px;padding:3px 6px}
+ #tiles .summary{padding:12px}#tiles .summary>svg{height:42px;width:50px}
+ #tiles button#summaryReport{font-size:13px;padding:8px}
+ #lessons span{display:none}#work .trail button{flex-direction:column}
+ #work .trail{margin:15px 0}#work .task{padding:15px}
+ #visual .caption{font-size:12px}
+ #work .trail button{font-size:12px}
+ #work .task>div:first-child{min-width:0;flex-basis:100%}
+ #work .task .flexline button{font-size:13px}
+ #lessonScore{font-size:14px}
+}
+@media(max-width:365px){#learner{max-width:76px}.brand{font-size:13px;max-width:99px}.brand svg{width:23px}#overview{gap:5px}#overview .strong{font-size:12px}#tiles strong{font-size:15px}}
+@media print{#home,#work,#storageNotice{display:none!important}#courseResults article{padding-top:5px;margin-top:10px}#courseResults table{width:100%}}
+
+.languages{display:inline-flex;align-items:center;gap:3px;padding:3px;border:1.7px solid var(--ink);border-radius:14px;background:#f4f6fc;box-shadow:0 2px 0 var(--ink);flex-shrink:0}
+.languages button{padding:7px 12px;font:650 14px/1.45 "Segoe UI","Nirmala UI",sans-serif;background:transparent;border:0;border-radius:10px;white-space:nowrap}
+.languages button[aria-pressed=true]{background:var(--ink);color:white}
+html:not([lang=en]) body,html:not([lang=en]) :is(h1,h2,h3,strong,.brand,.label,#tiles strong,textarea,button,select,svg text){font-family:"Nirmala UI","Iskoola Pota",Latha,"Noto Sans Sinhala","Noto Sans Tamil",sans-serif;letter-spacing:normal;text-transform:none}
+html:not([lang=en]) :is(h1,h2,h3,#tiles strong,.brand,button,#controls h2){line-height:1.5}
+html:not([lang=en]) #tiles strong{font-size:18px}
+html:not([lang=en]) #tiles small{line-height:1.65}
+html:not([lang=en]) #home h1,html:not([lang=en]) #work h1{font-size:clamp(24px,2.5vw,35px);margin:3px 0 6px}
+html:not([lang=en]) :is(.eyebrow,.pill,#tiles small,.caption){letter-spacing:normal;line-height:1.6}
+html:not([lang=en]) .brand{font-size:17px}
+html:not([lang=en]) #learner{max-width:210px}
+html:not([lang=en]) .task>div:first-of-type{min-width:0}
+html:not([lang=en]) .trail{grid-template-columns:repeat(3,1fr)}
+html:not([lang=en]) .panel,.task,.tileBody,.paper,.pad{overflow-wrap:anywhere}
+html:not([lang=en]) #work .task .flexline{flex-wrap:wrap}
+html:not([lang=en]) .task{flex-wrap:wrap}
+html:not([lang=en]) .task>div:first-of-type{flex:1;min-width:50%}
+html:not([lang=en]) .stage .tools button{font-size:13px}
+html:not([lang=en]) #work .trail button{font-size:14px}
+html:not([lang=en]) .detail p{line-height:1.7}
+html:not([lang=en]) #tiles .row{gap:4px;line-height:1.55}
+html:not([lang=en]) #tiles .summary>button{line-height:1.6}
+html:not([lang=en]) #tiles .row svg{flex:none}
+html:not([lang=en]) #overview{gap:12px}
+html:not([lang=en]) #total{font-size:20px}
+html:not([lang=en]) .reportActions{flex-wrap:wrap}
+html:not([lang=en]) .scorebar{flex-wrap:wrap}
+html:not([lang=en]) #controls .count{flex-wrap:nowrap}
+html:not([lang=en]) #controls p,html:not([lang=en]) #concept{line-height:1.7}
+html:not([lang=en]) .reportActions .flexline{flex-wrap:wrap}
+@media(max-width:1160px){.bar{height:auto;min-height:76px;flex-wrap:wrap;gap:8px;padding:10px 0}.bar .actions{gap:6px;flex-wrap:wrap}.bar .actions button{padding:8px}#help span,#reset span,#lessons span{display:none}}
+@media(max-width:900px){.bar .languages{order:3;margin:4px auto 0;width:100%}.languages button{flex:auto}.bar .brand{font-size:16px}.bar .actions{margin-left:auto}html:not([lang=en]) #learner{max-width:170px}html:not([lang=en]) .dashboard{flex-wrap:wrap}}
+@media(max-width:560px){
+ .languages button{padding:6px 9px;font-size:13px}
+ html:not([lang=en]) .bar .brand{font-size:13px;max-width:44%;line-height:1.35}
+ html:not([lang=en]) .bar .actions{gap:4px}
+ html:not([lang=en]) #learner{max-width:121px;padding:7px;font-size:11px}
+ html:not([lang=en]) .bar .actions button{padding:6px}
+ html:not([lang=en]) #tiles{grid-template-columns:1fr}
+ html:not([lang=en]) #tiles small{font-size:14px}
+ html:not([lang=en]) #work .trail button{font-size:12px;overflow-wrap:anywhere;min-width:0}
+ html:not([lang=en]) .trail{grid-template-columns:repeat(2,minmax(0,1fr))}
+ html:not([lang=en]) .stage .tools button{font-size:11px}
+ html:not([lang=en]) .stage .tools #track{max-width:58%;height:auto;min-height:36px;padding:5px}
+ html:not([lang=en]) #overview{flex-wrap:wrap}
+ html:not([lang=en]) .choices{gap:6px}
+ html:not([lang=en]) .panel .row,html:not([lang=en]) .pad .row{flex-wrap:wrap}
+ html:not([lang=en]) #work .trail{grid-template-columns:repeat(3,minmax(0,1fr))}
+ html:not([lang=en]) .eyebrow{flex-wrap:wrap}
+ html:not([lang=en]) .task>div:first-of-type{flex-basis:75%}
+ html:not([lang=en]) #work .task .flexline{flex:auto}
+ html:not([lang=en]) .task .steps{flex-wrap:wrap}
+}
+@media print{.languages{display:none!important}}
+
+@media(min-width:1160px){html[lang=ta] #home h1{font-size:28px}html[lang=ta] #overview{padding:12px}html[lang=ta] #overview button{font-size:13px}html[lang=ta] .bar .actions button{padding:8px}}
+
+.ticks span{white-space:nowrap}.ticks span:last-child{left:auto;right:-11px;transform:none}
+@media(max-width:560px){
+ .bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px 5px}
+ .bar .languages{grid-column:1/-1;margin-top:0}
+ .bar .actions{flex-wrap:nowrap}
+ .bar .actions button{min-height:36px;min-width:34px}
+ .bar .brand,html:not([lang=en]) .bar .brand{max-width:100%;line-height:1.35}
+ .bar:has(#help:not([hidden])) #learner{width:37px;height:37px;padding:6px}
+ .bar:has(#help:not([hidden])) #learner svg{display:block}
+ .bar:has(#help:not([hidden])) #learner span{display:none}
+ .bar:has(#help:not([hidden])) .brand{font-size:12px}
+ .bar .languages button{min-height:36px}
+ .stage .tools .pill{white-space:nowrap}
+ .ticks{font-size:11px}
+ .task .steps,.reportActions,.reportActions .flexline{flex-wrap:wrap}
+ #work .task .flexline{width:100%;justify-content:space-between}
+ #work .task .flexline button{flex:auto}
+ #work .task>div:first-of-type{flex-basis:100%}
+ #work .move{font-size:13px}
+ #work .trail button{min-height:52px}
+ #tools input[type=range]{touch-action:pan-y;margin:16px 0}
+ #temp{touch-action:pan-y;height:36px}
+ h1:before{display:none}
+ .scorebar{flex-wrap:wrap}
+ .panel .choices{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .choices button{overflow-wrap:anywhere}
+ .profileActions,.grid3{min-width:0}
+ .profileActions button{overflow-wrap:anywhere}
+ html:not([lang=en]) #profileForm .row{gap:8px}
+ html:not([lang=en]) #profileForm h2{font-size:20px}
+ html:not([lang=en]) .paper table{table-layout:fixed}
+ html:not([lang=en]) .paper th{width:30%}
+ .reportActions .languages{width:100%;order:-1}
+}
+@media(max-width:360px){
+ .bar .brand svg{width:19px}.bar .brand{gap:3px}
+ .bar:has(#help:not([hidden])) .brand svg{display:none}
+ .bar .actions{gap:4px}
+ .bar .actions button{min-width:32px}
+ .bar .brand,html:not([lang=en]) .bar .brand{font-size:12px}
+ .stage .tools{left:6px;right:6px}
+ html:not([lang=en]) .stage .tools #track{padding:3px;font-size:10px}
+ .stage .tools #track svg{display:none}
+ .stage .tools .kinetic button{padding:0 6px}
+ .ticks{font-size:10px}
+}
+@media(min-width:801px) and (max-width:1080px){
+ #workspace{grid-template-columns:minmax(0,1fr) minmax(350px,1fr)}
+ .task .steps{flex-wrap:wrap}
+ html:not([lang=en]) #work .task .flexline{flex:1 1 auto}
+}
+
+@media(max-width:460px){
+ html:not([lang=en]) #work .trail{grid-template-columns:1fr;gap:7px}
+ html:not([lang=en]) #work .trail button{flex-direction:row;justify-content:flex-start;gap:10px;min-height:42px;padding:7px 12px}
+ html:not([lang=en]) #controls .row{flex-wrap:wrap;gap:8px}
+ html:not([lang=en]) #activityNo{white-space:nowrap}
+ html:not([lang=en]) #again{font-size:12px;padding:7px}
+ #controls .count button{height:40px;min-width:40px}
+ .stage .tools button,.kinetic .circle{min-height:38px}
+}
+</style>
+</head>
+<body>
+<svg class="defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs>
+<g id="smallWater" stroke="#1b2559" stroke-width="1.7"><circle r="9.4" fill="#fc6570"/><circle cx="-9.1" cy="7" r="5.8" fill="white"/><circle cx="9.1" cy="7" r="5.8" fill="white"/></g>
+<symbol id="cube" viewBox="0 0 56 50">
+<g stroke="#20365b" stroke-width="2.1">
+<path d="M7 15Q6 12 10 11L27 5Q30 4 33 5L48 12Q51 13 50 17L47 36Q47 39 44 40L27 46Q24 47 21 45L8 37Q6 36 6 33Z" fill="#9adeff"/>
+<path d="M25 23L50 14L47 36Q47 39 44 40L27 46Q25 47 23 46Z" fill="#5bb7f4"/>
+<path d="M7 13L25 23L50 14L32 5Q30 4 27 5L10 11Q8 12 7 13Z" fill="#defaff"/>
+<path d="M11 21V31L15 34M17 13L28 9M30 28L34 23M30 34L41 22" fill="none" stroke="#fff" stroke-width="2.6"/>
+</g></symbol>
+<symbol id="drop" viewBox="0 0 56 50">
+<path d="M28 3C25 10 11 21 11 30A17 17 0 0 0 45 30C45 21 33 11 28 3Z" stroke="#1d2b58" stroke-width="2.3" fill="#4ab5ff"/>
+<path d="M14 35Q35 46 39 19C53 41 24 57 14 35" stroke="none" fill="#2b81ed"/>
+<path d="M19 28Q20 25 24 20M19 34L19 34.4" stroke="#fff" stroke-width="4"/>
+</symbol>
+<symbol id="vapour" viewBox="0 0 56 50">
+<path d="M15 36C1 36 1 19 14 19C14 8 29 3 36 14C43 11 49 17 47 23C56 27 51 37 44 36Z" fill="#d4e5fd" stroke="#263455" stroke-width="2.1"/>
+<path d="M8 29C5 24 10 20 16 21C16 11 29 6 35 17Q43 14 45 22Q39 20 33 24Q24 17 20 27Q13 25 8 29" stroke="none" fill="white"/>
+<path d="M18 43Q24 40 20 36T22 29M29 46Q35 43 31 39T33 32M40 43Q46 40 42 36T44 29" stroke="#263455" stroke-width="2.2"/>
+</symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12H20M13 5L20 12L13 19"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M8 5V19M16 5V19" stroke-width="4.5"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M6 4L20 12L6 20Z" fill="currentColor"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M4 10V4H10M20 10V4H14M4 14V20H10M20 14V20H14"/></symbol>
+<symbol id="shrink" viewBox="0 0 24 24"><path d="M10 4V10H4M14 4V10H20M10 20V14H4M14 20V14H20"/></symbol>
+</defs>
+</svg>
+<header>
+<div class="wrap bar">
+<div class="brand">
+<svg viewBox="0 0 48 48" aria-hidden="true">
+<g stroke="#251f46" stroke-width="2.4"><ellipse cx="24" cy="24" rx="22" ry="9" transform="rotate(-39 24 24)"/><ellipse cx="24" cy="24" rx="22" ry="9" transform="rotate(39 24 24)"/>
+<circle cx="24" cy="24" r="6.7" fill="#8c69ff"/><circle cx="38" cy="11" r="4" fill="#ffcf4b"/></g></svg>
+Seeing the Invisible</div>
+<div class="languages" role="group" aria-label="Language · භාෂාව · மொழி"><button lang="en">English</button><button lang="si">සිංහල</button><button lang="ta">தமிழ்</button></div><div class="actions">
+<button id="lessons" title="All lessons" aria-label="All lessons"><svg viewBox="0 0 24 24"><path d="M3 3H10V10H3ZM14 3H21V10H14ZM3 14H10V21H3ZM14 14H21V21H14Z"/></svg><span>Lessons</span></button><button id="learner"><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21V19C4 11 20 11 20 19V21Z"/></svg><span id="learnerName">Add name</span></button>
+<button id="reset" aria-label="Reset lab" title="Reset lab"><svg viewBox="0 0 24 24"><path d="M3 4V10H9M3 10A9 9 0 1 1 5 18"/></svg><span>Reset</span></button>
+<button id="help" aria-label="Lab guide" title="Lab guide"><svg viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5V20Q8 18 12 21Q16 18 22 20V5Q16 3 12 6V21"/></svg><span>Lab guide</span></button>
+</div></div>
+</header>
+<div class="wrap" id="storageNotice" role="status" hidden>Browser storage is unavailable. Download your progress before leaving this page.</div>
+<main class="wrap" id="home">
+<div class="dashboard">
+<div><div class="eyebrow">Grade 10 <span></span> Science lab</div>
+<h1>Atoms, molecules &amp; <em>matter</em></h1>
+<p class="intro" id="greeting">Explore the particles behind everyday changes, one experiment at a time.</p></div>
+<div id="overview"><div><div id="total"></div><div id="badgeTotal"></div></div><button class="strong" id="resumeCourse">Start learning →</button></div>
+</div>
+<div id="tiles"></div>
+<div class="band"><p class="mini">Choose any lesson. Each one earns up to 60 points and a badge.</p>
+<div id="backup"><button id="exportData">Save progress file</button><button id="importData">Import progress</button><input id="dataFile" type="file" accept=".json,application/json" hidden></div></div>
+<p id="fileMsg" role="status"></p>
+<p class="mini">Saved profiles are visible to everyone using this browser. Use a nickname. Save a progress file to continue on another device.</p>
+</main>
+<main class="wrap" id="work" hidden>
+<div class="dashboard">
+<div><div id="lessonNo" class="eyebrow"></div><h1 id="lessonTitle"></h1><p class="intro" id="purpose"></p></div>
+<div class="scorebar"><span id="lessonScore" aria-live="polite"></span><button id="allScores" class="strong">My report</button></div>
+</div>
+<nav class="trail" id="tabs" aria-label="Lesson activities"></nav>
+<div id="workspace">
+<section class="box" id="visual" aria-label="Interactive model"></section>
+<section class="box" id="controls">
+<div class="row"><span class="eyebrow" id="activityNo"></span><button id="again">↺ Reset model</button></div>
+<h2 id="experiment"></h2><p id="instructions"></p>
+<div id="tools"></div>
+<p id="concept" aria-live="polite"></p>
+</section></div>
+<section class="task" id="reward">
+<div aria-live="polite"><strong id="awardTitle"></strong><p id="tip"></p></div>
+<div class="flexline"><button class="move" id="prevExp">← Back</button><button class="move" id="nextExp">Next →</button></div>
+</section>
+<section class="pad"><div class="row"><h2>My lab notes</h2><span id="noteStatus"></span></div>
+<label for="before" id="beforeText"></label><textarea id="before" maxlength="450" placeholder="I predict … because …"></textarea>
+<label for="after" id="afterText"></label><textarea id="after" maxlength="800" rows="3" placeholder="Record your observation and explain it using the particle model."></textarea></section>
+</main><main class="wrap" id="activity" hidden><div class="dashboard">
+<div><div class="eyebrow">Lesson 02 <span></span> Interactive lab</div>
+<h1>States of water</h1>
+<p class="intro">Change the temperature and watch how water molecules move. <button id="jumpNotes">Make a prediction</button></p></div>
+<div class="scorebar">
+<div class="stamp" id="badge" hidden><svg viewBox="0 0 30 32"><path d="M9 17L5 30L14 26L22 30L21 17" fill="#b7a6ff"/><circle cx="15" cy="12" r="11" fill="#ffd23f"/><path d="M15 5L17 10L23 10L18 14L20 19L15 16L10 19L12 14L7 10L13 10Z" fill="white"/></svg>Particle Pro</div>
+<div aria-live="polite"><div class="points"><svg viewBox="0 0 24 24"><path d="M12 2L15.2 8.5L22.6 9.4L17 14.7L18.6 22L12 18.3L5.4 22L7 14.7L1.4 9.4L8.8 8.5Z"/></svg><span id="score">0 / 60 pts</span></div><div class="meter" id="meter" aria-hidden="true"></div></div>
+<button id="openReport" class="strong"><svg viewBox="0 0 24 24"><path d="M5 2H15L20 7V22H5ZM14 2V8H20M9 12H16M9 16H14"/></svg>My report</button>
+</div></div>
+<div class="lab" id="lab">
+<section class="stage" aria-label="Water molecule simulation">
+<canvas id="scene" role="img" aria-label="Moving water molecules in a beaker" aria-describedby="description">A water molecule contains two hydrogen atoms and one oxygen atom.</canvas>
+<div class="tools top">
+<div class="pill"><svg><use id="stateIcon" href="#drop"/></svg><span id="state">Liquid</span></div>
+<button class="circle" id="zoom" aria-label="Expand lab" title="Expand lab"><svg viewBox="0 0 24 24"><use href="#expand"/></svg></button>
+</div>
+<div class="tools bottom">
+<div class="kinetic">
+<button id="motion" aria-label="Pause motion" title="Pause motion"><svg viewBox="0 0 24 24"><use href="#pause"/></svg></button>
+<button id="speed" title="Change animation speed" aria-label="Change speed, currently 1 times">1×</button>
+</div>
+<button id="track" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="2.4" fill="currentColor"/><path d="M12 2V6M12 18V22M2 12H6M18 12H22"/></svg><span>Track a molecule</span></button>
+</div>
+</section>
+<section class="panel" aria-label="Experiment controls">
+<div class="row"><label class="label" for="temp">Temperature</label><output for="temp" id="reading">25<span>°C</span></output></div>
+<div class="slide">
+<div class="trackbar"></div>
+<input type="range" id="temp" min="-30" max="130" value="25" step="1">
+<div class="ticks" aria-hidden="true"><span>−30°</span><span style="left:18.75%">0°</span><span style="left:50%">50°</span><span style="left:81.25%">100°</span><span>130°</span></div>
+</div>
+<div class="choices" role="group" aria-label="Jump to a state">
+<button data-value="-15" aria-pressed="false" title="Cool to −15 °C"><svg><use href="#cube"/></svg>Solid</button>
+<button data-value="25" aria-pressed="true" title="Set to 25 °C"><svg><use href="#drop"/></svg>Liquid</button>
+<button data-value="115" aria-pressed="false" title="Heat to 115 °C"><svg><use href="#vapour"/></svg>Gas</button>
+</div>
+<div class="detail" aria-live="polite"><h2 id="heading">Liquid water</h2>
+<p id="description">Molecules stay close together but slide past one another. That’s why liquid water flows and takes the shape of its container.</p></div>
+<div class="legend"><span><i class="atom"></i> Oxygen</span><span><i class="atom h"></i> Hydrogen</span></div>
+</section>
+</div>
+<section class="lab" id="puddle" hidden aria-label="Evaporation comparison">
+<div class="stage">
+<div class="flexline"><span>Two equal puddles</span><span>Same airflow and humidity</span></div>
+<svg class="diagram" viewBox="0 0 540 272" role="img" aria-label="Side by side model of a cooler and a warmer puddle">
+<defs><g id="pond"><path d="M3 168H257V238Q257 254 241 254H19Q3 254 3 238Z" fill="#d8c3a9"/>
+<path d="M3 168H257M3 217H257M65 168V217M182 217V254" stroke="#947e6a" stroke-width="2"/>
+<rect x="3" y="3" width="254" height="251" rx="16" stroke="#1b2559" stroke-width="3" fill="none"/></g>
+<g id="mini"><circle r="6.8" fill="#fc6570"/><circle cx="-6" cy="5" r="4.1" fill="white"/><circle cx="6" cy="5" r="4.1" fill="white"/></g></defs>
+<g id="cool" transform="translate(0 6)"></g><g id="warm" transform="translate(280 6)"></g>
+</svg>
+<progress id="elapsed" value="0" max="1" aria-label="Comparison progress"></progress>
+<p class="mini">This model shows a pattern. The drying time and amount of water are illustrative.</p>
+</div>
+<div class="panel">
+<div class="eyebrow">Everyday science</div>
+<h2>Where did the water go?</h2>
+<p>Two wet patches start with the same amount of water. One stays at 20 °C and the other at 40 °C. Neither reaches boiling point.</p>
+<button class="strong" id="run">Start comparison</button>
+<p id="dryResult" aria-live="polite">Watch the surface of each puddle. Which one loses water faster?</p>
+<p class="tempNote">In this model, only the water temperature changes.</p>
+</div>
+</section>
+<section class="task" aria-label="Exploration ideas">
+<svg viewBox="0 0 50 54" aria-hidden="true"><g stroke="#352b21" stroke-width="2.3">
+<path d="M19 39C19 33 11 31 11 21A14 14 0 1 1 39 21C39 31 31 33 31 39Z" fill="#ffcf39"/>
+<path d="M19 39H31V44Q31 48 25 48T19 44Z" fill="white"/>
+<path d="M20 44H30M23 39L20 26L25 29L30 26L27 39M2 22H5M45 22H48M5 9L8 12M42 12L45 9M25 1V3M5 35L8 32M42 32L45 35"/>
+<path d="M17 20Q18 15 22 14" stroke="white" stroke-width="3.6"/></g></svg>
+<div aria-live="polite"><h2 id="taskTitle">Try this</h2><p id="prompt"></p></div>
+<div class="steps"><span id="counter">1 / 3</span>
+<button class="circle" id="prev" aria-label="Previous activity"><svg style="transform:rotate(180deg)"><use href="#arrow"/></svg></button>
+<button class="circle" id="next" aria-label="Next activity"><svg><use href="#arrow"/></svg></button>
+</div>
+</section>
+<nav class="trail" id="trail" aria-label="Lab activities"></nav>
+<section class="pad" id="notebook">
+<div class="row"><h2>My lab notes</h2><span id="saved">Saved in this browser</span></div>
+<p>Write your prediction before exploring. Record your observations as you go.</p>
+<label for="prediction">What will happen to the molecules when you heat water? Give a reason.</label>
+<textarea id="prediction" maxlength="500" rows="2" placeholder="I predict … because …"></textarea>
+<div class="grid3">
+<div><label for="solidNote">Ice · spacing and motion</label><textarea id="solidNote" maxlength="300" rows="3" placeholder="Look at one molecule and its neighbours."></textarea></div>
+<div><label for="liquidNote">Liquid · spacing and motion</label><textarea id="liquidNote" maxlength="300" rows="3" placeholder="How do the molecules change places?"></textarea></div>
+<div><label for="gasNote">Vapour · spacing and motion</label><textarea id="gasNote" maxlength="300" rows="3" placeholder="How far can one molecule travel?"></textarea></div>
+</div>
+<label for="reflection">Compare your prediction with what you saw. Why does a wet floor dry faster on a hot day?</label>
+<textarea id="reflection" maxlength="600" rows="3" placeholder="Use what you noticed about the movement of H₂O molecules."></textarea>
+<div class="row profileActions"><p>Earn 10 points once per activity. Your teacher can review your written notes.</p><button id="resume">Back to experiment</button><button class="strong" id="review">View my report</button></div>
+</section>
+<section class="pad recap" aria-labelledby="recapTitle">
+<h2 id="recapTitle">Compare the three states</h2>
+<p>Each picture shows six H₂O molecules. Look at how the spacing and arrangement change.</p>
+<div class="grid3">
+<article><svg viewBox="0 0 220 96" aria-label="Six molecules in two regular rows" role="img">
+<use href="#smallWater" x="63" y="23"/><use href="#smallWater" x="110" y="23"/><use href="#smallWater" x="157" y="23"/>
+<use href="#smallWater" x="63" y="68"/><use href="#smallWater" x="110" y="68"/><use href="#smallWater" x="157" y="68"/></svg>
+<h3>Ice · solid</h3><p>Molecules vibrate in an open, ordered structure. Ice keeps its shape and volume and is difficult to compress.</p></article>
+<article><svg viewBox="0 0 220 96" aria-label="Six closely spaced molecules in an irregular group" role="img">
+<use href="#smallWater" transform="translate(72 34) rotate(40)"/><use href="#smallWater" transform="translate(113 26) rotate(140)"/><use href="#smallWater" transform="translate(152 40) rotate(215)"/>
+<use href="#smallWater" transform="translate(64 68) rotate(305)"/><use href="#smallWater" transform="translate(99 60) rotate(25)"/><use href="#smallWater" transform="translate(136 69) rotate(70)"/></svg>
+<h3>Water · liquid</h3><p>Molecules stay close but slide past one another. Water takes the shape of its container, keeps its volume and is difficult to compress.</p></article>
+<article><svg viewBox="0 0 220 96" aria-label="Six widely spaced molecules in different orientations" role="img">
+<use href="#smallWater" transform="translate(25 22) rotate(200)"/><use href="#smallWater" transform="translate(97 32) rotate(65)"/><use href="#smallWater" transform="translate(164 19) rotate(260)"/>
+<use href="#smallWater" transform="translate(51 70) rotate(45)"/><use href="#smallWater" transform="translate(128 72) rotate(270)"/><use href="#smallWater" transform="translate(196 59) rotate(10)"/></svg>
+<h3>Water vapour · gas</h3><p>Molecules travel freely and spread out. A gas fills its container. The space between molecules makes it easier to compress.</p></article>
+</div>
+<h3>Key ideas</h3>
+<details><summary>What stays the same when water changes state?</summary><p>Every molecule keeps two hydrogen atoms bonded to one oxygen atom. Heating or cooling changes the motion and arrangement of the molecules. A change of state is a physical change.</p></details>
+<details><summary>How do melting and freezing differ?</summary><p>During melting, ice absorbs energy and molecules leave their fixed positions. During freezing, liquid water releases energy and molecules settle into an ordered structure. At normal atmospheric pressure, pure water can melt or freeze at 0 °C.</p></details>
+<details><summary>Why does a puddle evaporate without boiling?</summary><p>Some molecules at the surface have enough energy to escape into the air, even on a cool day. Boiling happens throughout the liquid when bubbles of water vapour can form. Pure water boils at 100 °C at normal atmospheric pressure.</p></details>
+<details><summary>Where do droplets on a cold glass come from?</summary><p>Water vapour in the air cools near the cold surface and forms liquid droplets. This change from gas to liquid is called condensation.</p></details>
+<details><summary>What does compressible mean?</summary><p>A compressible substance can be squeezed into a smaller volume. Imagine pushing the plunger of a sealed syringe. Air compresses easily because its molecules have room to move closer together. Liquid water barely changes volume.</p></details>
+</section>
+<div class="row" id="courseReturn"><button id="waterAll">Course report</button><button class="strong" id="nextWater">Atomic structure →</button></div><p class="mini">This lab works offline. Anyone using this browser can see saved profiles. <button id="manage">Manage profiles</button></p>
+</main>
+<section class="wrap" id="report" aria-labelledby="reportTitle" hidden>
+<div class="reportActions"><div class="languages" role="group" aria-label="Language · භාෂාව · மொழி"><button lang="en">English</button><button lang="si">සිංහල</button><button lang="ta">தமிழ்</button></div>
+<button id="back">← Back to lab</button>
+<div class="flexline"><button id="download">Download text</button><button class="strong" id="print">Print / Save PDF</button></div>
+</div>
+<article class="paper" id="paper">
+<div class="eyebrow" id="reportEyebrow">Seeing the Invisible · Lesson 02</div>
+<h2 id="reportTitle" tabindex="-1">States of water · Lab report</h2>
+<div class="row"><strong id="reportName"></strong><p id="reportDate"></p></div>
+<p class="noPrint"><button class="mini" id="reportEdit">Edit nickname</button></p>
+<div class="row totals"><div><div id="reportScore"></div><p id="reportCount"></p></div><div id="reportBadge"></div></div>
+<div id="courseResults"></div><div id="waterResults"><h3>My prediction and reason</h3><p class="response" id="rPrediction"></p>
+<h3>Experiments</h3>
+<table aria-label="Completed lab actions and points"><tbody id="results"></tbody></table>
+<h3>My observations</h3>
+<table class="wide" aria-label="Notes on spacing and motion"><tbody id="observations"></tbody></table>
+<h3>My explanation</h3><p class="response" id="rReflection"></p>
+</div><p id="feedback"></p>
+<p class="mini">Points record activity completion. The written work is for teacher review. This report was generated locally and has no effect on school marks.</p>
+</article>
+<p class="mini noPrint">Save your report to keep a copy or share it with your teacher. Nothing is submitted automatically.</p>
+</section>
+<dialog id="profile" aria-labelledby="profileTitle">
+<form id="profileForm">
+<div class="row"><h2 id="profileTitle">Learner profile</h2><button class="circle" type="button" id="dismiss" aria-label="Close profile">✕</button></div>
+<p>Use a nickname such as Atom Owl. Leave out your full name and school details.</p>
+<label for="nickname">Nickname</label>
+<input class="field" id="nickname" required maxlength="24" autocomplete="off" placeholder="Your nickname">
+<div class="profileActions"><button type="submit" class="strong" id="saveName">Save name</button><button type="button" id="remove">Delete profile</button></div>
+<div id="switcher"><h3>Switch learner</h3><div id="profiles"></div></div>
+<p id="privacy" class="note"></p>
+</form>
+</dialog>
+<dialog id="guide" aria-labelledby="guideTitle">
+<div class="row"><h2 id="guideTitle">Lab guide</h2><button class="circle" id="close" aria-label="Close lab guide"><svg viewBox="0 0 24 24"><path d="M5 5L19 19M19 5L5 19"/></svg></button></div>
+<h3>Build your lab report</h3><p>Add a nickname and write your prediction in My lab notes below the activities. Follow each yellow instruction to earn 10 points. Complete all six activities to unlock Particle Pro. Reset returns the model to room temperature and keeps your points and notes.</p>
+<h3>Heat and cool</h3><p>Drag the slider or use the arrow keys to change the temperature by 1 °C. Select Solid, Liquid or Gas to jump straight to an example.</p>
+<h3>Follow one molecule</h3><p>Tap a molecule or choose “Track a molecule”. Follow the yellow ring as you heat and cool the water. Each H₂O molecule keeps its two white hydrogen atoms and one red oxygen atom.</p>
+<h3>Look closely</h3><p>Pause the motion or tap the speed control to cycle through normal, double and half speed. Compare how far each molecule travels in the same amount of time.</p>
+<p class="note">This simplified model assumes normal atmospheric pressure. At 0 °C and 100 °C two states can coexist. The model shows one possible mixture. Sizes, speeds, spacing and transition times are exaggerated for visibility. The beaker frames the view of the gas.</p>
+</dialog>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), canvas=$('scene'), ctx=canvas.getContext('2d');
+const ink='#1b2559', tau=Math.PI*2;
+const modes=[
+ ['Solid','cube','Ice','Molecules vibrate around fixed positions. The open structure of ice gives it a fixed shape and makes it less dense than liquid water.'],
+ ['Liquid','drop','Liquid water','Molecules stay close together but slide past one another. That’s why liquid water flows and takes the shape of its container.'],
+ ['Gas','vapour','Water vapour','Molecules move freely in all directions and spread out to fill the available space. Each molecule is still H₂O.'],
+ ['Solid + liquid','cube','Melting or freezing','At 0 °C, ice and water can coexist. Heating frees molecules from their fixed positions. Cooling locks them into place.'],
+ ['Liquid + gas','vapour','Boiling or condensing','At 100 °C, liquid and vapour can coexist. Heating turns liquid into gas. Cooling brings molecules together as liquid.']
+];
+
+const presets=[...document.querySelectorAll('[data-value]')];
+let mode=1, temp=25, tracked=-1, speed=1, paused=false, task=0, clock=0;
+let width,height,scale,left,topY,last=0,water=203,ice=0;
+const particles=[];
+const activities=[
+ ['Freeze','Track a molecule in liquid water, then cool it below 0 °C.','The same H₂O molecule now vibrates around a fixed position. Ice keeps its shape.'],
+ ['Melt','Start with solid ice, then warm it to liquid water between 1 and 99 °C.','Melting frees molecules to slide past each other. Their size and chemical formula stay the same.'],
+ ['Warm up','Set the liquid to 1–10 °C. Then warm it to 90–99 °C without boiling.','Warmer liquid molecules move faster on average. Notice that each molecule stays the same size.'],
+ ['Boil','Start with liquid water. Heat it above 100 °C to see water vapour.','At normal pressure, water boils at 100 °C. Vapour bubbles form throughout the liquid during boiling.'],
+ ['Condense','Track a molecule in the gas. Cool it to between 1 and 99 °C.','Water vapour becomes liquid. This is how water droplets form on the outside of a cold glass.'],
+ ['Evaporate','Run the puddle comparison to see how temperature affects evaporation.','Faster molecules can escape from the surface below boiling point. The warmer puddle dries faster.']
+];
+const fields=['prediction','solidNote','liquidNote','gasNote','reflection'];
+const courses=[
+ ['Introduction to matter','Investigate air, sort everyday examples and watch particles spread.','#ffe1e9','Matter Scout',
+ ['Air & space','Sort matter','Diffusion'],'What happens to trapped air when you press a syringe plunger?','How do the syringe and dye models show that air and water are made of particles?'],
+ ['States of water','Track a water molecule through ice, liquid water and vapour.','#e9e3ff','Particle Pro',activities.map(a=>a[0])],
+ ['Atomic structure','Build atoms, compare isotopes and fill electron shells.','#d9f2fd','Atom Architect',
+ ['Build carbon','Isotopes','Shells'],'What makes a carbon atom carbon?','Explain the difference between an isotope and an ion. Compare the shells of sodium and calcium.'],
+ ['Elements, compounds & mixtures','Join atoms, mix substances and write formulae using valency.','#e7f8c6','Formula Finder',
+ ['Molecules','Mixtures','Valency'],'Will two atoms in a molecule always make a compound?','Compare O₂, H₂O and air. How does a subscript change the meaning of a formula?'],
+ ['Chemical bonding','Transfer or share electrons, then test electrical conductivity.','#fff3c4','Bond Builder',
+ ['Transfer','Sharing','Conductivity'],'Which solution will light a bulb, salt or sugar? Give a reason.','Use ions and shared electrons to explain the difference between the two solutions.'],
+ ['Physical & chemical changes','Use particle diagrams to investigate changes and count atoms.','#ffe3cf','Change Detective',
+ ['Compare','Count atoms','Sort changes'],'Will the number of iron atoms change when iron rusts?','Give evidence for one physical and one chemical change. What happens to the atoms?'],
+ ['Everyday applications','Explain droplets on a glass and sugar dissolving in tea.','#d7f5ee','Science Storyteller',
+ ['Cold glass','Sweet tea','My example'],'Where does the water on the outside of a cold glass come from?','Write an observation from everyday life. Describe what particles do and use a chemical formula where relevant.']
+];
+
+let lesson=-1,step=0,model={},reportKind='course',returnTo=-1;
+const makeProgress=()=>courses.map(()=>({wins:['','',''],notes:['',''],step:0}));
+function cleanCourse(input){
+ return makeProgress().map((p,i)=>{
+  const r=input?.[i];
+  const read=(v,n)=>typeof v==='string'?v.slice(0,n):'';
+  return {wins:p.wins.map((_,j)=>read(r?.wins?.[j],300)),notes:p.notes.map((_,j)=>read(r?.notes?.[j],j?800:450)),step:[0,1,2].includes(r?.step)?r.step:0};
+ });
+}
+const wins=(i,r=learner())=>i===1?r.results:r.course[i].wins;
+const points=(i,r=learner())=>wins(i,r).filter(Boolean).length*(i===1?10:20);
+const fullScore=(r=learner())=>courses.reduce((n,_,i)=>n+points(i,r),0);
+function ball(x,y,r,color,label=''){
+ return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+color+'"/><ellipse cx="'+(x-r*.31)+'" cy="'+(y-r*.46)+'" rx="'+r*.29+'" ry="'+r*.17+'" fill="#ffffff99" stroke="none"/>'+(label?txt(x,y+5,label,r<17):'');
+}
+const txt=(x,y,s,tiny=false)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" class="'+(tiny?'tiny':'')+'">'+s+'</text>';
+const line=(x,y,X,Y,extra='')=>'<path d="M'+x+' '+y+'L'+X+' '+Y+'" '+extra+'/>';
+const group=(body,x,y,k=1)=>'<g transform="translate('+x+' '+y+') scale('+k+')">'+body+'</g>';
+const many=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('');
+function h2o(x,y,k=1){
+ return group(ball(0,0,22,'#ff767d')+ball(-22,17,14,'white')+ball(22,17,14,'white'),x,y,k);
+}
+function cup(x,y,color,level=95){
+ return group('<path d="M-80 -82H80L73 68Q72 81 57 82H-57Q-72 81 -73 68Z" fill="#f9feff"/><path d="M-74 '+(76-level)+'Q-44 '+(65-level)+' 0 '+(76-level)+'T74 '+(76-level)+'L69 65Q69 77 56 77H-56Q-69 77 -69 65Z" fill="'+color+'"/><path d="M-62 -61L-58 45" stroke="white" stroke-width="6"/><rect x="-86" y="-90" width="172" height="13" rx="6" fill="#d9f2fd"/>',x,y)
+}
+function art(i){
+ let a=[
+ '<path d="M0 15Q-17 24 -3 41T-6 61" fill="none"/><path d="M-7 23L0 8L8 23Z" fill="#ff6fb1"/>'+ball(0,-19,38,'#ff6fb1')+'<path d="M-56 28H-30M30 28H56M-44 19L-55 12M43 19L54 12"/>',
+ h2o(0,-6,1.66),
+ many(3,j=>'<ellipse rx="61" ry="21" transform="rotate('+j*60+')" fill="none"/>')+ball(0,0,18,'#ff7979')+ball(55,9,8,'#ffd23f')+ball(-29,-46,8,'#62ccf5')+ball(-25,47,8,'#b6ea5c'),
+ line(-37,22,0,-20)+line(0,-20,43,19)+ball(0,-20,28,'#62ccf5')+ball(-38,22,23,'#ff919e')+ball(43,19,23,'#ff919e'),
+ '<rect x="-38" y="-28" width="76" height="56" fill="#b7a6ff" rx="7" transform="rotate(-32)"/>'+ball(-35,22,28,'#ff919e','+')+ball(35,-22,28,'#b6ea5c','−'),
+ '<path d="M-17 -48V-12L-55 37Q-64 52 -42 52H42Q64 52 55 37L17 -12V-48Z" fill="white"/><path d="M-29 8Q-14 -3 0 8T29 8L53 39Q57 48 41 48H-41Q-57 48 -53 39Z" fill="#af98fa"/><rect x="-23" y="-55" width="46" height="12" rx="5" fill="#d9f2fd"/>'+ball(-12,23,6,'white')+ball(10,32,7,'white')+ball(3,-9,5,'#b7a6ff'),
+ '<path d="M28 -12H49C74 -12 66 26 31 26" fill="white"/><path d="M-45 -23H40V12Q40 49 -4 49Q-45 49 -45 12Z" fill="#ffd23f"/><ellipse cx="-2" cy="-23" rx="43" ry="10" fill="#b96b3d"/><path d="M-52 50H50M-17 -39q-7 -8 0 -17M3 -39q7 -8 0 -17M21 -39q-7 -8 0 -17" fill="none"/>'
+ ][i];
+ return '<svg viewBox="-112 -70 224 140" stroke="#1b2559" stroke-width="3" aria-hidden="true">'+a+'<path d="M-80 -20Q-79 -10 -70 -10Q-79 -9 -80 1Q-81 -9 -90 -10Q-81 -10 -80 -20ZM72 24Q73 34 82 34Q73 35 72 45Q71 35 62 34Q71 34 72 24Z" fill="white" stroke-width="2"/></svg>';
+}
+
+const key='seeingInvisible.science.course.v1';
+function blank(name=''){return {name,last:0,course:makeProgress(),results:activities.map(()=>''),notes:fields.map(()=>''),task:0}}
+let local=true,records=[blank()],active=0,adding=false;
+try{
+ const raw=JSON.parse(localStorage.getItem(key)||localStorage.getItem('seeingInvisible.waterLab.profiles.v1'));
+ if(raw && Array.isArray(raw.records)&&raw.records.length){
+  const clean=raw.records.filter(r=>r&&typeof r.name==='string'&&Array.isArray(r.notes)&&Array.isArray(r.results)).map(r=>({
+   name:r.name.slice(0,24),last:Number.isInteger(r.last)&&courses[r.last]?r.last:0,course:cleanCourse(r.course),results:activities.map((_,i)=>typeof r.results[i]==='string'?r.results[i].slice(0,160):''),
+   notes:fields.map((id,i)=>String(r.notes[i]||'').slice(0,$(id).maxLength)),
+   task:Number.isInteger(r.task)&&activities[r.task]?r.task:0
+  }));
+  if(clean.length){records=clean;active=Number.isInteger(raw.active)&&records[raw.active]?raw.active:0}
+ }
+}catch{local=false}
+const learner=()=>records[active];
+function save(){
+ try{
+  localStorage.setItem(key,JSON.stringify({records,active}));local=true;
+ }catch{local=false}
+ $('storageNotice').hidden=local;
+ $('jumpNotes').textContent=learner().notes[0].trim()?'My lab notes':'Make a prediction';
+ $('saved').textContent=local?'Saved in this browser':'Session only · save a report';
+}
+function openProfile(create=false){
+ adding=create;
+ $('nickname').value=adding?'':learner().name;
+ $('nickname').setCustomValidity('');
+ $('profileTitle').textContent=adding?'New learner':'Learner profile';
+ $('saveName').textContent=adding?'Create profile':'Save nickname';
+ $('remove').hidden=adding;
+ $('privacy').textContent=local?'Names, points and notes stay in this browser. Each profile is visible to anyone using it. On a shared computer, save your report and delete your profile when you finish.':'This browser cannot save progress. Download your report before you leave.';
+ $('profiles').replaceChildren();
+ records.forEach((r,i)=>{
+  if(i===active)return;
+  const btn=document.createElement('button');btn.type='button';btn.textContent=(r.name||'Guest')+' · '+fullScore(r)+' pts';
+  btn.onclick=()=>switchTo(i);$('profiles').append(btn);
+ });
+ const another=document.createElement('button');another.type='button';another.textContent=adding?'Cancel new profile':'+ New learner';
+ another.onclick=()=>openProfile(!adding);
+ $('profiles').append(another);
+ if(!$('profile').open)$('profile').showModal();
+ $('nickname').focus();$('nickname').select();
+}
+function switchTo(i){
+ active=i;$('profile').close();stopRun();reset();restore();save();
+ openLesson(-1);
+}
+$('profileForm').onsubmit=e=>{
+ e.preventDefault();
+ const name=$('nickname').value.trim().replace(/\s+/g,' ');
+ if(!name||records.some((r,i)=>(adding||i!==active)&&r.name.toLowerCase()===name.toLowerCase())){
+  $('nickname').setCustomValidity(tr(name?'This nickname already exists. Switch to that learner or choose a different name.':'Please enter a nickname.'));
+  $('nickname').reportValidity();return;
+ }
+ if(adding){records.push(blank(name));switchTo(records.length-1)}
+ else{learner().name=name;save();updateScore();refreshHome();$('profile').close();if(!$('report').hidden)renderReport()}
+};
+$('nickname').oninput=()=>$('nickname').setCustomValidity('');
+$('remove').onclick=()=>{
+ if(!confirm(tr('Delete this profile, including its points and notes? Save a report first if you want to keep a copy.')))return;
+ records.splice(active,1);
+ if(!records.some(r=>!r.name))records.push(blank());
+ switchTo(records.findIndex(r=>!r.name));
+};
+$('dismiss').onclick=()=>$('profile').close();
+for(const id of ['learner','reportEdit','manage'])$(id).onclick=()=>openProfile();
+fields.forEach((id,i)=>$(id).oninput=()=>{learner().notes[i]=$(id).value;save()});
+function restore(){
+ fields.forEach((id,i)=>$(id).value=learner().notes[i]);
+ setTask(learner().task);
+}
+let start=null,runId=0;
+activities.forEach(([name],i)=>{
+ const button=document.createElement('button');
+ button.append(document.createElement('b'),document.createTextNode(name));
+ button.onclick=()=>{setTask(i);bringIntoView()};
+ $('trail').append(button);
+ $('meter').append(document.createElement('i'));
+});
+function bringIntoView(){
+ const view=task===5?$('puddle'):$('lab');
+ if(view.getBoundingClientRect().top<0)view.scrollIntoView({block:'start'});
+}
+function updateScore(){
+ const {results,name}=learner(),count=results.filter(Boolean).length;
+ $('learnerName').textContent=name||'Add name';
+ $('learner').setAttribute('aria-label',name?'Manage profile for '+name:'Add a nickname');$('learner').title=name?'Manage profile for '+name:'Add a nickname';
+ $('score').textContent=(count*10)+' / 60 pts';
+ $('badge').hidden=count!==activities.length;
+ $('next').title=task===5&&count===6?'View completed report':'Next activity';
+ $('next').setAttribute('aria-label',$('next').title);
+ results.forEach((entry,i)=>{
+  const button=$('trail').children[i];
+  button.firstChild.textContent=entry?'✓':String(i+1);
+  button.setAttribute('aria-label',activities[i][0]+(entry?', complete':', 10 points available'));
+  button.setAttribute('aria-current',task===i);
+  button.classList.toggle('done',!!entry);
+  $('meter').children[i].classList.toggle('earned',!!entry);
+ });
+}
+function taskCopy(){
+ const done=!!learner().results[task],a=activities[task];
+ $('taskTitle').textContent=a[0]+(done?' · 10 points earned':' · 10 points');
+ document.querySelector('.task').classList.toggle('success',done);
+ $('prompt').textContent=done?a[2]:start!==null?[
+  'Keep the yellow ring on this molecule and select Solid.',
+  'Warm the ice to between 1 and 99 °C. Watch the molecules leave their fixed positions.',
+  'Now slide up to 90–99 °C. Keep the water liquid.',
+  'Heat above 100 °C. Watch the molecules spread out.',
+  'Keep tracking the same molecule and select Liquid.'
+ ][task]:a[1];
+}
+function observe(){
+ if(task===5||learner().results[task])return;
+ const before=start;
+ if((task===0||task===4)&&tracked!==start?.particle)start=null;
+ const initial=[mode===1&&tracked>=0,mode===0,temp>=1&&temp<=10,mode===1,mode===2&&tracked>=0];
+ if(task===2&&mode!==1)start=null;
+ const final=[mode===0,mode===1,temp>=90&&temp<100,mode===2,mode===1];
+ if(start&&final[task]){
+  const line=['Followed one H₂O molecule into ice','Melted ice into liquid water','Warmed liquid water','Changed liquid water into vapour','Followed one H₂O molecule back into liquid'][task];
+  award(line+' ('+start.temp+' °C → '+temp+' °C).');
+  return;
+ }
+ if(initial[task]&&!start)start={temp,particle:tracked};
+ if(start!==before)taskCopy();
+}
+function award(evidence){
+ if(learner().results[task])return;
+ learner().results[task]=evidence;start=null;updateScore();taskCopy();save();
+}
+function setTask(i){
+ stopRun();start=null;
+ task=(i+activities.length)%activities.length;
+ learner().task=task;
+ $('counter').textContent=(task+1)+' / '+activities.length;
+ $('lab').hidden=task===5;$('puddle').hidden=task!==5;
+ updateScore();taskCopy();observe();save();
+}
+function stopRun(){
+ cancelAnimationFrame(runId);runId=0;
+ $('run').disabled=false;$('run').textContent='Start comparison';
+ $('elapsed').value=0;
+ $('dryResult').textContent='Watch the surface of each puddle. Which one loses water faster?';
+ paintPonds(0);
+}
+function paintPonds(f){
+ for(const [id,n] of [['cool',0],['warm',1]]){
+  const loss=f*(n ? .78 : .3),rx=100*Math.sqrt(1-loss);
+  const g=$(id);
+  const pond=g.querySelector('.water');
+  pond.setAttribute('rx',rx);pond.setAttribute('ry',rx*.24);
+  g.querySelectorAll('.escape').forEach((m,i)=>{
+   const v=(f*(n?4:2)+i/(n?7:3))%1;
+   const x=130+rx*.78*Math.sin(18*i+1)+Math.sin(v*9+i)*6;
+   m.setAttribute('transform','translate('+x+','+(192-v*125)+') rotate('+(v*270+i*15)+')');
+   m.setAttribute('opacity',f===0?0:Math.min(1,(1-v)*5));
+  });
+ }
+}
+for(const [id,n] of [['cool',0],['warm',1]]){
+ $(id).innerHTML='<rect x="3" y="3" width="254" height="251" rx="16" fill="'+(n?'#ffe3cf':'#d9f2fd')+'"/><use href="#pond"/><text x="130" y="35" text-anchor="middle">'+(n?'Warmer · 40 °C':'Cooler · 20 °C')+'</text><ellipse class="water" cx="130" cy="195" fill="#62ccf5" stroke="#1b2559" stroke-width="2.2"/>'+('<use class="escape" href="#mini" stroke="#1b2559" stroke-width="1.4"/>').repeat(n?7:3);
+}
+$('run').onclick=()=>{
+ $('run').disabled=true;$('run').textContent='Comparing…';
+ $('dryResult').textContent='The white and red groups are H₂O molecules escaping into the air.';
+ const begin=performance.now(),duration=matchMedia('(prefers-reduced-motion: reduce)').matches?0:6000;
+ function tick(now){
+  const f=duration?Math.max(0,Math.min(1,(now-begin)/duration)):1;
+  paintPonds(f);$('elapsed').value=f;
+  if(f<1){runId=requestAnimationFrame(tick);return}
+  runId=0;$('run').disabled=false;$('run').textContent='Compare again';
+  $('dryResult').textContent='The 40 °C puddle lost more water in the same time. More molecules had enough energy to escape from its surface as invisible water vapour.';
+  award('Compared surface evaporation at 20 °C and 40 °C.');
+ }
+ runId=requestAnimationFrame(tick);
+};
+function renderWater(){
+ const {name,results,notes}=learner(),count=results.filter(Boolean).length;
+ $('reportName').textContent='Learner · '+(name||'Guest');
+ $('reportDate').textContent=new Date().toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+ $('reportScore').textContent=count*10+' / 60 points';
+ $('reportCount').textContent=count+' of 6 activities complete';
+ $('reportBadge').replaceChildren();
+ if(count===6){const badge=$('badge').cloneNode(true);badge.removeAttribute('id');badge.lastChild.textContent='Particle Pro';badge.hidden=false;$('reportBadge').append(badge)}
+ else $('reportBadge').textContent='Particle Pro · '+(6-count)+' to go';
+ const entry=i=>notes[i].trim()||'No response recorded.';
+ $('rPrediction').textContent=entry(0);$('rReflection').textContent=entry(4);
+ $('results').replaceChildren();$('observations').replaceChildren();
+ function row(id,values){
+  const tr=document.createElement('tr');
+  values.forEach((v,i)=>{const cell=document.createElement(i?'td':'th');cell.textContent=v;tr.append(cell)});
+  $(id).append(tr);
+ }
+ results.forEach((v,i)=>row('results',[activities[i][0],v||'Pending',v?'10 / 10':'0 / 10']));
+ ['Ice','Liquid water','Water vapour'].forEach((label,i)=>row('observations',[label,entry(i+1)]));
+ const next=results.findIndex(v=>!v);
+ $('feedback').textContent=next>=0?'Try '+activities[next][0]+' next. '+activities[next][1]:notes.some(n=>!n.trim())?'Particle Pro earned! Finish your lab notes to explain what happened to the molecules.':'Particle Pro earned! Read your prediction and explanation together. What changed in your thinking?';
+}
+function showReport(){reportKind='water';returnTo=1;
+ renderReport();$('activity').hidden=true;document.querySelector('header').hidden=true;
+ $('report').hidden=false;$('reportTitle').focus();window.scrollTo(0,0);
+}
+$('jumpNotes').onclick=()=>{$('notebook').scrollIntoView();$('prediction').focus({preventScroll:true})};
+$('resume').onclick=()=>{const lab=task===5?$('puddle'):$('lab');lab.scrollIntoView();(task===5?$('run'):$('temp')).focus({preventScroll:true})};
+$('openReport').onclick=$('review').onclick=showReport;
+$('back').onclick=()=>{displayPage(returnTo);if(returnTo===1)resize()};
+$('print').onclick=()=>window.print();
+window.addEventListener('beforeprint',()=>{if($('report').hidden)reportKind='course';renderReport()});
+$('download').onclick=()=>{
+ const lines=[$('paper').innerText.replace(tr('Edit nickname'),'')];
+ const link=document.createElement('a');
+ const url=URL.createObjectURL(new Blob([lines.join('\r\n')],{type:'text/plain;charset=utf-8'}));
+ link.href=url;link.download='Science report - '+(learner().name||'Guest').replace(/[^\p{L}\p{M}\p{N} _-]/gu,'_')+'.txt';
+ link.click();setTimeout(()=>URL.revokeObjectURL(url),10000);
+};
+
+function setTemperature(t){
+ temp=t;
+ $('temp').value=t;
+ $('temp').setAttribute('aria-valuetext',t+' degrees Celsius');
+ $('reading').innerHTML=String(t).replace('-','−')+'<span>°C</span>';
+ const newMode=t<0?0:t===0?3:t<100?1:t===100?4:2;
+ const changed=newMode!==mode;
+ if(changed){
+  mode=newMode;
+  const [state,icon,heading,desc]=modes[mode];
+  $('state').textContent=state;
+  $('stateIcon').setAttribute('href','#'+icon);
+  $('heading').textContent=heading;
+  $('description').textContent=desc;
+  presets.forEach((b,i)=>b.setAttribute('aria-pressed',i===mode));
+  for(const p of particles){
+   p.dx=Math.cos(p.angle)*1.3;p.dy=Math.sin(p.angle)*1.3;
+  }
+ }
+ if(paused&&changed){settle();draw()}
+ if(!resetting)observe();
+}
+function setTracking(i){
+ tracked=i;
+ if(!resetting)observe();
+ $('track').setAttribute('aria-pressed',i>=0);
+ $('track').querySelector('span').textContent=i<0?'Track a molecule':'Stop tracking';
+ draw();
+}
+function toggleMotion(value){
+ paused=value;
+ $('motion').querySelector('use').setAttribute('href',paused?'#play':'#pause');
+ $('motion').title=(paused?'Play':'Pause')+' motion';
+ $('motion').setAttribute('aria-label',$('motion').title);
+}
+function changeSpeed(n){
+ speed=n;$('speed').textContent=n+'×';
+ $('speed').setAttribute('aria-label','Change speed, currently '+n+' times');
+}
+function zoom(on){
+ document.body.classList.toggle('large',on);
+ $('zoom').title=on?'Exit expanded view':'Expand lab';
+ $('zoom').setAttribute('aria-label',$('zoom').title);
+ $('zoom').querySelector('use').setAttribute('href',on?'#shrink':'#expand');
+ for(const el of document.querySelectorAll('header,.dashboard,.task,.trail,.pad,main>.mini,#courseReturn'))el.inert=on;
+ resize();
+}
+let resetting=false;
+function reset(){
+ resetting=true;start=null;
+ clock=0;water=203;ice=0;
+ particles.length=0;
+ for(let i=0;i<24;i++){
+  const row=Math.floor(i/6),col=i%6;
+  particles.push({i,x:207+col*49+Math.random()*12-6,y:228+row*46+Math.random()*10-5,
+   dx:Math.random()*2-1,dy:Math.random()*2-1,angle:Math.random()*tau,seed:Math.random()*tau,
+   ax:203+col*49+(row%2)*10,ay:196+row*56});
+ }
+ toggleMotion(matchMedia('(prefers-reduced-motion: reduce)').matches);
+ setTemperature(25);changeSpeed(1);setTracking(-1);resetting=false;
+}
+$('temp').oninput=e=>setTemperature(+e.target.value);
+presets.forEach(b=>b.onclick=()=>setTemperature(+b.dataset.value));
+$('reset').onclick=()=>{reset();setTask(task)};
+$('motion').onclick=()=>toggleMotion(!paused);
+$('speed').onclick=()=>changeSpeed(speed===1?2:speed===2 ? .5 : 1);
+$('track').onclick=()=>setTracking(tracked<0?14:-1);
+$('zoom').onclick=()=>zoom(!document.body.classList.contains('large'));
+$('help').onclick=()=>$('guide').showModal();
+$('close').onclick=()=>$('guide').close();
+$('prev').onclick=()=>{setTask(task-1);bringIntoView()};
+$('next').onclick=()=>{if(task===5&&learner().results.every(Boolean)){showReport();return}setTask(task+1);bringIntoView()};
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&document.body.classList.contains('large'))zoom(false);
+});
+function hit(e){
+ const r=canvas.getBoundingClientRect(),x=(e.clientX-r.left-left)/scale,y=(e.clientY-r.top-topY)/scale;
+ let d=26, result=-1;
+ for(const p of particles){const dist=Math.hypot(p.x-x,p.y-y);if(dist<d){d=dist;result=p.i}}
+ return result;
+}
+canvas.onpointermove=e=>canvas.style.cursor=hit(e)>=0?'pointer':'default';
+canvas.onclick=e=>{const i=hit(e);if(i>=0)setTracking(i===tracked?-1:i)};
+
+// At a phase boundary, partition the view into two regions to show coexistence.
+function phase(p){
+ if(mode===3)return p.i<12?0:1;
+ if(mode===4)return p.i<12?2:1;
+ return mode;
+}
+const levels=[168,203,406,176,295], depths=[251,0,0,111,0];
+function settle(){
+ water=levels[mode];ice=depths[mode];
+ for(const p of particles){
+  const kind=phase(p);
+  if(!kind){p.x=p.ax;p.y=p.ay}
+  else{
+   const row=Math.floor(p.i/6);
+   p.x=207+(p.i%6)*49+Math.sin(p.seed)*7;
+   p.y=(kind===2?123+row*80:229+row*46)+Math.cos(p.seed)*6;
+  }
+ }
+}
+function advance(dt){
+ clock+=dt;
+ const ease=1-Math.exp(-dt*5);
+ water+=(levels[mode]-water)*ease;
+ ice+=(depths[mode]-ice)*ease;
+ for(const p of particles){
+  const kind=phase(p);
+  if(kind===0){
+   const amp=1.2+(temp+30)*.055;
+   p.x+=(p.ax-p.x)*(1-Math.exp(-dt*6))+Math.sin(clock*33+p.seed)*dt*amp*27;
+   p.y+=(p.ay-p.y)*(1-Math.exp(-dt*6))+Math.cos(clock*29+p.seed)*dt*amp*25;
+   p.angle+=Math.sin(clock*19+p.seed)*dt*1.5;
+   continue;
+  }
+  const flying=kind===2;
+  const v=flying?133+(temp-100)*1.7:16+temp*.51;
+  const theta=Math.atan2(p.dy,p.dx)+(Math.random()-.5)*Math.sqrt(dt)*(flying ? .6 : 3.8);
+  p.dx=Math.cos(theta);p.dy=Math.sin(theta);
+  p.x+=p.dx*v*dt;p.y+=p.dy*v*dt;
+  p.angle+=dt*(.35+Math.sin(clock*.92+p.seed)*1.25)*(flying?2:1);
+  const low=flying?117:mode===3?309:levels[mode]+24;
+  const high=flying&&mode===4?267:373;
+  if(p.y<low){p.y+=(low-p.y)*Math.min(1,dt*6);p.dy=Math.abs(p.dy)}
+  if(p.y>high){p.y-=(p.y-high)*Math.min(1,dt*6);p.dy=-Math.abs(p.dy)}
+  if(p.x<196){p.x=196;p.dx=Math.abs(p.dx)}
+  if(p.x>464){p.x=464;p.dx=-Math.abs(p.dx)}
+ }
+ // Separate close neighbours and exchange their normal velocity components.
+ for(let i=0;i<particles.length;i++){
+  const a=particles[i];if(!phase(a))continue;
+  for(let j=i+1;j<particles.length;j++){
+   const b=particles[j];if(phase(a)!==phase(b))continue;
+   let x=b.x-a.x,y=b.y-a.y,d=x*x+y*y;
+   if(d>=42*42||d<.0001)continue;
+   d=Math.sqrt(d);x/=d;y/=d;
+   const push=(42-d)*.48;
+   a.x-=x*push;a.y-=y*push;b.x+=x*push;b.y+=y*push;
+   const impulse=(a.dx-b.dx)*x+(a.dy-b.dy)*y;
+   if(impulse>0){a.dx-=x*impulse;a.dy-=y*impulse;b.dx+=x*impulse;b.dy+=y*impulse}
+  }
+ }
+}
+function path(d,fill,stroke,w=2){
+ const shape=typeof d==='string'?new Path2D(d):d;
+ if(fill){ctx.fillStyle=fill;ctx.fill(shape)}
+ if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=w;ctx.stroke(shape)}
+}
+function oval(x,y,rx,ry,fill,stroke,w){
+ const shape=new Path2D();shape.ellipse(x,y,rx,ry,0,0,tau);path(shape,fill,stroke,w);
+}
+function gradient(x,y,x2,y2,...stops){
+ const g=ctx.createLinearGradient(x,y,x2,y2);
+ for(const [pos,color] of stops)g.addColorStop(pos,color);
+ return g;
+}
+function star(x,y,s,fill){
+ ctx.save();ctx.translate(x,y);ctx.scale(s,s);
+ path('M0 -15Q2 -2 12 0Q2 2 0 15Q-2 2 -12 0Q-2 -2 0 -15Z',fill,ink,2/s);
+ ctx.restore();
+}
+function molecule(p){
+ ctx.save();ctx.translate(p.x,p.y);
+ if(tracked===p.i){
+  oval(0,0,26,26,'#fff395a8',ink,6);
+  oval(0,0,26,26,null,'#ffde28',4);
+ }
+ ctx.rotate(p.angle);
+ if(phase(p)===2 && !paused){
+  ctx.save();ctx.rotate(Math.atan2(p.dy,p.dx)-p.angle);
+  path('M-25 -5H-37M-24 3H-31',null,'#4757978c',2);ctx.restore()
+ }
+ oval(0,0,12.7,12.7,'#ff6467',ink,2.1);
+ path('M-10 5Q2 11 10 -5Q12 3 6 8Q-2 15 -10 5','#e43c53');
+ oval(-4,-5,3.6,2.45,'#ffbaba');
+ for(const x of [-12,12]){
+  oval(x,9.4,7.8,7.8,'white',ink,1.9);
+  path('M'+(x-5)+' 12 q7 2 10 -6 q3 7 -4 9 q-4 1 -6 -3','#b8cef5');
+ }
+ ctx.restore();
+}
+const glass=new Path2D('M166 66L171 377Q171 406 208 409Q330 423 452 409Q489 406 489 377L494 66Z');
+function draw(){
+ if(!scale)return;
+ ctx.setTransform(canvas.width/width,0,0,canvas.height/height,0,0);
+ ctx.clearRect(0,0,width,height);
+ ctx.translate(left,topY);ctx.scale(scale,scale);
+ ctx.lineJoin='round';ctx.lineCap='round';
+ oval(330,405,221,22,'#bcb2e9');
+ path('M78 404H582M55 404H66M597 404H612',null,ink,2.7);
+ star(111,192,1.13,'#ffda48');star(85,223,.56,'white');
+ star(544,129,.81,'white');star(571,154,.47,'white');
+ star(562,332,.98,'#ffda48');
+ path('M105 316l-18 -3M109 326l-12 7M550 226l15 -7M553 236l23 1',null,ink,3);
+ path(glass,gradient(165,0,495,0,[0,'#adceff'],[.07,'#e0f4ff'],[.24,'#f8ffffcc'],[.78,'#e7faffbf'],[.95,'#ceebff'],[1,'#a2beef']));
+ ctx.save();ctx.clip(glass);
+ if(water<405.9 && ice<250){
+  const y=water;
+  ctx.save();ctx.translate(0,y);
+  const rip=5*Math.sin(clock*2);
+  path('M160 0 Q220 '+(-14+rip)+' 312 0 T500 0V270H160Z',gradient(0,0,0,215,[0,'#7de6ff'],[.55,'#54c9ff'],[1,'#3699f0']),'#2360b6',2.5);
+  path('M160 0 Q220 '+(-14+rip)+' 312 0 T500 0 Q428 '+(22-rip)+' 327 11 T160 0Z','#b0f4ff','#2769bc',2);
+  path('M214 -2Q245 -5 278 -2M394 8Q419 9 445 6',null,'white',3.5);
+  ctx.restore();
+  for(let i=0;i<26;i++){
+   const x=182+(i*79)%296, y=389-((i*31+clock*14) % Math.max(1,384-water));
+   if(y>water+8)oval(x,y,2+i%3,2+i%3,'#ffffff2b','#ffffff9c',1.55);
+  }
+ }
+ if(ice>.3){
+  ctx.save();ctx.translate(0,water);ctx.beginPath();ctx.rect(160,-8,340,ice+8);ctx.clip();
+  path('M164 3L206 -3L248 2L340 -2L367 2L445 -4L495 3V260H164Z','#abebff','#417bbf',2.5);
+  path('M164 33L230 0H289L164 82ZM265 243L490 17V52L308 247ZM480 120L490 109V180L421 247H351Z','#e6faff');
+  path('M164 220L213 178L242 229L284 247H164ZM412 231L493 158V245Z','#77c6f6');
+  if(ice<220)path('M164 '+(ice-1)+'H495',null,'#2578ad',3);
+  ctx.restore();
+ }
+ path('M168 375Q174 395 208 397Q329 409 452 397Q486 395 491 375V423H168Z','#e0f6ffab','#354e91',1.9);
+
+ path('M182 93L184 174M185 193L185 212M188 348L188 371Q189 384 202 385M480 103L477 187',null,'#ffffffbc',7);
+ path('M195 93L196 139M479 205L477 231',null,'#ffffffb5',3.2);
+ for(let i=0;i<10;i++){
+  const x=493-i*.39,y=119+i*27;
+  path('M'+x+' '+y+'h-'+(i%2?15:28),null,ink,2.8);
+ }
+ for(const p of particles)if(p.i!==tracked)molecule(p);
+ if(tracked>=0)molecule(particles[tracked]);
+ ctx.restore();
+ path(glass,null,ink,3.8);
+ path('M166 84L143 65Q135 57 147 55L177 53Q220 40 330 40Q488 40 501 59L501 71Q497 90 335 90Q222 90 175 76L166 77Z','#d7edff',ink,3.6);
+ path('M146 59L179 59Q220 46 330 46Q479 46 494 61Q482 77 330 77Q213 77 178 65Z','#b2d9fc',ink,2.4);
+ path('M185 65Q231 54 330 54Q436 54 482 65Q430 75 330 75Q230 75 185 65','#eaf7ff');
+ path('M191 72Q243 82 313 82M363 83Q439 81 468 75',null,'white',4.2);
+}
+function resize(){
+ width=canvas.clientWidth;height=canvas.clientHeight;
+ if(!width||!height)return;
+ const ratio=Math.min(2.5,devicePixelRatio||1);
+ canvas.width=Math.round(width*ratio);canvas.height=Math.round(height*ratio);
+ scale=Math.min(width/550,height/480);
+ if(width<530)scale=Math.min(scale,(height-84)/394);
+ left=width/2-330*scale;topY=(height-480*scale)/2;
+ draw();
+}
+function animate(now){
+ let dt=Math.min(.05,(now-last)/1000)*speed;last=now;
+ if(!paused&&dt>0&&!$('activity').hidden&&task!==5){
+  while(dt>0){const step=Math.min(dt,1/60);advance(step);dt-=step}
+  draw();
+ }
+ requestAnimationFrame(animate);
+}
+function refreshHome(){
+ const r=learner(),n=fullScore(),badges=courses.filter((_,i)=>points(i)===60).length;
+ $('total').textContent=n+' / 420 pts';$('badgeTotal').textContent=badges+' of 7 badges';
+ $('greeting').textContent=(r.name?'Hi, '+r.name+'! ':'')+'Explore the particles behind everyday changes, one experiment at a time.';
+ const target=points(r.last)<60?r.last:courses.findIndex((_,i)=>points(i)<60);
+ $('resumeCourse').textContent=target<0?'View report →':r.last===0&&!n?'Start learning →':'Continue →';
+ $('resumeCourse').onclick=()=>target<0?courseReport():openLesson(target);
+ $('tiles').innerHTML=courses.map(([title,desc,tint,badge],i)=>'<button style="--tint:'+tint+'"><div class="art"><b>0'+(i+1)+'</b>'+art(i)+'</div><div class="tileBody"><strong>'+title+'</strong><small>'+desc+'</small><div class="row"><span>'+(points(i)===60?'✓ '+badge:points(i)+' / 60 pts')+'</span><svg><use href="#arrow"/></svg></div></div></button>').join('')+
+ '<div class="summary">'+$('badge').querySelector('svg').outerHTML+'<strong>My progress</strong><small>Review your results, badges and notes across all seven lessons.</small><button id="summaryReport">My course report →</button></div>';
+ courses.forEach((_,i)=>$('tiles').children[i].onclick=()=>openLesson(i));
+ $('summaryReport').onclick=courseReport;
+}
+function displayPage(i){
+ lesson=i;
+ $('home').hidden=i!==-1;$('activity').hidden=i!==1;$('work').hidden=i<0||i===1;
+ $('lessons').hidden=i<0;$('help').hidden=$('reset').hidden=i!==1;
+ $('report').hidden=true;document.querySelector('header').hidden=false;
+ if(i!==1){stopRun();if(task===5)taskCopy()}
+ if(i===-1){refreshHome();$('fileMsg').textContent=''}
+ window.scrollTo(0,0);
+}
+function openLesson(i){
+ if(i>=7){courseReport();return}
+ displayPage(i);
+ if(i<0)return;
+ const r=learner();r.last=i;
+ if(i===1){
+  reset();restore();resize();return;
+ }
+ const a=courses[i],p=r.course[i];
+ $('lessonNo').textContent='Lesson 0'+(i+1)+'  /  Interactive lab';
+ const cut=0;
+ $('lessonTitle').textContent=a[0].slice(0,cut);
+ const mark=document.createElement('span');mark.textContent=a[0];$('lessonTitle').append(mark);$('purpose').textContent=a[1];
+ $('work').style.setProperty('--tint',a[2]);
+ $('beforeText').textContent=a[5];$('afterText').textContent=a[6];
+ $('before').value=p.notes[0];$('after').value=p.notes[1];
+ $('tabs').innerHTML=a[4].map((s,j)=>'<button><b>'+(j+1)+'</b>'+s+'</button>').join('');
+ a[4].forEach((_,j)=>$('tabs').children[j].onclick=()=>startStep(j));
+ startStep(p.step);
+}
+function startStep(j){
+ if($('tabs').getBoundingClientRect().top<0)$('tabs').scrollIntoView();
+ step=j;model={};learner().course[lesson].step=j;save();
+ $('activityNo').textContent='Activity '+(j+1)+' of 3';
+ $('prevExp').textContent=j?'← Previous':'← Lessons';
+ $('nextExp').textContent=j<2?'Next →':lesson===6?'My report →':'Next lesson →';
+ renderExperiment();
+}
+$('prevExp').onclick=()=>step?startStep(step-1):openLesson(-1);
+$('nextExp').onclick=()=>step<2?startStep(step+1):openLesson(lesson+1);
+$('again').onclick=()=>startStep(step);
+$('lessons').onclick=()=>openLesson(-1);
+$('nextWater').onclick=()=>openLesson(2);
+$('waterAll').onclick=$('allScores').onclick=courseReport;
+['before','after'].forEach((id,i)=>$(id).oninput=()=>{
+ learner().course[lesson].notes[i]=$(id).value;save();
+ if(lesson===6&&step===2&&model.warn&&$('after').value.trim().length>=15){model.warn=false;renderExperiment()}
+});
+function credit(evidence){
+ const p=learner().course[lesson];
+ if(!p.wins[step]||lesson===6&&step===2){p.wins[step]=evidence;save()}
+}
+function updateMarks(){
+ const p=learner().course[lesson],a=courses[lesson],value=points(lesson);
+ $('lessonScore').textContent=value===60?'★ '+a[3]+' · 60/60':value+' / 60 pts';
+ $('noteStatus').textContent=local?'Saved in this browser':'Session only';
+ const done=p.wins[step];
+ $('reward').classList.toggle('success',!!done);
+ $('awardTitle').textContent=done?'✓ 20 points earned':'Try this · 20 points';
+ $('tip').textContent=done||model.goal;
+ [...$('tabs').children].forEach((b,j)=>{b.classList.toggle('done',!!p.wins[j]);b.firstChild.textContent=p.wins[j]?'✓':j+1;b.setAttribute('aria-current',j===step)});
+}
+function courseReport(){
+ reportKind='course';returnTo=lesson;
+ $('activity').hidden=$('home').hidden=$('work').hidden=true;
+ document.querySelector('header').hidden=true;$('report').hidden=false;
+ renderReport();window.scrollTo(0,0);
+}
+function renderReport(){
+ const whole=reportKind==='course';
+ $('courseResults').hidden=!whole;$('waterResults').hidden=whole;
+ $('reportTitle').textContent=whole?'My science lab report':'States of water · Lab report';
+ $('reportEyebrow').textContent=whole?'Seeing the Invisible · Grade 10':'Seeing the Invisible · Lesson 02';
+ $('back').textContent=returnTo===-1?'← Lessons':'← Back to lab';
+ renderWater();
+ if(!whole)return;
+ const r=learner(),n=fullScore(),num=courses.filter((_,i)=>points(i)===60).length;
+ $('reportScore').textContent=n+' / 420 points';$('reportCount').textContent=num+' of 7 lessons complete';
+ $('reportBadge').textContent=num+' / 7 badges';
+ $('courseResults').replaceChildren();
+ const add=(par,tag,content,cls='')=>{let node=document.createElement(tag);node.className=cls;node.textContent=content;par.append(node);return node};
+ courses.forEach((a,i)=>{
+  const article=add($('courseResults'),'article','');
+  let head=add(article,'div','','row');add(head,'h3',(i+1)+'. '+a[0]);add(head,'b',points(i)+' / 60 pts'+(points(i)===60?'  ·  ★ '+a[3]:''),'courseMark');
+  const table=add(article,'table','');
+  wins(i).forEach((v,j)=>{
+   const tr=add(table,'tr','');add(tr,'th',a[4][j]);add(tr,'td',v||'Pending');add(tr,'td',v?(i===1?'10 pts':'20 pts'):'0 pts')
+  });
+  const notes=i===1?r.notes:r.course[i].notes;
+  const labels=i===1?['Prediction','Ice','Liquid water','Vapour','Explanation']:['Prediction','Explanation'];
+  notes.forEach((s,j)=>{if(s.trim())add(article,'p',labels[j]+' · '+s,'noteItem')});
+ });
+ $('feedback').textContent=num===7?'All seven badges earned. Review your explanations with your teacher.':'Continue with '+courses.find((_,i)=>points(i)!==60)[0]+'.';
+}
+function exportProgress(){
+ const data=JSON.stringify({type:'seeing-invisible-1',profile:learner()});
+ const link=document.createElement('a'),url=URL.createObjectURL(new Blob([data],{type:'application/json'}));
+ link.href=url;link.download='Science lab progress.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),10000);
+}
+$('exportData').onclick=exportProgress;
+$('importData').onclick=()=>$('dataFile').click();
+$('dataFile').onchange=async e=>{
+ const f=e.target.files[0];e.target.value='';if(!f)return;
+ try{
+  if(f.size>200000)throw Error();
+  const data=JSON.parse(await f.text()),p=data.profile;
+  if(data.type!=='seeing-invisible-1'||!Array.isArray(p?.results)||p.results.length!==6||!Array.isArray(p.notes))throw Error();
+  const fresh=blank(String(p.name||'Imported').slice(0,24));
+  const base=fresh.name.slice(0,19);let k=2;
+  while(records.some(r=>r.name.toLowerCase()===fresh.name.toLowerCase()))fresh.name=base+' '+k++;
+  fresh.course=cleanCourse(p.course);fresh.last=Number.isInteger(p.last)&&courses[p.last]?p.last:1;
+  fresh.task=Number.isInteger(p.task)&&activities[p.task]?p.task:0;
+  fresh.results=activities.map((_,j)=>typeof p.results[j]==='string'?p.results[j].slice(0,300):'');
+  fresh.notes=fields.map((id,j)=>String(p.notes[j]||'').slice(0,$(id).maxLength));
+  records.push(fresh);switchTo(records.length-1);
+  $('fileMsg').textContent='Imported as '+fresh.name+'. Your other profiles are unchanged.';
+ }catch{$('fileMsg').textContent='Choose a JSON progress file saved by this course or the Water Lab.'}
+};
+const atoms='H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar K Ca'.split(' ');
+const elementNames='Hydrogen Helium Lithium Beryllium Boron Carbon Nitrogen Oxygen Fluorine Neon Sodium Magnesium Aluminium Silicon Phosphorus Sulfur Chlorine Argon Potassium Calcium'.split(' ');
+function shells(n){let list=[];for(const cap of [2,8,8,2]){if(n<=0)break;list.push(Math.min(n,cap));n-=Math.min(n,cap)}return list}
+function orbital(x,y,core,levels,scale=1){
+ return group(many(levels.length,j=>{
+  let r=51+29*j;
+  return '<circle r="'+r+'" fill="none" stroke="#597097"/>'+many(levels[j],k=>{
+   const angle=k*Math.PI*2/levels[j]-Math.PI/2+j*.4;
+   return ball(Math.cos(angle)*r,Math.sin(angle)*r,6.8,'#ffd23f')
+  })
+ })+ball(0,0,32,'#ff9eab',core),x,y,scale);
+}
+function moleculeIcon(name,x,y,k=1){
+ const atom=(a,c,t)=>ball(a,0,21,c,t);
+ const o=a=>atom(a,'#ff9299','O');
+ const v={O:o(0),'O₂':o(-20)+o(20),'H₂O':h2o(0,0),'CO₂':o(-40)+atom(0,'#b7a6ff','C')+o(40),'N₂':atom(-20,'#62ccf5','N')+atom(20,'#62ccf5','N')};
+ return group(v[name],x,y,k);
+}
+function renderExperiment(){
+ const m=model,modeId=lesson*3+step;
+ const ui=$('tools'),focus=ui.contains(document.activeElement)?document.activeElement.id:'';
+ const sig=lesson+'-'+step;
+ ui.replaceChildren();let seq=0;
+ function control(tag,par=ui){
+  let n=document.createElement(tag);n.id='control-'+sig+'-'+(++seq);par.append(n);return n;
+ }
+ function row(){let r=control('div');r.className='flexline';return r}
+ function button(text,action,parent=ui,cls='',disabled=false){
+  const b=control('button',parent);b.className=cls;b.textContent=text;b.disabled=disabled;
+  b.onclick=()=>{action();renderExperiment()};return b;
+ }
+ function choices(list,action,selected){
+  const r=row();list.forEach((s,i)=>button(s,()=>action(i),r).setAttribute('aria-pressed',i===selected))
+ }
+ function count(key,name,defaultValue,max){
+  m[key]??=defaultValue;
+  const r=row();r.className='count';
+  control('span',r).textContent=name;
+  button('−',()=>m[key]--,r,'',m[key]===0).setAttribute('aria-label','Remove '+name);
+  control('b',r).textContent=m[key];
+  button('+',()=>m[key]++,r,'',m[key]>=max).setAttribute('aria-label','Add '+name);
+ }
+ function select(values,key){
+  m[key]??=0;let n=control('select');n.setAttribute('aria-label','Choose example');
+  values.forEach((v,i)=>n.add(new Option(v,i)));n.value=m[key];n.onchange=()=>{m[key]=+n.value;renderExperiment()};
+ }
+ function slider(key,lo,hi,initial,label){
+  m[key]??=initial;const lab=control('label'),bar=control('input');lab.htmlFor=bar.id;
+  bar.type='range';bar.min=lo;bar.max=hi;bar.value=m[key];
+  bar.oninput=()=>{m[key]=+bar.value;lab.textContent=label(m[key]);m.paint();updateMarks()};
+  lab.textContent=label(m[key]);
+ }
+ function view(body,caption){
+  $('visual').innerHTML='<svg viewBox="0 0 520 300" role="img" aria-label="'+caption+'">'+body+'</svg><div class="caption">'+caption+'</div>';
+ }
+ function info(name,instruction,concept,goal){
+  $('experiment').textContent=name;$('instructions').textContent=instruction;
+  $('concept').textContent=concept;m.goal=goal;
+ }
+ const floor='<ellipse cx="260" cy="252" rx="206" ry="16" fill="#1b255922" stroke="none"/>';
+ const frame=(x,y,w,h,fill='white')=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="12" fill="'+fill+'"/>';
+ function sorting(items,labels,evidence){
+  m.at??=0;
+  const done=m.at===items.length,idx=Math.min(m.at,items.length-1),item=items[idx];
+  const sorted=c=>items.slice(0,m.at).filter(a=>a[1]===c);
+  view(frame(111,20,298,68,'#fff3c4')+txt(260,61,done?'All sorted!':item[0])+many(2,c=>{
+   const x=16+c*251;
+   return frame(x,119,237,159,c?'#e9e3ff':'#d9f2fd')+txt(x+118,149,labels[c])+sorted(c).map((a,i)=>txt(x+118,184+i*31,a[0],true)).join('')
+  }),m.at+' of '+items.length+' examples placed');
+  if(!done)choices(labels,i=>{if(i===item[1]){m.at++;m.hint=item[2]}else m.hint='Try again. '+item[2]});
+  if(m.hint)$('concept').textContent=m.hint;
+  if(done)credit(evidence)
+ }
+ if(modeId===0){
+  info('Is air matter?','Fill the syringe with air. Once sealed, move its plunger. Compare the mass and volume.','Air has mass and occupies space. Compressing the trapped air reduces the gaps between particles. Its mass stays the same.','Add air, then compress it to 30 mL or less.');
+  button(m.air?'Air added':'Add air',()=>{m.air=true;m.vol=60},ui,'go',m.air);
+  slider('vol',20,60,60,v=>'Volume · '+v+' mL');
+  m.paint=()=>{
+   const width=m.vol*5,x=104+width;
+   view(floor+frame(66,86,363,128,'#faffff')+frame(25,137,42,26,'#b7a6ff')+
+    line(x,150,476,150,'stroke-width="24"')+frame(x-6,91,20,118,'#ffd23f')+frame(464,100,23,100,'white')+
+    (m.air?many(18,i=>ball(85+i%6*(width/6),114+Math.floor(i/6)*36,7,'#62ccf5')):'')+
+    txt(260,50,m.air?'Trapped air · 18 model particles':'Empty chamber')+txt(260,258,'Mass of air · '+(m.air?'0.07':'0.00')+' g'),
+    'Illustrative measurements · sealed chamber');
+   ui.querySelector('input').disabled=!m.air;if(m.air&&m.vol>30)m.ready=true;
+   if(m.ready&&m.vol<=30)credit('Compressed trapped air while its mass stayed constant.');
+  };m.paint()
+ }else if(modeId===1){
+  info('Matter or energy?','Choose a tray for each example. Use mass and volume as your test.','Matter has mass and takes up space. Sound transfers energy through a vibrating material.','Place all six examples in their trays.');
+  sorting([['Air',0,'Air fills a balloon and adds mass.'],['Light',1,'Light carries energy.'],['Water',0,'Water has mass and occupies space.'],['Heat',1,'Heat is energy transferred by a temperature difference.'],['Sound',1,'Sound is a wave travelling through matter.'],['Ice',0,'Solid water has mass and volume.']],['Matter','Not matter'],'Classified six examples using mass and volume.');
+ }else if(modeId===2){
+  info('Follow a drop of dye','Release a drop into still water. Move time forward to see the dye spread.','Diffusion occurs as particles move randomly. The dye gradually spreads through the water even without stirring.','Release the dye, then move the time slider to the end.');
+  button(m.drop?'Dye released':'Release dye',()=>{m.drop=true;m.time=0},ui,'go',m.drop);
+  slider('time',0,100,0,v=>'Elapsed time · '+v+'%');
+  m.paint=()=>{
+   const k=m.time/100;
+   view(group(cup(0,0,'#bceeff',127),260,155,1.53)+
+   (m.drop?many(70,i=>ball(260+Math.sin(i*7.7)*(7+87*k),90+((i*97)%151)*k+Math.cos(i)*6,3.2,'#a484ff')):ball(260,40,11,'#9869f4')),m.drop?'Same dye particles, changing distribution':'A drop above still water');
+   ui.querySelector('input').disabled=!m.drop;if(m.drop&&k===1)credit('Followed dye particles spreading through still water.');
+  };m.paint()
+ }else if(modeId===6||modeId===7){
+  const iso=modeId===7;
+  info(iso?'Carbon isotopes':'Build a carbon atom',iso?'Start with carbon-12. Add two neutrons and compare the mass numbers.':'Build a neutral carbon-12 atom with six protons, six neutrons and six electrons.',iso?'Isotopes have the same proton count but different neutron counts. An ion forms when an atom gains or loses electrons.':'Protons are positive, neutrons neutral and electrons negative. Protons and neutrons each have about 1 u of mass. An electron has about 1/1836 u.',iso?'Make carbon-14 without changing the charge.':'Set each particle count to six.');
+  if(!iso)count('p','Protons',4,10);else m.p=6;
+  count('n','Neutrons',iso?6:4,12);
+  if(!iso)count('e','Electrons',4,10);else m.e=6;
+  const q=m.p-m.e;
+  view(orbital(260,142,atoms[m.p-1]||'–',shells(m.e),1.27)+txt(260,283,'Nucleus · '+m.p+' protons + '+m.n+' neutrons'),
+   (elementNames[m.p-1]||'No element')+' · mass number '+(m.p+m.n)+' · charge '+(q>0?'+':'')+q);
+  if(m.p===6&&m.n===(iso?8:6)&&m.e===6)credit(iso?'Built carbon-14 by changing only the neutron count.':'Balanced six protons and six electrons in carbon-12.');
+ }else if(modeId===8){
+  m.element??=10;
+  info('Arrange electrons','Choose any of the first 20 elements. Fill the inner shell first, then work outwards.','The circles represent energy levels. For these 20 elements, fill up to 2, 8, 8 and 2 electrons in order. Shells represent energy, not fixed paths.','Complete both sodium and calcium. Try other elements too.');
+  select(elementNames.map((v,i)=>(i+1)+' · '+v+' ('+atoms[i]+')'),'element');
+  const z=m.element+1;m.builds??={};let n=m.builds[z]||0;
+  const r=row();button('Add electron',()=>m.builds[z]=n+1,r,'go',n===z);button('Fill next shell',()=>m.builds[z]=Math.min(z,[2,10,18,20].find(v=>v>n)),r,'',n===z);
+  const s=shells(n),g=shells(z);
+  view(orbital(260,149,atoms[z-1],s.length?s:[0],.97),n+' / '+z+' electrons · '+(s.join(', ')||'Empty'));
+  if(n===z)$('concept').textContent=elementNames[z-1]+' · '+s.join(', ')+' · period '+s.length+' · group '+(z===2?18:s.at(-1)>2?s.at(-1)+10:s.at(-1))+'. The number of occupied shells gives the period.';
+  control('b').textContent=(m.builds[11]===11?'✓ ':'')+'Sodium   ·   '+(m.builds[20]===20?'✓ ':'')+'Calcium';
+  if(m.builds[11]===11&&m.builds[20]===20)credit('Configured sodium (2,8,1) and calcium (2,8,8,2).');
+ }else if(modeId===9){
+  info('Build three molecules','Choose a model and add the atoms in its formula. Select Join to assemble it.','2O represents two separate oxygen atoms. O₂ is a molecule of one element. H₂O and CO₂ are compounds because they contain different elements.','Assemble O₂, H₂O and CO₂.');
+  const names=['O₂','H₂O','CO₂'],targets=[[0,2,0],[2,1,0],[0,2,1]];
+  m.idx??=0;m.built??=[];const k=m.idx;
+  choices(names.map((v,i)=>m.built[i]?'✓ '+v:v),i=>{m.idx=i;m.h=m.o=m.c=0;m.join=false;m.try=false},k);
+  ['H','O','C'].forEach((s,i)=>count(s.toLowerCase(),s+' atoms',0,2));
+  const arr=[m.h,m.o,m.c],match=arr.join()===targets[k].join();
+  if(!match)m.join=false;
+  button('Join atoms',()=>{m.try=true;m.join=match;if(match)m.built[k]=true},ui,'go');
+  const list=['H','O','C'].flatMap((a,i)=>Array(arr[i]).fill(i));
+  view(txt(260,53,'Build '+names[k])+(m.join?moleculeIcon(names[k],260,149,2.3):list.map((i,j)=>ball(260+(j-(list.length-1)/2)*75,150,30,['white','#ff9299','#b7a6ff'][i],['H','O','C'][i])).join('')||many(3,i=>ball(156+i*104,152,35,['white','#ff9299','#b7a6ff'][i],['H','O','C'][i])))+txt(260,263,m.join?k?'Compound':'Element':list.length?'Separate atoms':'Available atoms · add below'),m.built.filter(Boolean).length+' of 3 molecules built');
+  if(m.try&&!match)$('concept').textContent='Read the small number after each symbol. A symbol without a subscript means one atom. Adjust the counts and join again.';
+  if(m.built.filter(Boolean).length===3)credit('Assembled oxygen, water and carbon dioxide molecules.');
+ }else if(modeId===10){
+  info('Make a mixture','Start with pure oxygen. Add nitrogen, then separate the two kinds of molecules again.','Air is a mixture. Oxygen and nitrogen molecules remain distinct. A pure compound such as water has just one type of molecule.','Mix the two gases, then separate them.');
+  choices(['Mix gases','Separate gases'],i=>{if(!i){m.mixed=true;m.split=false}else if(m.mixed)m.split=true},m.mixed?Number(!!m.split):-1);
+  view(frame(18,34,484,230,'#ffffffbb')+(m.split?line(260,34,260,264):'')+many(8,i=>moleculeIcon(i%2&&m.mixed?'N₂':'O₂',m.split?75+i%2*252+(Math.floor(i/2)%2)*115:80+(i%4)*119,i<4?95:198,1)),!m.mixed?'Pure oxygen':m.split?'Separated oxygen and nitrogen':'A simplified mixture of gases in air');
+  if(m.split)credit('Combined and separated gases without changing their molecules.');
+ }else if(modeId===11){
+  info('Balance valencies','Choose ions. Match the total positive and negative charges using the smallest whole numbers.','A formula for an ionic compound gives the ratio of ions. A subscript of 1 is omitted. The charges must cancel.','Balance sodium chloride and magnesium chloride.');
+  m.k??=0;m.ok??=[];choices(['Sodium','Magnesium','Aluminium'],i=>{m.k=i;m.cl=0},m.k);
+  const n=m.k+1,sym=['Na','Mg','Al'][m.k],formula=sym+'Cl'+['','₂','₃'][m.k];
+  count('cl','Chloride ions',0,3);
+  const right=m.cl===n;
+  view(ball(151,150,51,'#b7a6ff',sym+['⁺','²⁺','³⁺'][m.k])+many(m.cl,i=>ball(365,150+(i-(m.cl-1)/2)*80,34,'#b6ea5c','Cl⁻'))+txt(258,284,right?formula:'Net charge '+(n-m.cl)),right?'Balanced · '+formula:'Balance the charges');
+  if(right)m.ok[m.k]=true;
+  control('b').textContent=['NaCl','MgCl₂','AlCl₃'].map((v,i)=>m.ok[i]?'✓ '+v:v).join('   ·   ');
+  if(m.ok[0]&&m.ok[1])credit('Balanced ion charges to write NaCl and MgCl₂.');
+ }else if(modeId===12){
+  info('Transfer an electron','Move the outer electron of sodium to chlorine. Then bring the ions together.','An atom can gain or lose electrons to reach a filled outer shell. Oppositely charged ions attract throughout a repeating lattice.','Transfer an electron, then show the ionic lattice.');
+  button('Transfer electron',()=>m.sent=true,ui,'go',m.sent);button('Show lattice',()=>m.net=true,ui,'',!m.sent);
+  view(m.net?many(15,i=>{const positive=i%2===0;return ball(112+i%5*74,73+Math.floor(i/5)*74,36,positive?'#b7a6ff':'#b6ea5c',positive?'Na⁺':'Cl⁻')}):
+  orbital(130,143,m.sent?'Na⁺':'Na',m.sent?[2,8]:[2,8,1],.98)+orbital(390,143,m.sent?'Cl⁻':'Cl',m.sent?[2,8,8]:[2,8,7],.98)+txt(130,282,m.sent?'2,8':'2,8,1')+txt(390,282,m.sent?'2,8,8':'2,8,7'),m.net?'A small section of the NaCl lattice':m.sent?'Na⁺ and Cl⁻ attract':'Neutral sodium and chlorine');
+  if(m.net)credit('Transferred an electron and examined the ionic lattice.');
+ }else if(modeId===13){
+  info('Share electron pairs','Complete both O–H bonds. Each hydrogen contributes a cross and oxygen contributes a dot to each shared pair.','In water, two pairs of electrons are shared. Oxygen attracts the shared electrons more strongly, making each O–H bond polar.','Share one pair with each hydrogen.');
+  const row1=row();button('Share left pair',()=>m.a=true,row1,'go',m.a);button('Share right pair',()=>m.b=true,row1,'go',m.b);
+  const dot=(x,y)=>ball(x,y,5,'#1b2559'),cross=(x,y)=>line(x-5,y-5,x+5,y+5)+line(x+5,y-5,x-5,y+5);
+  view('<circle cx="260" cy="122" r="91" fill="#ff929966"/>'+txt(260,125,'O')+dot(237,64)+dot(252,64)+dot(278,64)+dot(293,64)+many(2,i=>{
+   const s=i?1:-1,on=i?m.b:m.a,x=260+s*(on?105:174);
+   return '<circle cx="'+x+'" cy="207" r="65" fill="#ffffff99"/>'+txt(x,212,'H')+dot(260+s*60,162)+cross(260+s*(on?71:136),175)
+  }),m.a&&m.b?'H₂O · two shared pairs and two lone pairs':'Dots from oxygen · crosses from hydrogen');
+  if(m.a&&m.b)credit('Built a dot-and-cross model of two covalent O–H bonds.');
+ }else if(modeId===14){
+  info('Test conductivity','Try salt solution and sugar solution in the model circuit. Watch the lamp and the particles.','Mobile ions carry charge in salt solution. Sugar dissolves as neutral molecules. Solid salt has a high melting point because strong attractions hold the lattice together.','Connect both solutions and compare the lamp.');
+  m.seen??=[];choices(['Salt solution','Sugar solution'],i=>{m.k=i;m.seen[i]=true},m.k);
+  const lit=m.k===0;
+  view(cup(260,203,'#b8eafa',121)+line(208,198,208,51)+line(312,198,312,51)+line(208,51,312,51)+frame(195,74,27,36,'#b7a6ff')+txt(208,97,'+')+ball(260,51,27,lit?'#ffd23f':'#ddd')+(lit?many(8,i=>line(260+34*Math.cos(i*.785),51+34*Math.sin(i*.785),260+45*Math.cos(i*.785),51+45*Math.sin(i*.785))):'')+(m.k!==undefined?many(6,i=>ball(218+(i%3)*42,216+Math.floor(i/3)*37,15,lit?i%2?'#b6ea5c':'#b7a6ff':'white',lit?i%2?'−':'+':'')):''),m.k===undefined?'Select a solution':lit?'Lamp on · mobile ions':'Lamp off · neutral sugar molecules');
+  if(m.seen[0]&&m.seen[1])credit('Compared electrical conduction in salt and sugar solutions.');
+ }else if(modeId===15){
+  info('Compare two changes','Switch between melting ice and rusting iron. Use the slider to compare before and after.','Melting changes the arrangement of H₂O molecules. Rusting forms iron compounds with oxygen in the presence of water. A colour change is a clue to investigate.','Move each example all the way from before to after.');
+  m.k??=0;m.seen??=[];choices(['Ice','Iron'],i=>{m.k=i;m.t=0},m.k);
+  slider('t',0,100,0,v=>'Change · '+v+'%');
+  m.paint=()=>{
+   const t=m.t/100;
+   const show=(x,k)=>group(m.k?frame(-91,-22,182,44,'#aebacd')+many(Math.floor(18*k),i=>ball(-79+(i*43)%156,Math.sin(i*7)*15,8,'#cd7049')):many(6,i=>h2o(-60+(i%3)*60+Math.sin(i*2)*k*15,-35+Math.floor(i/3)*68+k*35+Math.cos(i*4)*k*14,.73)),x,140);
+   view(txt(135,46,'Before')+txt(385,46,'Model')+frame(20,65,226,190,'#ffffffaa')+frame(275,65,225,190,'#ffffffaa')+show(135,0)+show(385,t),m.k?'Chemical change · rust forms':'Physical change · H₂O stays H₂O');
+   if(t===1)m.seen[m.k]=true;
+   if(m.seen[0]&&m.seen[1])credit('Compared melting with rusting and looked for a new substance.');
+  };m.paint()
+ }else if(modeId===16){
+  info('Where did the atoms go?','Rearrange iron and oxygen atoms into an iron oxide model. Highlight both kinds of atoms to check the totals.','This simplified reaction shows iron(III) oxide formation. The oxide is a lattice. Each group shows a formula ratio. Atoms are conserved.','Rearrange the particles, then highlight Fe and O.');
+  button('Rearrange atoms',()=>m.end=true,ui,'go',m.end);
+  if(m.end)choices(['Highlight Fe','Highlight O'],i=>{m.k=i;if(i)m.o=true;else m.fe=true},m.k);
+  view(txt(260,33,'4Fe + 3O₂ → 2Fe₂O₃')+many(10,i=>{
+   const fe=i<4,idx=fe?i:i-4;
+   let x=fe?75+(idx%2)*77:270+idx%2*52,y=fe?100+Math.floor(idx/2)*89:82+Math.floor(idx/2)*65;
+   if(m.end){x=134+(fe?Math.floor(idx/2):Math.floor(idx/3))*245+(fe?idx%2*59-29:idx%3*59-59);y=fe?119:178}
+   return '<g opacity="'+(m.k===undefined||fe===(m.k===0)?1:.25)+'">'+ball(x,y,27,fe?'#c0cfe6':'#ff9299',fe?'Fe':'O')+'</g>'
+  })+txt(260,277,'4 iron atoms · 6 oxygen atoms'),m.end?'After · same atoms, new arrangement':'Before · iron and oxygen');
+  if(m.fe&&m.o)credit('Counted four Fe atoms and six O atoms before and after reaction.');
+ }else if(modeId===17){
+  info('Look for a new substance','Sort each change. Record evidence for one example of each kind in your notes.','A new substance indicates a chemical change. A change of state alone is physical.','Sort all six changes.');
+  sorting([['Melting ice',0,'The molecules remain H₂O.'],['Rusting iron',1,'New iron compounds form.'],['Dissolving sugar',0,'Sugar molecules stay intact.'],['Burning magnesium',1,'Magnesium oxide forms.'],['Boiling water',0,'Water changes state.'],['Browning toast',1,'Browning produces new substances.']],['Physical','Chemical'],'Distinguished physical and chemical changes in six examples.');
+ }else if(modeId===18){
+  info('Droplets on a cold glass','Cool the glass below the dew point, then warm it again. The air in this model has a dew point of 15 °C.','Water vapour from the surrounding air condenses on the cold surface. The droplets can evaporate again as the glass warms.','Cool below 15 °C. Then warm the glass above 20 °C.');
+  slider('temp',4,30,26,v=>'Glass surface · '+v+' °C');
+  m.paint=()=>{
+   const f=Math.max(0,(15-m.temp)/11);
+   view(floor+cup(260,155,'#6ad3fb')+many(14,i=>h2o(40+i%2*404+Math.cos(i)*22,37+Math.floor(i/2)*35,.34))+
+   many(Math.ceil(f*16),i=>ball(260+(i%2?1:-1)*(81-Math.floor(i/2)*.7),96+Math.floor(i/2)*18,6,'#62ccf5'))+txt(260,280,'Surface temperature · '+m.temp+' °C'),f?'Droplets on the outside':'No visible droplets');
+   if(f)m.cold=true;if(m.cold&&m.temp>20)credit('Cooled a glass below the dew point and warmed it again.');
+  };m.paint()
+ }else if(modeId===19){
+  info('Sugar in tea','Add 5 g of sugar to 200 g of tea. Stir and watch the mass as the particles spread.','Dissolving spreads sugar molecules between water molecules. If nothing enters or leaves the cup, total mass stays constant.','Add the sugar, stir and read the balance.');
+  button('Add 5 g sugar',()=>m.add=true,ui,'go',m.add);
+  button('Stir tea',()=>m.stir=true,ui,'',!m.add||m.stir);
+  view(frame(129,218,262,67,'#b7a6ff')+frame(190,230,140,42)+txt(260,257,m.add?'205 g':'200 g')+cup(260,133,'#d9955d',119)+
+   (m.add?many(15,i=>ball(m.stir?207+i%5*26:233+i%5*14,m.stir?116+Math.floor(i/5)*35+Math.sin(i)*8:171+Math.floor(i/5)*13,5,'white')):''),'Balance excludes the cup · no water lost');
+  if(m.stir)credit('Dissolved 5 g of sugar in 200 g of tea and measured 205 g.');
+ }else{
+  info('Chemistry around us','Choose an observation and a model feature. Write your own particle explanation in My lab notes below.','Use the picture as a starting point. Explain how the motion, spacing or arrangement of particles accounts for what you can see.','Choose an example and a feature. Write your explanation below.');
+  const cases=['Droplets on a glass','A drying puddle','Sugar dissolving in tea'];
+  m.k??=0;select(cases,'k');const features=['Motion','Spacing','Arrangement'];
+  choices(features,i=>m.f=i,m.f);
+  view((m.k===1?'<ellipse cx="260" cy="213" rx="175" ry="36" fill="#62ccf5"/>'+many(5,i=>h2o(100+i*79,75+Math.sin(i)*36,.62)):cup(260,143,m.k?'#da995d':'#87ddff')+many(10,i=>ball(m.k?207+i%5*26:260+(i%2?80:-80),m.k?136+Math.floor(i/5)*34:109+Math.floor(i/2)*21,6,m.k?'white':'#62ccf5')))+txt(260,278,cases[m.k]),m.f===undefined?'Pick a model feature':features[m.f]+' · '+['How are particles moving?','How far apart are the particles?','How are the particles distributed?'][m.f]);
+  button('Add explanation to report',()=>{
+   if($('after').value.trim().length<15){m.warn=true;$('after').focus();return}
+   credit('Explained '+cases[m.k].toLowerCase()+' using '+features[m.f].toLowerCase()+'.');m.warn=false
+  },ui,'go',m.f===undefined);
+  if(m.warn)$('concept').textContent='Add a sentence of at least 15 characters in the second notes box, then press the button again.';
+ }
+ updateMarks();
+ if(focus&&$(focus)&&!$(focus).disabled)$(focus).focus({preventScroll:true});
+}
+
+reset();restore();openLesson(-1);resize();
+new ResizeObserver(resize).observe(canvas);
+requestAnimationFrame(animate);
+
+// Translations are applied to presentation text. Saved scores and student writing stay in their original form.
+const languageKey='seeingInvisible.language';
+let lang='en';
+try{lang=localStorage.getItem(languageKey)||'en'}catch{}
+if(!['en','si','ta'].includes(lang))lang='en';
+const words={"Seeing the Invisible":["නොපෙනෙන ලෝකය","கண்ணுக்குத் தெரியாத உலகம்"],"Lessons":["පාඩම්","பாடங்கள்"],"Add name":["නම එක් කරන්න","பெயர் சேர்"],"Reset":["යළි අරඹන්න","மீட்டமை"],"Lab guide":["මාර්ගෝපදේශය","வழிகாட்டி"],"Browser storage is unavailable. Download your progress before leaving this page.":["මෙහි දත්ත සුරැකිය නොහැක. පිටවීමට පෙර ප්‍රගතිය බාගන්න.","இங்கு தரவைச் சேமிக்க முடியவில்லை. வெளியேறும் முன் முன்னேற்றத்தைப் பதிவிறக்கவும்."],"Grade 10":["10 ශ්‍රේණිය","தரம் 10"],"Science lab":["විද්‍යාගාරය","விஞ்ஞான ஆய்வகம்"],"Atoms, molecules &":["පරමාණු, අණු සහ","அணுக்கள், மூலக்கூறுகள் மற்றும்"],"Explore the particles behind everyday changes, one experiment at a time.":["එදිනෙදා සිදුවන වෙනස්කම් අංශු ඇසුරින් තේරුම් ගන්න. එක් එක් පරීක්ෂණය කර බලන්න.","அன்றாட மாற்றங்களைத் துகள்களின் அடிப்படையில் புரிந்துகொள்ள ஒவ்வொரு பரிசோதனையையும் செய்து பாருங்கள்."],"Start learning →":["අරඹන්න →","தொடங்குக →"],"Choose any lesson. Each one earns up to 60 points and a badge.":["කැමති පාඩමක් තෝරන්න. එක් පාඩමකට ලකුණු 60ක් දක්වා සහ ලාංඡනයක් ලබාගත හැකිය.","எந்தப் பாடத்தையும் தேர்ந்தெடுக்கலாம். ஒவ்வொரு பாடத்திலும் 60 புள்ளிகள் வரை மற்றும் ஒரு பதக்கம் பெறலாம்."],"Save progress file":["ප්‍රගතිය සුරකින්න","முன்னேற்றத்தைச் சேமி"],"Import progress":["ප්‍රගතිය ඇතුළත් කරන්න","முன்னேற்றத்தை இறக்குமதி செய்"],"Saved profiles are visible to everyone using this browser. Use a nickname. Save a progress file to continue on another device.":["මේ බ්‍රවුසරය භාවිත කරන සැමට පැතිකඩ පෙනේ. අන්වර්ථ නමක් යොදන්න. වෙනත් උපාංගයකින් ඉදිරියට යාමට ප්‍රගතිය ගොනුවක සුරකින්න.","இந்த உலாவியைப் பயன்படுத்தும் அனைவரும் சுயவிவரங்களைப் பார்க்கலாம். புனைபெயரைப் பயன்படுத்துங்கள். வேறு சாதனத்தில் தொடர முன்னேற்றத்தைக் கோப்பாகச் சேமியுங்கள்."],"My report":["මගේ වාර්තාව","எனது அறிக்கை"],"↺ Reset model":["↺ ආකෘතිය යළි සකසන්න","↺ மாதிரியை மீட்டமை"],"← Back":["← ආපසු","← பின்செல்"],"Next →":["ඊළඟ →","அடுத்து →"],"My lab notes":["මගේ සටහන්","எனது குறிப்புகள்"],"Lesson 02":["පාඩම 02","பாடம் 02"],"Interactive lab":["අන්තර්ක්‍රියාකාරී විද්‍යාගාරය","ஊடாடும் ஆய்வகம்"],"States of water":["ජලයේ අවස්ථා","நீரின் நிலைகள்"],"Change the temperature and watch how water molecules move.":["උෂ්ණත්වය වෙනස් කර ජල අණු චලනය වන ආකාරය බලන්න.","வெப்பநிலையை மாற்றி நீர் மூலக்கூறுகளின் இயக்கத்தைக் கவனியுங்கள்."],"Make a prediction":["අනාවැකියක් ලියන්න","முன்கணிப்பை எழுது"],"Particle Pro":["අංශු විශේෂඥ","துகள் நிபுணர்"],"0 / 60 pts":["ලකුණු 0 / 60","0 / 60 புள்ளிகள்"],"A water molecule contains two hydrogen atoms and one oxygen atom.":["ජල අණුවක හයිඩ්‍රජන් පරමාණු දෙකක් හා ඔක්සිජන් පරමාණුවක් ඇත.","ஒரு நீர் மூலக்கூறில் இரண்டு ஐதரசன் அணுக்களும் ஓர் ஒட்சிசன் அணுவும் உள்ளன."],"Liquid":["ද්‍රව","திரவம்"],"Track a molecule":["අණුවක් හඹා යන්න","மூலக்கூறைப் பின்தொடர்"],"Temperature":["උෂ්ණත්වය","வெப்பநிலை"],"Solid":["ඝන","திண்மம்"],"Gas":["වායු","வாயு"],"Liquid water":["ද්‍රව ජලය","திரவ நீர்"],"Molecules stay close together but slide past one another. That’s why liquid water flows and takes the shape of its container.":["අණු එකිනෙකට ළඟින් සිටියත් එකිනෙක පසුකර යයි. ජලය ගලා යන්නේත් බඳුනේ හැඩය ගන්නේත් ඒ නිසාය.","மூலக்கூறுகள் நெருக்கமாக இருந்தாலும் ஒன்றையொன்று கடந்து நகர்கின்றன. அதனால் நீர் பாய்ந்து கொள்கலனின் வடிவத்தை எடுக்கிறது."],"Oxygen":["ඔක්සිජන්","ஒட்சிசன்"],"Hydrogen":["හයිඩ්‍රජන්","ஐதரசன்"],"Two equal puddles":["සමාන දිය කඩිති දෙකක්","இரு சமமான நீர்த்தேக்கங்கள்"],"Same airflow and humidity":["එකම වායු ප්‍රවාහය හා ආර්ද්‍රතාව","ஒரே காற்றோட்டமும் ஈரப்பதனும்"],"This model shows a pattern. The drying time and amount of water are illustrative.":["වියළෙන කාලය සහ ජල ප්‍රමාණය රටාව පෙන්වීමට යොදාගත් උදාහරණ වේ.","உலரும் நேரமும் நீரின் அளவும் விளக்கத்துக்கான எடுத்துக்காட்டுகளே."],"Everyday science":["එදිනෙදා විද්‍යාව","அன்றாட விஞ்ஞானம்"],"Where did the water go?":["ජලය ගියේ කොහේද?","நீர் எங்கே சென்றது?"],"Two wet patches start with the same amount of water. One stays at 20 °C and the other at 40 °C. Neither reaches boiling point.":["දිය කඩිති දෙකෙහි මුලින්ම ඇත්තේ එකම ජල ප්‍රමාණයකි. එකක් 20 °C ද අනෙක 40 °C ද වේ. දෙකම තාපාංකයට පහළින් පවතී.","இரண்டிலும் தொடக்கத்தில் சம அளவு நீர் உள்ளது. ஒன்றின் வெப்பநிலை 20 °C, மற்றதன் வெப்பநிலை 40 °C. இரண்டுமே கொதிநிலைக்குக் கீழே உள்ளன."],"Start comparison":["සැසඳීම අරඹන්න","ஒப்பீட்டைத் தொடங்கு"],"Watch the surface of each puddle. Which one loses water faster?":["ජල මතුපිට දෙස බලන්න. ඉක්මනින් වියළෙන්නේ කුමක්ද?","நீரின் மேற்பரப்பைக் கவனியுங்கள். எது விரைவாக உலர்கிறது?"],"In this model, only the water temperature changes.":["මෙහි වෙනස් වන්නේ ජලයේ උෂ්ණත්වය පමණි.","இங்கு நீரின் வெப்பநிலை மட்டுமே மாறுகிறது."],"Try this":["කර බලන්න","செய்து பாருங்கள்"],"Saved in this browser":["මේ බ්‍රවුසරයේ සුරැකුණි","இந்த உலாவியில் சேமிக்கப்பட்டது"],"Write your prediction before exploring. Record your observations as you go.":["පළමුව සිදුවිය හැකි දේ ලියන්න. පරීක්ෂණය කරන අතරතුර නිරීක්ෂණ සටහන් කරන්න.","முதலில் உங்கள் முன்கணிப்பை எழுதுங்கள். பரிசோதனையின்போது அவதானிப்புகளைக் குறியுங்கள்."],"What will happen to the molecules when you heat water? Give a reason.":["ජලය රත් කරන විට අණුවලට කුමක් සිදුවේද? හේතුවක් දක්වන්න.","நீரைச் சூடாக்கும்போது மூலக்கூறுகளுக்கு என்ன நடக்கும்? காரணம் கூறுங்கள்."],"Ice · spacing and motion":["අයිස් · පරතරය හා චලනය","பனிக்கட்டி · இடைவெளியும் இயக்கமும்"],"Liquid · spacing and motion":["ද්‍රවය · පරතරය හා චලනය","திரவம் · இடைவெளியும் இயக்கமும்"],"Vapour · spacing and motion":["වාෂ්ප · පරතරය හා චලනය","நீராவி · இடைவெளியும் இயக்கமும்"],"Compare your prediction with what you saw. Why does a wet floor dry faster on a hot day?":["ඔබ සිතූ දේ හා දුටු දේ සසඳන්න. උණුසුම් දිනක තෙත් බිමක් ඉක්මනින් වියළෙන්නේ ඇයි?","முன்கணிப்பை உங்கள் அவதானிப்புடன் ஒப்பிடுங்கள். வெப்பமான நாளில் ஈரமான தரை ஏன் விரைவாக உலர்கிறது?"],"Earn 10 points once per activity. Your teacher can review your written notes.":["එක් ක්‍රියාකාරකමකට ලකුණු 10ක් එක් වරක් ලැබේ. ගුරුවරයාට සටහන් පරීක්ෂා කළ හැකිය.","ஒவ்வொரு செயலுக்கும் ஒருமுறை 10 புள்ளிகள் கிடைக்கும். ஆசிரியர் குறிப்புகளைப் பரிசீலிக்கலாம்."],"Back to experiment":["පරීක්ෂණයට යන්න","பரிசோதனைக்குத் திரும்பு"],"View my report":["වාර්තාව බලන්න","அறிக்கையைப் பார்"],"Compare the three states":["අවස්ථා තුන සසඳන්න","மூன்று நிலைகளையும் ஒப்பிடுங்கள்"],"Each picture shows six H₂O molecules. Look at how the spacing and arrangement change.":["සෑම රූපයකම H₂O අණු හයක් ඇත. පරතරය හා සැකැස්ම වෙනස් වන අයුරු බලන්න.","ஒவ்வொரு படத்திலும் ஆறு H₂O மூலக்கூறுகள் உள்ளன. அவற்றின் இடைவெளியையும் ஒழுங்கமைப்பையும் ஒப்பிடுங்கள்."],"Ice · solid":["අයිස් · ඝන","பனிக்கட்டி · திண்மம்"],"Molecules vibrate in an open, ordered structure. Ice keeps its shape and volume and is difficult to compress.":["අණු ක්‍රමවත් විවෘත ව්‍යුහයක කම්පනය වේ. අයිස්වල හැඩය හා පරිමාව නියතය. සම්පීඩනය අපහසුය.","மூலக்கூறுகள் ஒழுங்கான திறந்த கட்டமைப்பில் அதிர்கின்றன. பனிக்கட்டியின் வடிவமும் கனவளவும் மாறுவதில்லை. அதை அமுக்குவது கடினம்."],"Water · liquid":["ජලය · ද්‍රව","நீர் · திரவம்"],"Molecules stay close but slide past one another. Water takes the shape of its container, keeps its volume and is difficult to compress.":["අණු ළඟින් සිට එකිනෙක පසුකර යයි. ජලය බඳුනේ හැඩය ගනී. පරිමාව නියතය. සම්පීඩනය අපහසුය.","நெருக்கமான மூலக்கூறுகள் ஒன்றையொன்று கடந்து நகர்கின்றன. நீர் கொள்கலனின் வடிவத்தை எடுக்கிறது. கனவளவு மாறாது. அமுக்குவது கடினம்."],"Water vapour · gas":["ජල වාෂ්ප · වායු","நீராவி · வாயு"],"Molecules travel freely and spread out. A gas fills its container. The space between molecules makes it easier to compress.":["අණු නිදහසේ ගමන් කර බඳුන පුරා පැතිරේ. ඒ අතර පරතරය නිසා වායුව සම්පීඩනය පහසුය.","மூலக்கூறுகள் சுதந்திரமாக நகர்ந்து கொள்கலனை நிரப்புகின்றன. இடைவெளி அதிகம் என்பதால் வாயுவை எளிதில் அமுக்கலாம்."],"Key ideas":["ප්‍රධාන අදහස්","முக்கிய கருத்துகள்"],"What stays the same when water changes state?":["ජලයේ අවස්ථාව වෙනස් වුවත් නොවෙනස්ව පවතින්නේ කුමක්ද?","நீரின் நிலை மாறும்போது எது மாறுவதில்லை?"],"Every molecule keeps two hydrogen atoms bonded to one oxygen atom. Heating or cooling changes the motion and arrangement of the molecules. A change of state is a physical change.":["සෑම අණුවකම හයිඩ්‍රජන් පරමාණු දෙකක් ඔක්සිජන් පරමාණුවකට බැඳී පවතී. වෙනස් වන්නේ චලනය හා සැකැස්මයි. අවස්ථා විපර්යාසය භෞතික වෙනසකි.","ஒவ்வொரு மூலக்கூறிலும் இரண்டு ஐதரசன் அணுக்கள் ஓர் ஒட்சிசன் அணுவுடன் பிணைந்துள்ளன. இயக்கமும் ஒழுங்கமைப்பும் மாறுகின்றன. நிலைமாற்றம் ஓர் பௌதிக மாற்றம்."],"How do melting and freezing differ?":["ද්‍රව වීම හා මිදීම අතර වෙනස කුමක්ද?","உருகுவதும் உறைவதும் எவ்வாறு வேறுபடுகின்றன?"],"During melting, ice absorbs energy and molecules leave their fixed positions. During freezing, liquid water releases energy and molecules settle into an ordered structure. At normal atmospheric pressure, pure water can melt or freeze at 0 °C.":["අයිස් ද්‍රව වන විට ශක්තිය උරාගෙන අණු ස්ථිර ස්ථානවලින් ඉවත් වේ. ජලය මිදෙන විට ශක්තිය පිටවී අණු ක්‍රමවත්ව සැකසේ. සාමාන්‍ය වායුගෝලීය පීඩනයේදී මේ දෙකම 0 °C දී සිදුවේ.","பனிக்கட்டி உருகும்போது சக்தியை உறிஞ்சி மூலக்கூறுகள் தம் நிலையான இடங்களை விட்டு நகர்கின்றன. நீர் உறையும்போது சக்தி வெளியேறி மூலக்கூறுகள் ஒழுங்காக அமைகின்றன. சாதாரண வளிமண்டல அமுக்கத்தில் இரண்டும் 0 °C இல் நிகழும்."],"Why does a puddle evaporate without boiling?":["නටන්නේ නැතිව ජලය වාෂ්ප වන්නේ ඇයි?","கொதிக்காமலே நீர் ஏன் ஆவியாகிறது?"],"Some molecules at the surface have enough energy to escape into the air, even on a cool day. Boiling happens throughout the liquid when bubbles of water vapour can form. Pure water boils at 100 °C at normal atmospheric pressure.":["සිසිල් දිනක වුවද මතුපිට ඇති සමහර අණුවලට පිටවීමට තරම් ශක්තිය ඇත. ජලය නටන විට ද්‍රවය පුරා වාෂ්ප බුබුළු සෑදේ. සාමාන්‍ය වායුගෝලීය පීඩනයේදී පිරිසිදු ජලයේ තාපාංකය 100 °C යි.","குளிரான நாளிலும் சில மேற்பரப்பு மூலக்கூறுகள் வெளியேறப் போதிய சக்தியைக் கொண்டுள்ளன. கொதிக்கும்போது திரவம் முழுவதும் ஆவிக் குமிழிகள் உருவாகும். சாதாரண வளிமண்டல அமுக்கத்தில் தூய நீரின் கொதிநிலை 100 °C."],"Where do droplets on a cold glass come from?":["සීතල වීදුරුවක පිටත ජල බිඳු එන්නේ කොහෙන්ද?","குளிர்ந்த குவளையின் வெளியே நீர்த்துளிகள் எங்கிருந்து வருகின்றன?"],"Water vapour in the air cools near the cold surface and forms liquid droplets. This change from gas to liquid is called condensation.":["වාතයේ ජල වාෂ්ප සීතල පෘෂ්ඨය ළඟ සිසිල් වී ජල බිඳු සාදයි. වායුවක් ද්‍රවයක් වීම ඝනීභවනයයි.","காற்றிலுள்ள நீராவி குளிர்ந்த மேற்பரப்பருகே குளிர்ந்து துளிகளாகிறது. வாயு திரவமாவதே ஒடுங்குதல்."],"What does compressible mean?":["සම්පීඩනය කළ හැකි යන්නෙහි අරුත කුමක්ද?","அமுக்கக்கூடியது என்றால் என்ன?"],"A compressible substance can be squeezed into a smaller volume. Imagine pushing the plunger of a sealed syringe. Air compresses easily because its molecules have room to move closer together. Liquid water barely changes volume.":["පීඩනයෙන් පරිමාව අඩු කළ හැකිය. මුද්‍රා කළ සිරින්ජයක වාත අණු අතර හිඩැස් ඇති නිසා ඒවා ළං කළ හැකිය. ජලයේ පරිමාව වෙනස් වන්නේ ඉතා සුළු වශයෙනි.","அமுக்கி அதன் கனவளவைக் குறைக்கலாம். மூடிய சிரிஞ்சிலுள்ள காற்றின் மூலக்கூறுகள் அருகில் வர இடமுள்ளது. நீரின் கனவளவு மிகச் சிறிதே மாறும்."],"Course report":["පාඨමාලා වාර්තාව","பாடநெறி அறிக்கை"],"Atomic structure →":["පරමාණුක ව්‍යුහය →","அணுவமைப்பு →"],"This lab works offline. Anyone using this browser can see saved profiles.":["අන්තර්ජාලය අවශ්‍ය නැත. මේ බ්‍රවුසරය භාවිත කරන සැමට පැතිකඩ පෙනේ.","இணையம் தேவையில்லை. இந்த உலாவியில் அனைவரும் சுயவிவரங்களைப் பார்க்கலாம்."],"Manage profiles":["පැතිකඩ කළමනාකරණය","சுயவிவர நிர்வாகம்"],"← Back to lab":["← විද්‍යාගාරයට","← ஆய்வகத்திற்கு"],"Download text":["පෙළ බාගන්න","உரையைப் பதிவிறக்கு"],"Print / Save PDF":["මුද්‍රණය / PDF සුරකින්න","அச்சிடு / PDF சேமி"],"Seeing the Invisible · Lesson 02":["නොපෙනෙන ලෝකය · පාඩම 02","கண்ணுக்குத் தெரியாத உலகம் · பாடம் 02"],"States of water · Lab report":["ජලයේ අවස්ථා · වාර්තාව","நீரின் நிலைகள் · அறிக்கை"],"Edit nickname":["අන්වර්ථ නම වෙනස් කරන්න","புனைபெயரை மாற்று"],"My prediction and reason":["මගේ අනාවැකිය හා හේතුව","எனது முன்கணிப்பும் காரணமும்"],"Experiments":["පරීක්ෂණ","பரிசோதனைகள்"],"My observations":["මගේ නිරීක්ෂණ","எனது அவதானிப்புகள்"],"My explanation":["මගේ පැහැදිලි කිරීම","எனது விளக்கம்"],"Points record activity completion. The written work is for teacher review. This report was generated locally and has no effect on school marks.":["ලකුණු මගින් සම්පූර්ණ කළ ක්‍රියාකාරකම් දැක්වේ. සටහන් ගුරුවරයාගේ ඇගයීමටයි. මෙහිම සැකසූ මෙම වාර්තාව පාසල් ලකුණුවලට බල නොපායි.","புள்ளிகள் முடித்த செயல்களைக் காட்டுகின்றன. எழுத்துப் பணியை ஆசிரியர் மதிப்பிடுவார். இச்சாதனத்தில் உருவான அறிக்கை பள்ளி மதிப்பெண்களைப் பாதிக்காது."],"Save your report to keep a copy or share it with your teacher. Nothing is submitted automatically.":["පිටපතක් තබා ගැනීමට හෝ ගුරුවරයාට දීමට වාර්තාව සුරකින්න. කිසිවක් ස්වයංක්‍රීයව යැවෙන්නේ නැත.","பிரதி வைத்துக்கொள்ள அல்லது ஆசிரியரிடம் கொடுக்க அறிக்கையைச் சேமியுங்கள். எதுவும் தானாக அனுப்பப்படாது."],"Learner profile":["ශිෂ්‍ය පැතිකඩ","மாணவர் சுயவிவரம்"],"Use a nickname such as Atom Owl. Leave out your full name and school details.":["අන්වර්ථ නමක් යොදන්න. සම්පූර්ණ නම හෝ පාසලේ විස්තර ඇතුළත් නොකරන්න.","புனைபெயரைப் பயன்படுத்துங்கள். முழுப் பெயரையும் பள்ளி விவரங்களையும் இட வேண்டாம்."],"Nickname":["අන්වර්ථ නම","புனைபெயர்"],"Save name":["නම සුරකින්න","பெயரைச் சேமி"],"Delete profile":["පැතිකඩ මකන්න","சுயவிவரத்தை நீக்கு"],"Switch learner":["සිසුවා මාරු කරන්න","மாணவரை மாற்று"],"Build your lab report":["වාර්තාව සකසන්න","அறிக்கையை உருவாக்குங்கள்"],"Add a nickname and write your prediction in My lab notes below the activities. Follow each yellow instruction to earn 10 points. Complete all six activities to unlock Particle Pro. Reset returns the model to room temperature and keeps your points and notes.":["අන්වර්ථ නමක් දී සටහන් කොටසේ ඔබේ අනාවැකිය ලියන්න. කහ උපදෙස් අනුව කරන සෑම ක්‍රියාවකටම ලකුණු 10කි. හයම කළ විට අංශු විශේෂඥ ලාංඡනය ලැබේ. යළි ඇරඹීමෙන් කාමර උෂ්ණත්වයට පැමිණෙන අතර ලකුණු හා සටහන් සුරැකේ.","புனைபெயரைத் தந்து குறிப்புகளில் முன்கணிப்பை எழுதுங்கள். மஞ்சள் நிற வழிமுறைகளைப் பின்பற்றும் ஒவ்வொரு செயலுக்கும் 10 புள்ளிகள். ஆறையும் முடித்தால் துகள் நிபுணர் பதக்கம் கிடைக்கும். மீட்டமைத்தால் அறை வெப்பநிலை திரும்பும். குறிப்புகளும் புள்ளிகளும் இருக்கும்."],"Heat and cool":["රත් කර සිසිල් කරන්න","சூடாக்கிக் குளிர்வியுங்கள்"],"Drag the slider or use the arrow keys to change the temperature by 1 °C. Select Solid, Liquid or Gas to jump straight to an example.":["උෂ්ණත්වය වෙනස් කිරීමට ස්ලයිඩරය අදින්න. ඊතල යතුරකින් 1 °C බැගින් වෙනස් කළ හැකිය. ඝන, ද්‍රව හෝ වායු තෝරන්න.","வெப்பநிலையை மாற்றச் சறுக்கியை இழுங்கள். அம்புக்குறி விசையால் 1 °C வீதம் மாற்றலாம். திண்மம், திரவம் அல்லது வாயுவைத் தேர்ந்தெடுங்கள்."],"Follow one molecule":["එක් අණුවක් හඹා යන්න","ஒரு மூலக்கூறைப் பின்தொடருங்கள்"],"Tap a molecule or choose “Track a molecule”. Follow the yellow ring as you heat and cool the water. Each H₂O molecule keeps its two white hydrogen atoms and one red oxygen atom.":["අණුවක් ස්පර්ශ කර හෝ හඹා යාමේ බොත්තම තෝරා කහ වළල්ල නිරීක්ෂණය කරන්න. සෑම H₂O අණුවකම සුදු හයිඩ්‍රජන් පරමාණු දෙකක් හා රතු ඔක්සිජන් පරමාණුවක් පවතී.","மூலக்கூறைத் தொட்டு அல்லது பின்தொடர் பொத்தானை அழுத்தி மஞ்சள் வளையத்தைக் கவனியுங்கள். ஒவ்வொரு H₂O மூலக்கூறிலும் இரண்டு வெள்ளை ஐதரசன் அணுக்களும் ஒரு சிவப்பு ஒட்சிசன் அணுவும் உள்ளன."],"Look closely":["හොඳින් බලන්න","உற்றுப் பாருங்கள்"],"Pause the motion or tap the speed control to cycle through normal, double and half speed. Compare how far each molecule travels in the same amount of time.":["චලනය නවත්වන්න හෝ සාමාන්‍ය, දෙගුණ සහ අඩ වේග තෝරන්න. සමාන කාලයකදී අණු යන දුර සසඳන්න.","இயக்கத்தை நிறுத்தலாம் அல்லது வழக்கமான, இரட்டை, அரை வேகங்களைத் தேர்வு செய்யலாம். ஒரே நேரத்தில் மூலக்கூறுகள் செல்லும் தூரத்தை ஒப்பிடுங்கள்."],"This simplified model assumes normal atmospheric pressure. At 0 °C and 100 °C two states can coexist. The model shows one possible mixture. Sizes, speeds, spacing and transition times are exaggerated for visibility. The beaker frames the view of the gas.":["ආකෘතිය සාමාන්‍ය වායුගෝලීය පීඩනය සඳහාය. 0 °C සහ 100 °C දී අවස්ථා දෙකක් එකවර පැවතිය හැකිය. මෙහි එක් උදාහරණයක් පෙන්වයි. ප්‍රමාණ, වේග, පරතර හා කාලය පැහැදිලිව පෙනීමට වෙනස් කර ඇත. බීකරය වායුව පෙන්වන සීමාවයි.","இந்த மாதிரி சாதாரண வளிமண்டல அமுக்கத்துக்கானது. 0 °C, 100 °C இல் இரு நிலைகள் ஒன்றாக இருக்கலாம். இங்கு ஒரு சாத்தியம் காட்டப்படுகிறது. அளவு, வேகம், இடைவெளி, நேரம் ஆகியவை தெளிவுக்காக மாற்றப்பட்டுள்ளன. குவளை வாயுவைக் காட்டும் எல்லையாகும்."],"All lessons":["සියලු පාඩම්","அனைத்துப் பாடங்கள்"],"Reset lab":["යළි අරඹන්න","மீட்டமை"],"Lesson activities":["පාඩමේ ක්‍රියාකාරකම්","பாடச் செயல்கள்"],"Interactive model":["අන්තර්ක්‍රියාකාරී ආකෘතිය","ஊடாடும் மாதிரி"],"I predict … because …":["මගේ අදහස … හේතුව …","எனது முன்கணிப்பு … ஏனெனில் …"],"Record your observation and explain it using the particle model.":["නිරීක්ෂණය ලියා අංශු ආකෘතියෙන් පැහැදිලි කරන්න.","அவதானிப்பை எழுதி துகள் மாதிரியால் விளக்குங்கள்."],"Water molecule simulation":["ජල අණු ආකෘතිය","நீர் மூலக்கூறு மாதிரி"],"Moving water molecules in a beaker":["බීකරයේ ජල අණු","குவளையில் நீர் மூலக்கூறுகள்"],"Expand lab":["විශාල කරන්න","விரிவாக்கு"],"Pause motion":["චලනය නවත්වන්න","இயக்கத்தை நிறுத்து"],"Change animation speed":["වේගය වෙනස් කරන්න","வேகத்தை மாற்று"],"Change speed, currently 1 times":["වේගය වෙනස් කරන්න · 1×","வேகத்தை மாற்று · 1×"],"Experiment controls":["පරීක්ෂණ පාලක","பரிசோதனைக் கட்டுப்பாடுகள்"],"Jump to a state":["අවස්ථාව තෝරන්න","நிலையைத் தேர்ந்தெடு"],"Cool to −15 °C":["−15 °C ට සිසිල් කරන්න","−15 °C வரை குளிர்வி"],"Set to 25 °C":["25 °C ට සකසන්න","25 °C ஆக அமை"],"Heat to 115 °C":["115 °C ට රත් කරන්න","115 °C வரை சூடாக்கு"],"Evaporation comparison":["වාෂ්පීභවනය සසඳන්න","ஆவியாதலை ஒப்பிடு"],"Side by side model of a cooler and a warmer puddle":["උණුසුම් හා සිසිල් දිය කඩිති දෙකක්","குளிர்ந்த மற்றும் சூடான இரு நீர்த்தேக்கங்கள்"],"Comparison progress":["සැසඳීමේ ප්‍රගතිය","ஒப்பீட்டு முன்னேற்றம்"],"Exploration ideas":["ගවේෂණ අදහස්","ஆய்வு யோசனைகள்"],"Previous activity":["පෙර ක්‍රියාකාරකම","முந்தைய செயல்"],"Next activity":["ඊළඟ ක්‍රියාකාරකම","அடுத்த செயல்"],"Lab activities":["ක්‍රියාකාරකම්","செயல்கள்"],"Look at one molecule and its neighbours.":["අණුවක් හා ඒ අසල අණු බලන්න.","ஒரு மூலக்கூறையும் அருகிலுள்ளவற்றையும் கவனியுங்கள்."],"How do the molecules change places?":["අණු ස්ථාන මාරු කරන්නේ කෙසේද?","மூலக்கூறுகள் எவ்வாறு இடம் மாறுகின்றன?"],"How far can one molecule travel?":["එක් අණුවකට කොපමණ දුරක් යා හැකිද?","ஒரு மூலக்கூறு எவ்வளவு தூரம் செல்லலாம்?"],"Use what you noticed about the movement of H₂O molecules.":["H₂O අණුවල චලනය ගැන දුටු දේ යොදා ගන්න.","H₂O மூலக்கூறுகளின் இயக்கம் பற்றி நீங்கள் கண்டதைப் பயன்படுத்துங்கள்."],"Six molecules in two regular rows":["පේළි දෙකක අණු හයක්","இரு வரிசைகளில் ஆறு மூலக்கூறுகள்"],"Six closely spaced molecules in an irregular group":["ළඟින් අක්‍රමවත්ව ඇති අණු හයක්","நெருக்கமாக ஒழுங்கின்றி உள்ள ஆறு மூலக்கூறுகள்"],"Six widely spaced molecules in different orientations":["දුරින් පිහිටි අණු හයක්","இடைவெளி அதிகமுள்ள ஆறு மூலக்கூறுகள்"],"Completed lab actions and points":["කළ ක්‍රියා සහ ලකුණු","முடித்த செயல்களும் புள்ளிகளும்"],"Notes on spacing and motion":["පරතරය හා චලනය පිළිබඳ සටහන්","இடைவெளி மற்றும் இயக்கக் குறிப்புகள்"],"Close profile":["පැතිකඩ වසන්න","சுயவிவரத்தை மூடு"],"Your nickname":["ඔබේ අන්වර්ථ නම","உங்கள் புனைபெயர்"],"Close lab guide":["මාර්ගෝපදේශය වසන්න","வழிகாட்டியை மூடு"],"Ice":["අයිස්","பனிக்கட்டி"],"Molecules vibrate around fixed positions. The open structure of ice gives it a fixed shape and makes it less dense than liquid water.":["අණු නියත ස්ථාන වටා කම්පනය වේ. විවෘත ව්‍යුහය නිසා අයිස්වල හැඩය නියත වන අතර ඝනත්වය ජලයට වඩා අඩුය.","மூலக்கூறுகள் நிலையான இடங்களில் அதிர்கின்றன. திறந்த கட்டமைப்பால் பனிக்கட்டிக்கு நிலையான வடிவம் உள்ளது. அதன் அடர்த்தி நீரைவிடக் குறைவு."],"Water vapour":["ජල වාෂ්ප","நீராவி"],"Molecules move freely in all directions and spread out to fill the available space. Each molecule is still H₂O.":["අණු සෑම දිශාවටම නිදහසේ ගමන් කර ඇති ඉඩ පුරා පැතිරේ. සෑම අණුවක්ම තවමත් H₂O ය.","மூலக்கூறுகள் எல்லாத் திசைகளிலும் சுதந்திரமாக நகர்ந்து கிடைக்கும் இடத்தை நிரப்புகின்றன. ஒவ்வொரு மூலக்கூறும் இன்னும் H₂O தான்."],"Solid + liquid":["ඝන + ද්‍රව","திண்மம் + திரவம்"],"Melting or freezing":["ද්‍රව වීම හෝ මිදීම","உருகுதல் அல்லது உறைதல்"],"At 0 °C, ice and water can coexist. Heating frees molecules from their fixed positions. Cooling locks them into place.":["0 °C දී අයිස් හා ජලය එකට පැවතිය හැකිය. රත් කළ විට අණු ස්ථිර ස්ථානවලින් නිදහස් වේ. සිසිල් කළ විට ඒවා යළි ස්ථානගත වේ.","0 °C இல் பனிக்கட்டியும் நீரும் சேர்ந்து இருக்கலாம். சூடாக்கும்போது மூலக்கூறுகள் நிலையான இடங்களிலிருந்து விடுபடுகின்றன. குளிர்விக்கும்போது நிலைபெறுகின்றன."],"Liquid + gas":["ද්‍රව + වායු","திரவம் + வாயு"],"Boiling or condensing":["නටීම හෝ ඝනීභවනය","கொதித்தல் அல்லது ஒடுங்குதல்"],"At 100 °C, liquid and vapour can coexist. Heating turns liquid into gas. Cooling brings molecules together as liquid.":["100 °C දී ජලය හා වාෂ්ප එකට පැවතිය හැකිය. රත් කළ විට ජලය වාෂ්ප වේ. සිසිල් කළ විට අණු ළං වී ද්‍රවයක් සාදයි.","100 °C இல் நீரும் நீராவியும் சேர்ந்து இருக்கலாம். சூடாக்கினால் திரவம் வாயுவாகும். குளிர்வித்தால் மூலக்கூறுகள் நெருங்கி திரவமாகும்."],"Freeze":["මිදීම","உறைதல்"],"Track a molecule in liquid water, then cool it below 0 °C.":["ජල අණුවක් හඹා යමින් උෂ්ණත්වය 0 °C ට පහළට ගෙන යන්න.","திரவ நீரில் ஒரு மூலக்கூறைப் பின்தொடர்ந்து 0 °C க்குக் கீழே குளிர்வியுங்கள்."],"The same H₂O molecule now vibrates around a fixed position. Ice keeps its shape.":["එම H₂O අණුව දැන් නියත ස්ථානයක් වටා කම්පනය වේ. අයිස්වල හැඩය නියතය.","அதே H₂O மூலக்கூறு இப்போது நிலையான இடத்தில் அதிர்கிறது. பனிக்கட்டி வடிவத்தைத் தக்கவைக்கிறது."],"Melt":["ද්‍රව වීම","உருகுதல்"],"Start with solid ice, then warm it to liquid water between 1 and 99 °C.":["අයිස්වලින් අරඹා 1–99 °C අතරට රත් කර ද්‍රව ජලය සාදන්න.","பனிக்கட்டியை 1–99 °C வரை சூடாக்கி நீராக மாற்றுங்கள்."],"Melting frees molecules to slide past each other. Their size and chemical formula stay the same.":["ද්‍රව වන විට අණු එකිනෙක පසුකර යයි. ප්‍රමාණය හා රසායනික සූත්‍රය වෙනස් නොවේ.","உருகும்போது மூலக்கூறுகள் ஒன்றையொன்று கடக்கின்றன. அளவும் இரசாயனச் சூத்திரமும் மாறுவதில்லை."],"Warm up":["රත් කිරීම","சூடாக்கல்"],"Set the liquid to 1–10 °C. Then warm it to 90–99 °C without boiling.":["ජලය 1–10 °C අතරට සකසා නටන්නේ නැතිව 90–99 °C දක්වා රත් කරන්න.","நீரை 1–10 °C இல் வைத்து, கொதிக்காமல் 90–99 °C வரை சூடாக்குங்கள்."],"Warmer liquid molecules move faster on average. Notice that each molecule stays the same size.":["උණුසුම් ජල අණුවල සාමාන්‍ය වේගය වැඩිය. අණුවේ ප්‍රමාණය නොවෙනස්ය.","சூடான நீரில் மூலக்கூறுகளின் சராசரி வேகம் அதிகம். அவற்றின் அளவு மாறாது."],"Boil":["නටීම","கொதித்தல்"],"Start with liquid water. Heat it above 100 °C to see water vapour.":["ද්‍රව ජලය 100 °C ට ඉහළට රත් කර ජල වාෂ්ප බලන්න.","திரவ நீரை 100 °C க்கு மேலே சூடாக்கி நீராவியைக் கவனியுங்கள்."],"At normal pressure, water boils at 100 °C. Vapour bubbles form throughout the liquid during boiling.":["සාමාන්‍ය පීඩනයේ ජලය 100 °C දී නටයි. ද්‍රවය පුරා වාෂ්ප බුබුළු සෑදේ.","சாதாரண அமுக்கத்தில் நீர் 100 °C இல் கொதிக்கும். திரவம் முழுவதும் ஆவிக் குமிழிகள் உருவாகும்."],"Condense":["ඝනීභවනය","ஒடுங்குதல்"],"Track a molecule in the gas. Cool it to between 1 and 99 °C.":["වායුවේ අණුවක් හඹා යමින් 1–99 °C අතරට සිසිල් කරන්න.","வாயுவில் ஒரு மூலக்கூறைப் பின்தொடர்ந்து 1–99 °C வரை குளிர்வியுங்கள்."],"Water vapour becomes liquid. This is how water droplets form on the outside of a cold glass.":["ජල වාෂ්ප ද්‍රව බවට පත් වේ. සීතල වීදුරුවක පිටත ජල බිඳු සෑදෙන්නේ මෙලෙසයි.","நீராவி திரவமாகிறது. குளிர்ந்த குவளையின் வெளியே இப்படித்தான் நீர்த்துளிகள் உருவாகின்றன."],"Evaporate":["වාෂ්පීභවනය","ஆவியாதல்"],"Run the puddle comparison to see how temperature affects evaporation.":["උෂ්ණත්වය වාෂ්පීභවනයට බලපාන අයුරු දිය කඩිති දෙක සසඳා බලන්න.","இரு நீர்த்தேக்கங்களையும் ஒப்பிட்டு வெப்பநிலை ஆவியாதலை எவ்வாறு பாதிக்கிறது எனப் பாருங்கள்."],"Faster molecules can escape from the surface below boiling point. The warmer puddle dries faster.":["තාපාංකයට පහළදීත් වේගවත් අණු මතුපිටින් පිටවේ. උණුසුම් දිය කඩිත්ත ඉක්මනින් වියළේ.","கொதிநிலைக்குக் கீழும் வேகமான மூலக்கூறுகள் மேற்பரப்பிலிருந்து வெளியேறும். சூடான நீர் விரைவில் உலரும்."],"Introduction to matter":["පදාර්ථය හැඳින්වීම","சடப்பொருள் அறிமுகம்"],"Investigate air, sort everyday examples and watch particles spread.":["වාතය ගැන සොයන්න. උදාහරණ වර්ග කර අංශු පැතිරෙන අයුරු බලන්න.","காற்றை ஆராய்ந்து, பொருட்களை வகைப்படுத்தி, துகள்கள் பரவுவதைக் கவனியுங்கள்."],"Matter Scout":["පදාර්ථ ගවේෂක","சடப்பொருள் ஆய்வாளர்"],"Air & space":["වාතය හා අවකාශය","காற்றும் இடமும்"],"Sort matter":["වර්ග කිරීම","வகைப்படுத்தல்"],"Diffusion":["විසරණය","பரவல்"],"What happens to trapped air when you press a syringe plunger?":["සිරින්ජයේ පිස්ටනය තද කළ විට සිර වූ වාතයට කුමක් වේද?","சிரிஞ்சின் தண்டை அழுத்தினால் உள்ளே அடைபட்ட காற்றுக்கு என்ன நடக்கும்?"],"How do the syringe and dye models show that air and water are made of particles?":["වාතය හා ජලය අංශුවලින් සෑදී ඇති බව සිරින්ජය හා සායම් ආකෘතිය පෙන්වන්නේ කෙසේද?","காற்றும் நீரும் துகள்களால் ஆனவை என்பதைச் சிரிஞ்சும் சாய மாதிரியும் எவ்வாறு காட்டுகின்றன?"],"Track a water molecule through ice, liquid water and vapour.":["අයිස්, ද්‍රව ජලය හා ජල වාෂ්ප තුළ එක් ජල අණුවක් හඹා යන්න.","பனிக்கட்டி, நீர், நீராவி ஆகியவற்றில் ஒரு நீர் மூலக்கூறைப் பின்தொடருங்கள்."],"Atomic structure":["පරමාණුක ව්‍යුහය","அணுவமைப்பு"],"Build atoms, compare isotopes and fill electron shells.":["පරමාණු සාදන්න. සමස්ථානික සසඳා ඉලෙක්ට්‍රෝන කවච පුරවන්න.","அணுக்களை உருவாக்கி, சமதானிகளை ஒப்பிட்டு, இலத்திரன் ஓடுகளை நிரப்புங்கள்."],"Atom Architect":["පරමාණු නිර්මාණකරු","அணு வடிவமைப்பாளர்"],"Build carbon":["කාබන් සාදමු","காபன் அணு"],"Isotopes":["සමස්ථානික","சமதானிகள்"],"Shells":["කවච","ஓடுகள்"],"What makes a carbon atom carbon?":["කාබන් පරමාණුවක් හඳුනාගන්නේ කෙසේද?","காபன் அணுவை எவ்வாறு அடையாளம் காண்பீர்கள்?"],"Explain the difference between an isotope and an ion. Compare the shells of sodium and calcium.":["සමස්ථානිකයක් හා අයනයක් අතර වෙනස පැහැදිලි කරන්න. සෝඩියම් හා කැල්සියම් කවච සසඳන්න.","சமதானிக்கும் அயனுக்கும் உள்ள வேறுபாட்டை விளக்குங்கள். சோடியம், கல்சியம் அணுக்களின் ஓடுகளை ஒப்பிடுங்கள்."],"Elements, compounds & mixtures":["මූලද්‍රව්‍ය, සංයෝග හා මිශ්‍රණ","மூலகங்கள், சேர்வைகள் மற்றும் கலவைகள்"],"Join atoms, mix substances and write formulae using valency.":["පරමාණු එකතු කර ද්‍රව්‍ය මිශ්‍ර කරන්න. සංයුජතාවෙන් සූත්‍ර ලියන්න.","அணுக்களை இணைத்து, பொருட்களைக் கலந்து, வலுவளவைப் பயன்படுத்திச் சூத்திரங்களை எழுதுங்கள்."],"Formula Finder":["සූත්‍ර ගවේෂක","சூத்திர நிபுணர்"],"Molecules":["අණු","மூலக்கூறுகள்"],"Mixtures":["මිශ්‍රණ","கலவைகள்"],"Valency":["සංයුජතාව","வலுவளவு"],"Will two atoms in a molecule always make a compound?":["පරමාණු දෙකකින් සෑදුණු අණුවක් සැමවිටම සංයෝගයක්ද?","இரண்டு அணுக்கள் கொண்ட மூலக்கூறு எப்போதும் ஒரு சேர்வையா?"],"Compare O₂, H₂O and air. How does a subscript change the meaning of a formula?":["O₂, H₂O හා වාතය සසඳන්න. යටි අංකයෙන් සූත්‍රයක අර්ථය වෙනස් වන්නේ කෙසේද?","O₂, H₂O மற்றும் காற்றை ஒப்பிடுங்கள். கீழெண் சூத்திரத்தின் பொருளை எப்படி மாற்றுகிறது?"],"Chemical bonding":["රසායනික බන්ධන","இரசாயனப் பிணைப்புகள்"],"Transfer or share electrons, then test electrical conductivity.":["ඉලෙක්ට්‍රෝන පවරන්න හෝ හවුලේ තබාගන්න. විද්‍යුත් සන්නායකතාව පරීක්ෂා කරන්න.","இலத்திரன்களை மாற்றி அல்லது பகிர்ந்து மின் கடத்துதிறனைச் சோதியுங்கள்."],"Bond Builder":["බන්ධන නිර්මාණකරු","பிணைப்பு நிபுணர்"],"Transfer":["පැවරීම","பரிமாற்றம்"],"Sharing":["හවුලේ තබාගැනීම","பகிர்வு"],"Conductivity":["සන්නායකතාව","கடத்துதிறன்"],"Which solution will light a bulb, salt or sugar? Give a reason.":["බල්බය දැල්වෙන්නේ ලුණු ද්‍රාවණයෙන්ද සීනි ද්‍රාවණයෙන්ද? හේතුව දක්වන්න.","உப்புக் கரைசலா சீனிக் கரைசலா மின்விளக்கை ஒளிரச் செய்யும்? காரணம் கூறுங்கள்."],"Use ions and shared electrons to explain the difference between the two solutions.":["අයන හා හවුල් ඉලෙක්ට්‍රෝන ඇසුරින් ද්‍රාවණ දෙකේ වෙනස පැහැදිලි කරන්න.","அயன்களையும் பகிர்ந்த இலத்திரன்களையும் கொண்டு இரு கரைசல்களின் வேறுபாட்டை விளக்குங்கள்."],"Physical & chemical changes":["භෞතික හා රසායනික වෙනස්කම්","பௌதிக, இரசாயன மாற்றங்கள்"],"Use particle diagrams to investigate changes and count atoms.":["අංශු රූප සටහන් ඇසුරින් වෙනස්කම් සොයා පරමාණු ගණන් කරන්න.","துகள் வரைபடங்களைக் கொண்டு மாற்றங்களை ஆராய்ந்து அணுக்களை எண்ணுங்கள்."],"Change Detective":["වෙනස්කම් ගවේෂක","மாற்ற ஆய்வாளர்"],"Compare":["සැසඳීම","ஒப்பீடு"],"Count atoms":["පරමාණු ගණන","அணு எண்ணிக்கை"],"Sort changes":["වෙනස්කම් වර්ග කිරීම","மாற்ற வகைகள்"],"Will the number of iron atoms change when iron rusts?":["යකඩ මල බැඳෙන විට යකඩ පරමාණු ගණන වෙනස් වේද?","இரும்பு துருப்பிடிக்கும்போது இரும்பு அணுக்களின் எண்ணிக்கை மாறுமா?"],"Give evidence for one physical and one chemical change. What happens to the atoms?":["භෞතික හා රසායනික වෙනස්කමකට බැගින් සාක්ෂි දෙන්න. පරමාණුවලට කුමක් වේද?","ஒரு பௌதிக மாற்றத்திற்கும் ஒரு இரசாயன மாற்றத்திற்கும் சான்று தாருங்கள். அணுக்களுக்கு என்ன நடக்கிறது?"],"Everyday applications":["එදිනෙදා භාවිත","அன்றாடப் பயன்பாடுகள்"],"Explain droplets on a glass and sugar dissolving in tea.":["වීදුරුවක ජල බිඳු සෑදීම හා තේවල සීනි දියවීම පැහැදිලි කරන්න.","குவளையில் நீர்த்துளிகள் உருவாவதையும் தேநீரில் சீனி கரைவதையும் விளக்குங்கள்."],"Science Storyteller":["විද්‍යා කථක","விஞ்ஞானக் கதைசொல்லி"],"Cold glass":["සීතල වීදුරුව","குளிர்ந்த குவளை"],"Sweet tea":["පැණි තේ","இனிப்புத் தேநீர்"],"My example":["මගේ උදාහරණය","எனது உதாரணம்"],"Where does the water on the outside of a cold glass come from?":["සීතල වීදුරුවක පිටත ජලය එන්නේ කොහෙන්ද?","குளிர்ந்த குவளைக்கு வெளியே உள்ள நீர் எங்கிருந்து வருகிறது?"],"Write an observation from everyday life. Describe what particles do and use a chemical formula where relevant.":["එදිනෙදා නිරීක්ෂණයක් ලියන්න. අංශුවල හැසිරීම විස්තර කර සුදුසු විට රසායනික සූත්‍රයක් යොදන්න.","அன்றாட அவதானிப்பு ஒன்றை எழுதுங்கள். துகள்களின் நடத்தையை விளக்கி தேவையான இடத்தில் இரசாயனச் சூத்திரத்தைப் பயன்படுத்துங்கள்."],"Session only · save a report":["මේ සැසියට පමණි · වාර්තාව සුරකින්න","இந்த அமர்வு மட்டும் · அறிக்கையைச் சேமி"],"New learner":["නව සිසුවෙක්","புதிய மாணவர்"],"Create profile":["පැතිකඩ සාදන්න","சுயவிவரம் உருவாக்கு"],"Save nickname":["නම සුරකින්න","பெயரைச் சேமி"],"Names, points and notes stay in this browser. Each profile is visible to anyone using it. On a shared computer, save your report and delete your profile when you finish.":["නම්, ලකුණු හා සටහන් මේ බ්‍රවුසරයේ රැඳේ. ඒවා සැමට පෙනේ. හවුල් පරිගණකයක නම් අවසානයේ වාර්තාව සුරැකීමෙන් පසු පැතිකඩ මකන්න.","பெயர்கள், புள்ளிகள், குறிப்புகள் இந்த உலாவியில் அனைவருக்கும் தெரியும். பகிர்ந்த கணினியில் அறிக்கையைச் சேமித்த பின் சுயவிவரத்தை நீக்குங்கள்."],"This browser cannot save progress. Download your report before you leave.":["ප්‍රගතිය සුරැකිය නොහැක. පිටවීමට පෙර වාර්තාව බාගන්න.","முன்னேற்றத்தைச் சேமிக்க முடியவில்லை. வெளியேறுமுன் அறிக்கையைப் பதிவிறக்குங்கள்."],"Guest":["අමුත්තා","விருந்தினர்"],"Cancel new profile":["අවලංගු කරන්න","ரத்துசெய்"],"+ New learner":["+ නව සිසුවෙක්","+ புதிய மாணவர்"],"This nickname already exists. Switch to that learner or choose a different name.":["මේ නම දැනටමත් ඇත. එම පැතිකඩ හෝ වෙනත් නමක් තෝරන්න.","இந்தப் பெயர் ஏற்கனவே உள்ளது. அந்தச் சுயவிவரத்தை அல்லது வேறு பெயரைத் தேர்ந்தெடுங்கள்."],"Please enter a nickname.":["අන්වර්ථ නමක් ඇතුළත් කරන්න.","புனைபெயரை இடுங்கள்."],"Delete this profile, including its points and notes? Save a report first if you want to keep a copy.":["ලකුණු හා සටහන් සමඟ පැතිකඩ මකන්නද? පිටපතක් අවශ්‍ය නම් පළමුව වාර්තාව සුරකින්න.","புள்ளிகள், குறிப்புகள் உட்படச் சுயவிவரத்தை நீக்கவா? பிரதி வேண்டுமானால் முதலில் அறிக்கையைச் சேமியுங்கள்."],"Manage profile for":["පැතිකඩ","சுயவிவரம்"],"Add a nickname":["අන්වර්ථ නමක් එක් කරන්න","புனைபெயரைச் சேர்"],"View completed report":["සම්පූර්ණ වාර්තාව බලන්න","முழு அறிக்கையைப் பார்"],", complete":[", සම්පූර්ණයි",", முடிந்தது"],", 10 points available":[", ලකුණු 10ක්",", 10 புள்ளிகள்"],"· 10 points earned":["· ලකුණු 10ක් ලැබුණා","· 10 புள்ளிகள் கிடைத்தன"],"· 10 points":["· ලකුණු 10","· 10 புள்ளிகள்"],"Keep the yellow ring on this molecule and select Solid.":["කහ වළල්ල එම අණුවේම තබා ඝන තෝරන්න.","மஞ்சள் வளையத்தை அதே மூலக்கூறில் வைத்துத் திண்மத்தைத் தேர்ந்தெடுங்கள்."],"Warm the ice to between 1 and 99 °C. Watch the molecules leave their fixed positions.":["අයිස් 1–99 °C අතරට රත් කර අණු ස්ථානවලින් ඉවත් වන අයුරු බලන්න.","பனிக்கட்டியை 1–99 °C வரை சூடாக்கி மூலக்கூறுகள் இடம் மாறுவதைக் கவனியுங்கள்."],"Now slide up to 90–99 °C. Keep the water liquid.":["දැන් 90–99 °C දක්වා රත් කරන්න. ජලය ද්‍රව ලෙස තබන්න.","இப்போது 90–99 °C வரை சூடாக்குங்கள். நீர் திரவமாக இருக்கட்டும்."],"Heat above 100 °C. Watch the molecules spread out.":["100 °C ට ඉහළට රත් කර අණු පැතිරෙන අයුරු බලන්න.","100 °C க்கு மேல் சூடாக்கி மூலக்கூறுகள் பரவுவதைக் கவனியுங்கள்."],"Keep tracking the same molecule and select Liquid.":["එම අණුවම හඹා යමින් ද්‍රව තෝරන්න.","அதே மூலக்கூறைப் பின்தொடர்ந்து திரவத்தைத் தேர்வுசெய்யுங்கள்."],"Followed one H₂O molecule into ice":["අයිස් වන තුරු H₂O අණුවක් හඹා ගියා","பனியாகும் வரை H₂O மூலக்கூறைப் பின்தொடர்ந்தேன்"],"Melted ice into liquid water":["අයිස් ද්‍රව කළා","பனிக்கட்டியை உருக்கினேன்"],"Warmed liquid water":["ජලය රත් කළා","நீரைச் சூடாக்கினேன்"],"Changed liquid water into vapour":["ජලය වාෂ්ප කළා","நீரை ஆவியாக்கினேன்"],"Followed one H₂O molecule back into liquid":["ද්‍රව වන තුරු H₂O අණුවක් හඹා ගියා","திரவமாகும் வரை H₂O மூலக்கூறைப் பின்தொடர்ந்தேன்"],"Warmer · 40 °C":["උණුසුම් · 40 °C","சூடு · 40 °C"],"Cooler · 20 °C":["සිසිල් · 20 °C","குளிர் · 20 °C"],"Comparing…":["සසඳමින්…","ஒப்பிடுகிறது…"],"The white and red groups are H₂O molecules escaping into the air.":["රතු හා සුදු කාණ්ඩ වාතයට පිටවන H₂O අණුය.","சிவப்பு வெள்ளைத் தொகுதிகள் காற்றில் வெளியேறும் H₂O மூலக்கூறுகள்."],"Compare again":["යළි සසඳන්න","மீண்டும் ஒப்பிடு"],"The 40 °C puddle lost more water in the same time. More molecules had enough energy to escape from its surface as invisible water vapour.":["එකම කාලය තුළ 40 °C දී වැඩිපුර ජලය නැති විය. මතුපිටින් නොපෙනෙන වාෂ්ප ලෙස පිටවීමට අණු වැඩි ගණනකට ශක්තිය තිබුණි.","ஒரே நேரத்தில் 40 °C இல் அதிக நீர் ஆவியானது. அதிக மூலக்கூறுகள் கண்ணுக்குத் தெரியாத நீராவியாக வெளியேறப் போதிய சக்தி பெற்றிருந்தன."],"Compared surface evaporation at 20 °C and 40 °C.":["20 °C හා 40 °C දී වාෂ්පීභවනය සැසඳුවා.","20 °C, 40 °C இல் ஆவியாதலை ஒப்பிட்டேன்."],"Learner ·":["සිසුවා ·","மாணவர் ·"],"No response recorded.":["පිළිතුරක් නැත.","பதில் பதிவாகவில்லை."],"Pending":["ඉතිරියි","நிலுவை"],"Particle Pro earned! Finish your lab notes to explain what happened to the molecules.":["අංශු විශේෂඥ ලාංඡනය ලැබුණා! අණුවලට සිදු වූ දේ සටහන් කරන්න.","துகள் நிபுணர் பதக்கம் கிடைத்தது! மூலக்கூறுகளுக்கு நடந்ததைப் பதிவு செய்யுங்கள்."],"Particle Pro earned! Read your prediction and explanation together. What changed in your thinking?":["අංශු විශේෂඥ ලාංඡනය ලැබුණා! අනාවැකිය හා පැහැදිලි කිරීම සසඳන්න. අදහස වෙනස් වූයේ කෙසේද?","துகள் நிபுணர் பதக்கம் கிடைத்தது! முன்கணிப்பையும் விளக்கத்தையும் ஒப்பிடுங்கள். உங்கள் கருத்து எப்படி மாறியது?"],"Stop tracking":["හඹා යාම නවතන්න","பின்தொடர்வதை நிறுத்து"],"Exit expanded view":["සාමාන්‍ය දසුන","வழக்கமான காட்சி"],"View report →":["වාර්තාව බලන්න →","அறிக்கையைப் பார் →"],"Continue →":["ඉදිරියට →","தொடர்க →"],"Activity":["ක්‍රියාකාරකම","செயல்"],"← Previous":["← පෙර","← முந்தையது"],"← Lessons":["← පාඩම්","← பாடங்கள்"],"My report →":["මගේ වාර්තාව →","எனது அறிக்கை →"],"Next lesson →":["ඊළඟ පාඩම →","அடுத்த பாடம் →"],"Session only":["මෙම සැසියට පමණි","இந்த அமர்வு மட்டும்"],"✓ 20 points earned":["✓ ලකුණු 20ක් ලැබුණා","✓ 20 புள்ளிகள் கிடைத்தன"],"Try this · 20 points":["කර බලන්න · ලකුණු 20","செய்து பாருங்கள் · 20 புள்ளிகள்"],"My science lab report":["මගේ විද්‍යාගාර වාර්තාව","எனது விஞ்ஞான ஆய்வறிக்கை"],"Seeing the Invisible · Grade 10":["නොපෙනෙන ලෝකය · 10 ශ්‍රේණිය","கண்ணுக்குத் தெரியாத உலகம் · தரம் 10"],"Prediction":["අනාවැකිය","முன்கணிப்பு"],"Vapour":["වාෂ්ප","நீராவி"],"Explanation":["පැහැදිලි කිරීම","விளக்கம்"],"All seven badges earned. Review your explanations with your teacher.":["ලාංඡන හතම ලැබුණා. ඔබේ පැහැදිලි කිරීම් ගුරුවරයා සමඟ සමාලෝචනය කරන්න.","ஏழு பதக்கங்களும் கிடைத்தன. உங்கள் விளக்கங்களை ஆசிரியருடன் மீளாய்வு செய்யுங்கள்."],"Continue with":["ඊළඟට","அடுத்து"],"Imported":["ඇතුළත් කළ පැතිකඩ","இறக்குமதி"],"Imported as":["ඇතුළත් කළ නම","இறக்குமதிப் பெயர்"],". Your other profiles are unchanged.":[". අනෙක් පැතිකඩ වෙනස් නොවීය.",". மற்ற சுயவிவரங்கள் மாறவில்லை."],"Choose a JSON progress file saved by this course or the Water Lab.":["මෙම පාඨමාලාවේ හෝ ජල විද්‍යාගාරයේ සුරැකි JSON ගොනුවක් තෝරන්න.","இந்தப் பாடநெறி அல்லது நீர் ஆய்வகத்தில் சேமித்த JSON கோப்பைத் தேர்வுசெய்யுங்கள்."],"Remove":["ඉවත් කරන්න","நீக்கு"],"Add":["එක් කරන්න","சேர்"],"Choose example":["උදාහරණයක් තෝරන්න","உதாரணம் தேர்க"],"All sorted!":["සියල්ල වර්ග කළා!","அனைத்தும் வகைப்படுத்தப்பட்டன!"],"examples placed":["උදාහරණ තැබුවා","உதாரணங்கள் வைக்கப்பட்டன"],"Try again.":["යළි උත්සාහ කරන්න.","மீண்டும் முயலுங்கள்."],"Is air matter?":["වාතය පදාර්ථයක්ද?","காற்று சடப்பொருளா?"],"Fill the syringe with air. Once sealed, move its plunger. Compare the mass and volume.":["සිරින්ජයට වාතය පුරවා වසා පිස්ටනය ගෙන යන්න. ස්කන්ධය හා පරිමාව සසඳන්න.","சிரிஞ்சில் காற்றை நிரப்பி மூடிய பின் தண்டை நகர்த்துங்கள். திணிவையும் கனவளவையும் ஒப்பிடுங்கள்."],"Air has mass and occupies space. Compressing the trapped air reduces the gaps between particles. Its mass stays the same.":["වාතයට ස්කන්ධයක් ඇත. එය ඉඩක් ගනී. සම්පීඩනයෙන් අංශු අතර පරතරය අඩු වුවත් ස්කන්ධය නොවෙනස්ය.","காற்றுக்குத் திணிவு உண்டு. அது இடத்தை அடைக்கிறது. அமுக்கும்போது துகள்களின் இடைவெளி குறையும். திணிவு மாறாது."],"Add air, then compress it to 30 mL or less.":["වාතය පුරවා 30 mL හෝ ඊට අඩුවෙන් සම්පීඩනය කරන්න.","காற்றை நிரப்பி 30 mL அல்லது அதற்குக் கீழே அமுக்குங்கள்."],"Air added":["වාතය පිරුණි","காற்று நிரம்பியது"],"Add air":["වාතය පුරවන්න","காற்றை நிரப்பு"],"Volume ·":["පරිමාව ·","கனவளவு ·"],"Trapped air · 18 model particles":["සිර වූ වාතය · අංශු 18","அடைபட்ட காற்று · 18 துகள்கள்"],"Empty chamber":["හිස් කුටිය","வெற்று அறை"],"Mass of air ·":["වාතයේ ස්කන්ධය ·","காற்றின் திணிவு ·"],"Illustrative measurements · sealed chamber":["උදාහරණ මිනුම් · වසා ඇති කුටිය","மாதிரி அளவுகள் · மூடிய அறை"],"Compressed trapped air while its mass stayed constant.":["ස්කන්ධය නොවෙනස්ව වාතය සම්පීඩනය කළා.","திணிவு மாறாமல் காற்றை அமுக்கினேன்."],"Matter or energy?":["පදාර්ථයද ශක්තියද?","சடப்பொருளா சக்தியா?"],"Choose a tray for each example. Use mass and volume as your test.":["ස්කන්ධය හා පරිමාව අනුව උදාහරණයට ගැළපෙන බඳුන තෝරන්න.","திணிவு, கனவளவைக் கொண்டு ஒவ்வொரு உதாரணத்திற்கும் தட்டைத் தேர்ந்தெடுங்கள்."],"Matter has mass and takes up space. Sound transfers energy through a vibrating material.":["පදාර්ථයට ස්කන්ධයක් ඇත. එය ඉඩක් ගනී. ශබ්දය කම්පනය වන මාධ්‍යයක් හරහා ශක්තිය ගෙන යයි.","சடப்பொருளுக்குத் திணிவு உண்டு. அது இடத்தை அடைக்கிறது. ஒலி அதிரும் ஊடகத்தின் வழியே சக்தியைக் கடத்துகிறது."],"Place all six examples in their trays.":["උදාහරණ හයම බඳුන්වලට දමන්න.","ஆறு உதாரணங்களையும் தட்டுகளில் இடுங்கள்."],"Air":["වාතය","காற்று"],"Air fills a balloon and adds mass.":["වාතය බැලූනය පුරවා ස්කන්ධය වැඩි කරයි.","காற்று பலூனை நிரப்பி அதன் திணிவை அதிகரிக்கிறது."],"Light":["ආලෝකය","ஒளி"],"Light carries energy.":["ආලෝකය ශක්තිය ගෙන යයි.","ஒளி சக்தியைக் கடத்துகிறது."],"Water":["ජලය","நீர்"],"Water has mass and occupies space.":["ජලයට ස්කන්ධයක් ඇත. එය ඉඩක් ගනී.","நீருக்குத் திணிவு உண்டு. அது இடத்தை அடைக்கிறது."],"Heat":["තාපය","வெப்பம்"],"Heat is energy transferred by a temperature difference.":["තාපය යනු උෂ්ණත්ව වෙනසක් නිසා හුවමාරු වන ශක්තියයි.","வெப்பநிலை வேறுபாட்டால் பரிமாறும் சக்தியே வெப்பம்."],"Sound":["ශබ්දය","ஒலி"],"Sound is a wave travelling through matter.":["ශබ්දය පදාර්ථය තුළින් යන තරංගයකි.","ஒலி சடப்பொருள் வழியே செல்லும் அலை."],"Solid water has mass and volume.":["අයිස්වලට ස්කන්ධයක් හා පරිමාවක් ඇත.","பனிக்கட்டிக்குத் திணிவும் கனவளவும் உண்டு."],"Matter":["පදාර්ථය","சடப்பொருள்"],"Not matter":["පදාර්ථ නොවේ","சடப்பொருள் அல்ல"],"Classified six examples using mass and volume.":["ස්කන්ධය හා පරිමාව අනුව උදාහරණ හයක් වර්ග කළා.","திணிவு, கனவளவின்படி ஆறு உதாரணங்களை வகைப்படுத்தினேன்."],"Follow a drop of dye":["සායම් බිඳුවක් බලමු","சாயத் துளியைக் கவனிப்போம்"],"Release a drop into still water. Move time forward to see the dye spread.":["නිසල ජලයට සායම් බිඳුවක් දමන්න. කාලය ඉදිරියට ගෙන පැතිරීම බලන්න.","அசையாத நீரில் சாயத் துளியை இடுங்கள். நேரத்தை நகர்த்திப் பரவலைக் கவனியுங்கள்."],"Diffusion occurs as particles move randomly. The dye gradually spreads through the water even without stirring.":["අංශුවල අහඹු චලනයෙන් විසරණය සිදුවේ. නොකැලතුවත් සායම් ජලය පුරා පැතිරේ.","துகள்களின் எழுமாறான இயக்கத்தால் பரவல் நிகழ்கிறது. கலக்காமலே சாயம் நீரில் பரவுகிறது."],"Release the dye, then move the time slider to the end.":["සායම් දමා කාල පාලකය අවසානයට ගෙන යන්න.","சாயத்தை இட்டு நேரச் சறுக்கியை இறுதிக்கு நகர்த்துங்கள்."],"Dye released":["සායම් දැමුවා","சாயம் சேர்க்கப்பட்டது"],"Release dye":["සායම් දමන්න","சாயத்தைச் சேர்"],"Elapsed time ·":["ගත වූ කාලය ·","கடந்த நேரம் ·"],"Same dye particles, changing distribution":["එකම සායම් අංශු වෙනස් ලෙස පැතිරේ","அதே சாயத் துகள்கள் வேறுவிதமாகப் பரவுகின்றன"],"A drop above still water":["නිසල ජලයට ඉහළින් බිඳුවක්","அசையாத நீருக்கு மேல் ஒரு துளி"],"Followed dye particles spreading through still water.":["නිසල ජලයේ සායම් පැතිරීම බැලුවා.","அசையாத நீரில் சாயம் பரவுவதைக் கவனித்தேன்."],"Carbon isotopes":["කාබන් සමස්ථානික","காபன் சமதானிகள்"],"Build a carbon atom":["කාබන් පරමාණුවක් සාදමු","காபன் அணுவை உருவாக்குவோம்"],"Start with carbon-12. Add two neutrons and compare the mass numbers.":["කාබන්-12 ට නියුට්‍රෝන දෙකක් එක් කර ස්කන්ධ ක්‍රමාංක සසඳන්න.","காபன்-12 உடன் இரண்டு நியூத்திரன்களைச் சேர்த்துத் திணிவெண்களை ஒப்பிடுங்கள்."],"Build a neutral carbon-12 atom with six protons, six neutrons and six electrons.":["ප්‍රෝටෝන, නියුට්‍රෝන හා ඉලෙක්ට්‍රෝන හය බැගින් යොදා උදාසීන කාබන්-12 පරමාණුවක් සාදන්න.","ஆறு புரோத்தன்கள், ஆறு நியூத்திரன்கள், ஆறு இலத்திரன்களைக் கொண்டு நடுநிலையான காபன்-12 அணுவை உருவாக்குங்கள்."],"Isotopes have the same proton count but different neutron counts. An ion forms when an atom gains or loses electrons.":["සමස්ථානිකවල ප්‍රෝටෝන ගණන සමාන වුවත් නියුට්‍රෝන ගණන වෙනස්ය. ඉලෙක්ට්‍රෝන ලැබීමෙන් හෝ නැතිවීමෙන් අයනයක් සෑදේ.","சமதானிகளில் புரோத்தன் எண்ணிக்கை சமம். நியூத்திரன் எண்ணிக்கை வேறு. இலத்திரன்களைப் பெறும்போது அல்லது இழக்கும்போது அயன் உருவாகிறது."],"Protons are positive, neutrons neutral and electrons negative. Protons and neutrons each have about 1 u of mass. An electron has about 1/1836 u.":["ප්‍රෝටෝන ධනයි. නියුට්‍රෝන උදාසීනයි. ඉලෙක්ට්‍රෝන ඍණයි. ප්‍රෝටෝනයක හා නියුට්‍රෝනයක ස්කන්ධය 1 u පමණ බැගිනි. ඉලෙක්ට්‍රෝනයක එය 1/1836 u පමණ වේ.","புரோத்தன் நேர்மின்னும் இலத்திரன் மறைமின்னும் கொண்டவை. நியூத்திரனுக்கு மின்னூட்டமில்லை. புரோத்தன், நியூத்திரன் ஒவ்வொன்றின் திணிவு சுமார் 1 u. இலத்திரனின் திணிவு சுமார் 1/1836 u."],"Make carbon-14 without changing the charge.":["ආරෝපණය වෙනස් නොකර කාබන්-14 සාදන්න.","மின்னூட்டத்தை மாற்றாமல் காபன்-14 உருவாக்குங்கள்."],"Set each particle count to six.":["සෑම අංශු වර්ගයකම ගණන හයක් කරන්න.","ஒவ்வொரு துகள் வகையிலும் ஆறு இருக்குமாறு அமைக்கவும்."],"Protons":["ප්‍රෝටෝන","புரோத்தன்கள்"],"Neutrons":["නියුට්‍රෝන","நியூத்திரன்கள்"],"Electrons":["ඉලෙක්ට්‍රෝන","இலத்திரன்கள்"],"Nucleus ·":["න්‍යෂ්ටිය ·","கரு ·"],"protons +":["ප්‍රෝටෝන +","புரோத்தன்கள் +"],"No element":["මූලද්‍රව්‍යයක් නැත","மூலகம் இல்லை"],"· mass number":["· ස්කන්ධ ක්‍රමාංකය","· திணிவெண்"],"· charge":["· ආරෝපණය","· மின்னூட்டம்"],"Built carbon-14 by changing only the neutron count.":["නියුට්‍රෝන ගණන පමණක් වෙනස් කර කාබන්-14 සෑදුවා.","நியூத்திரன்களை மட்டும் மாற்றிக் காபன்-14 உருவாக்கினேன்."],"Balanced six protons and six electrons in carbon-12.":["කාබන්-12 හි ප්‍රෝටෝන හා ඉලෙක්ට්‍රෝන හය බැගින් යෙදුවා.","காபன்-12 இல் ஆறு புரோத்தன்களையும் ஆறு இலத்திரன்களையும் சமப்படுத்தினேன்."],"Arrange electrons":["ඉලෙක්ට්‍රෝන සකසන්න","இலத்திரன்களை ஒழுங்குபடுத்து"],"Choose any of the first 20 elements. Fill the inner shell first, then work outwards.":["පළමු මූලද්‍රව්‍ය 20න් එකක් තෝරා ඇතුළත කවචයේ සිට පිටතට පුරවන්න.","முதல் 20 மூலகங்களில் ஒன்றைத் தேர்ந்தெடுத்து உள் ஓட்டில் தொடங்கி வெளியே நிரப்புங்கள்."],"The circles represent energy levels. For these 20 elements, fill up to 2, 8, 8 and 2 electrons in order. Shells represent energy, not fixed paths.":["වෘත්තවලින් පෙන්වන්නේ ශක්ති මට්ටම්ය. ඒවා ස්ථිර මාර්ග නොවේ. මෙම මූලද්‍රව්‍ය සඳහා පිළිවෙළින් 2, 8, 8, 2 දක්වා පුරවන්න.","வட்டங்கள் சக்தி மட்டங்களைக் குறிக்கின்றன. அவை நிலையான பாதைகள் அல்ல. இந்த மூலகங்களுக்கு முறையே 2, 8, 8, 2 வரை நிரப்புங்கள்."],"Complete both sodium and calcium. Try other elements too.":["සෝඩියම් හා කැල්සියම් සම්පූර්ණ කර අනෙක් අයත් අත්හදා බලන්න.","சோடியம், கல்சியம் இரண்டையும் முடித்து ஏனையவற்றையும் முயலுங்கள்."],"Add electron":["ඉලෙක්ට්‍රෝනයක් එක් කරන්න","இலத்திரன் சேர்"],"Fill next shell":["ඊළඟ කවචය පුරවන්න","அடுத்த ஓட்டை நிரப்பு"],"electrons ·":["ඉලෙක්ට්‍රෝන ·","இலத்திரன்கள் ·"],"Empty":["හිස්","வெற்று"],"· period":["· ආවර්තය","· ஆவர்த்தனம்"],"· group":["· කාණ්ඩය","· கூட்டம்"],". The number of occupied shells gives the period.":[". ඉලෙක්ට්‍රෝන ඇති කවච ගණන ආවර්තය දක්වයි.",". இலத்திரன்கள் உள்ள ஓடுகளின் எண்ணிக்கை ஆவர்த்தனத்தைக் குறிக்கும்."],"Sodium   ·":["සෝඩියම් ·","சோடியம் ·"],"Calcium":["කැල්සියම්","கல்சியம்"],"Configured sodium (2,8,1) and calcium (2,8,8,2).":["සෝඩියම් (2,8,1) හා කැල්සියම් (2,8,8,2) සැකසුවා.","சோடியம் (2,8,1), கல்சியம் (2,8,8,2) அமைத்தேன்."],"Build three molecules":["අණු තුනක් සාදමු","மூன்று மூலக்கூறுகளை உருவாக்குவோம்"],"Choose a model and add the atoms in its formula. Select Join to assemble it.":["ආකෘතියක් තෝරා සූත්‍රයේ පරමාණු එකතු කර ඒවා සම්බන්ධ කරන්න.","மாதிரியைத் தேர்ந்து சூத்திரத்திலுள்ள அணுக்களைச் சேர்த்து இணையுங்கள்."],"2O represents two separate oxygen atoms. O₂ is a molecule of one element. H₂O and CO₂ are compounds because they contain different elements.":["2O යනු වෙන වෙනම ඔක්සිජන් පරමාණු දෙකකි. O₂ එක් මූලද්‍රව්‍යයක අණුවකි. H₂O හා CO₂ හි විවිධ මූලද්‍රව්‍ය ඇති නිසා ඒවා සංයෝග වේ.","2O என்பது இரு தனி ஒட்சிசன் அணுக்கள். O₂ ஒரே மூலகத்தின் மூலக்கூறு. H₂O, CO₂ வெவ்வேறு மூலகங்கள் கொண்ட சேர்வைகள்."],"Assemble O₂, H₂O and CO₂.":["O₂, H₂O හා CO₂ සාදන්න.","O₂, H₂O, CO₂ ஆகியவற்றை உருவாக்குங்கள்."],"Join atoms":["පරමාණු සම්බන්ධ කරන්න","அணுக்களை இணை"],"Build":["සාදන්න","உருவாக்கு"],"Compound":["සංයෝගය","சேர்வை"],"Element":["මූලද්‍රව්‍යය","மூலகம்"],"Separate atoms":["වෙන්වූ පරමාණු","தனி அணுக்கள்"],"Available atoms · add below":["ලබාගත හැකි පරමාණු","கிடைக்கும் அணுக்கள்"],"of 3 molecules built":["අණු 3න් සෑදූ ගණන","உருவான மூலக்கூறுகள்"],"Read the small number after each symbol. A symbol without a subscript means one atom. Adjust the counts and join again.":["සංකේතයට පසු කුඩා අංකය බලන්න. අංකයක් නැත්නම් එක් පරමාණුවකි. ගණන් නිවැරදි කර යළි සම්බන්ධ කරන්න.","குறியீட்டுக்குப் பின் சிறிய எண்ணைப் பாருங்கள். எண் இல்லையேல் ஓர் அணு. எண்ணிக்கையைச் சரிசெய்து மீண்டும் இணையுங்கள்."],"Assembled oxygen, water and carbon dioxide molecules.":["ඔක්සිජන්, ජලය හා කාබන් ඩයොක්සයිඩ් අණු සෑදුවා.","ஒட்சிசன், நீர், காபனீரொட்சைட்டு மூலக்கூறுகளை உருவாக்கினேன்."],"Make a mixture":["මිශ්‍රණයක් සාදමු","கலவையை உருவாக்குவோம்"],"Start with pure oxygen. Add nitrogen, then separate the two kinds of molecules again.":["පිරිසිදු ඔක්සිජන්වලට නයිට්‍රජන් එක් කර අණු දෙවර්ගය යළි වෙන් කරන්න.","தூய ஒட்சிசனுடன் நைதரசனைச் சேர்த்து இருவகை மூலக்கூறுகளையும் மீண்டும் பிரியுங்கள்."],"Air is a mixture. Oxygen and nitrogen molecules remain distinct. A pure compound such as water has just one type of molecule.":["වාතය මිශ්‍රණයකි. ඔක්සිජන් හා නයිට්‍රජන් අණු වෙන වෙනම පවතී. පිරිසිදු ජලයේ එකම අණු වර්ගයක් ඇත.","காற்று ஒரு கலவை. ஒட்சிசன், நைதரசன் மூலக்கூறுகள் தனித்தனியாகவே உள்ளன. தூய நீரில் ஒரே வகை மூலக்கூறுகளே உள்ளன."],"Mix the two gases, then separate them.":["වායු මිශ්‍ර කර යළි වෙන් කරන්න.","வாயுக்களைக் கலந்து மீண்டும் பிரியுங்கள்."],"Mix gases":["මිශ්‍ර කරන්න","வாயுக்களைக் கல"],"Separate gases":["වෙන් කරන්න","வாயுக்களைப் பிரி"],"Pure oxygen":["පිරිසිදු ඔක්සිජන්","தூய ஒட்சிசன்"],"Separated oxygen and nitrogen":["වෙන්වූ ඔක්සිජන් හා නයිට්‍රජන්","பிரிக்கப்பட்ட ஒட்சிசனும் நைதரசனும்"],"A simplified mixture of gases in air":["වාතයේ වායු මිශ්‍රණයේ සරල ආකෘතිය","காற்றின் வாயுக் கலவைக்கான எளிய மாதிரி"],"Combined and separated gases without changing their molecules.":["අණු වෙනස් නොකර වායු මිශ්‍ර කර වෙන් කළා.","மூலக்கூறுகளை மாற்றாமல் வாயுக்களைக் கலந்து பிரித்தேன்."],"Balance valencies":["සංයුජතා තුලනය","வலுவளவைச் சமப்படுத்தல்"],"Choose ions. Match the total positive and negative charges using the smallest whole numbers.":["අයන තෝරා කුඩාම පූර්ණ සංඛ්‍යා යොදා ධන හා ඍණ ආරෝපණ තුලනය කරන්න.","அயன்களைத் தேர்ந்து மிகச் சிறிய முழு எண்களால் நேர்மின், மறைமின் ஏற்றங்களைச் சமப்படுத்துங்கள்."],"A formula for an ionic compound gives the ratio of ions. A subscript of 1 is omitted. The charges must cancel.":["අයනික සංයෝගයක සූත්‍රය අයන අනුපාතය දක්වයි. යටි අංකය 1 නම් ලියන්නේ නැත. මුළු ආරෝපණය ශූන්‍ය විය යුතුය.","அயன் சேர்வையின் சூத்திரம் அயன்களின் விகிதத்தைக் காட்டும். கீழெண் 1 எழுதப்படாது. மொத்த மின்னூட்டம் பூச்சியமாக வேண்டும்."],"Balance sodium chloride and magnesium chloride.":["සෝඩියම් ක්ලෝරයිඩ් හා මැග්නීසියම් ක්ලෝරයිඩ් තුලනය කරන්න.","சோடியம் குளோரைட்டையும் மக்னீசியம் குளோரைட்டையும் சமப்படுத்துங்கள்."],"Sodium":["සෝඩියම්","சோடியம்"],"Magnesium":["මැග්නීසියම්","மக்னீசியம்"],"Aluminium":["ඇලුමිනියම්","அலுமினியம்"],"Chloride ions":["ක්ලෝරයිඩ් අයන","குளோரைட்டு அயன்கள்"],"Net charge":["ශුද්ධ ආරෝපණය","நிகர மின்னூட்டம்"],"Balanced ·":["තුලිතයි ·","சமநிலை ·"],"Balance the charges":["ආරෝපණ තුලනය කරන්න","மின்னூட்டத்தைச் சமப்படுத்து"],"Balanced ion charges to write NaCl and MgCl₂.":["ආරෝපණ තුලනය කර NaCl හා MgCl₂ ලිව්වා.","மின்னூட்டங்களைச் சமப்படுத்தி NaCl, MgCl₂ எழுதினேன்."],"Transfer an electron":["ඉලෙක්ට්‍රෝනයක් පවරමු","இலத்திரன் பரிமாற்றம்"],"Move the outer electron of sodium to chlorine. Then bring the ions together.":["සෝඩියම්වල පිටත ඉලෙක්ට්‍රෝනය ක්ලෝරීන් වෙත පවරා අයන ළං කරන්න.","சோடியத்தின் வெளி இலத்திரனைக் குளோரினுக்கு மாற்றி அயன்களை அருகே கொண்டுவாருங்கள்."],"An atom can gain or lose electrons to reach a filled outer shell. Oppositely charged ions attract throughout a repeating lattice.":["ඉලෙක්ට්‍රෝන ලබාගැනීමෙන් හෝ පිට කිරීමෙන් පිටත කවචය සම්පූර්ණ විය හැකිය. දැලිස පුරා විරුද්ධ ආරෝපණ සහිත අයන ආකර්ෂණය වේ.","இலத்திரன்களைப் பெற்று அல்லது இழந்து வெளி ஓடு நிரம்பலாம். வலைப்பின்னலில் எதிர் மின்னூட்டமுள்ள அயன்கள் ஈர்க்கப்படுகின்றன."],"Transfer an electron, then show the ionic lattice.":["ඉලෙක්ට්‍රෝනය පවරා අයනික දැලිස පෙන්වන්න.","இலத்திரனை மாற்றி அயன் வலைப்பின்னலைக் காட்டுங்கள்."],"Transfer electron":["ඉලෙක්ට්‍රෝනය පවරන්න","இலத்திரனை மாற்று"],"Show lattice":["දැලිස පෙන්වන්න","வலைப்பின்னலைக் காட்டு"],"A small section of the NaCl lattice":["NaCl දැලිසේ කොටසක්","NaCl வலைப்பின்னலின் பகுதி"],"Na⁺ and Cl⁻ attract":["Na⁺ හා Cl⁻ ආකර්ෂණය වේ","Na⁺, Cl⁻ ஈர்க்கப்படுகின்றன"],"Neutral sodium and chlorine":["උදාසීන සෝඩියම් හා ක්ලෝරීන්","நடுநிலையான சோடியமும் குளோரினும்"],"Transferred an electron and examined the ionic lattice.":["ඉලෙක්ට්‍රෝනයක් පවරා අයනික දැලිස බැලුවා.","இலத்திரனை மாற்றி அயன் வலைப்பின்னலை ஆராய்ந்தேன்."],"Share electron pairs":["ඉලෙක්ට්‍රෝන යුගල හවුලේ තබාගමු","இலத்திரன் சோடிகளைப் பகிர்வோம்"],"Complete both O–H bonds. Each hydrogen contributes a cross and oxygen contributes a dot to each shared pair.":["O–H බන්ධන දෙකම සම්පූර්ණ කරන්න. සෑම යුගලයකම කතිරය හයිඩ්‍රජන්ගෙන් හා තිත ඔක්සිජන්ගෙන් ලැබේ.","இரு O–H பிணைப்புகளையும் முடிக்கவும். ஒவ்வொரு சோடியிலும் குறுக்கு ஐதரசனிலிருந்தும் புள்ளி ஒட்சிசனிலிருந்தும் வருகிறது."],"In water, two pairs of electrons are shared. Oxygen attracts the shared electrons more strongly, making each O–H bond polar.":["ජලයේ ඉලෙක්ට්‍රෝන යුගල දෙකක් හවුලේ තබාගනී. ඔක්සිජන් ඒවා වඩා තදින් ආකර්ෂණය කරන නිසා O–H බන්ධන ධ්‍රැවීය වේ.","நீரில் இரு இலத்திரன் சோடிகள் பகிரப்படுகின்றன. ஒட்சிசன் அவற்றை அதிகம் ஈர்ப்பதால் O–H பிணைப்புகள் முனைவுள்ளவை."],"Share one pair with each hydrogen.":["සෑම හයිඩ්‍රජන් පරමාණුවක් සමඟම යුගලයක් හවුලේ තබන්න.","ஒவ்வோர் ஐதரசன் அணுவுடனும் ஒரு சோடியைப் பகிருங்கள்."],"Share left pair":["වම් යුගලය හවුලේ තබන්න","இடது சோடியைப் பகிர்"],"Share right pair":["දකුණු යුගලය හවුලේ තබන්න","வலது சோடியைப் பகிர்"],"H₂O · two shared pairs and two lone pairs":["H₂O · හවුල් යුගල දෙකයි, එකසර යුගල දෙකයි","H₂O · இரு பகிர்ந்த சோடிகள், இரு தனிச் சோடிகள்"],"Dots from oxygen · crosses from hydrogen":["තිත් ඔක්සිජන්ගෙන් · කතිර හයිඩ්‍රජන්ගෙන්","புள்ளி ஒட்சிசனிலிருந்து · குறுக்கு ஐதரசனிலிருந்து"],"Built a dot-and-cross model of two covalent O–H bonds.":["O–H සහසංයුජ බන්ධන දෙක තිත් හා කතිර යොදා සෑදුවා.","இரு O–H சகப்பிணைப்புகளைப் புள்ளி, குறுக்கு மூலம் அமைத்தேன்."],"Test conductivity":["සන්නායකතාව පරීක්ෂා කරමු","கடத்துதிறனைச் சோதிப்போம்"],"Try salt solution and sugar solution in the model circuit. Watch the lamp and the particles.":["පරිපථයට ලුණු හා සීනි ද්‍රාවණ වෙන වෙනම යොදා බල්බය හා අංශු බලන්න.","சுற்றில் உப்பு, சீனிக் கரைசல்களைத் தனித்தனியே இட்டு விளக்கையும் துகள்களையும் கவனியுங்கள்."],"Mobile ions carry charge in salt solution. Sugar dissolves as neutral molecules. Solid salt has a high melting point because strong attractions hold the lattice together.":["ලුණු ද්‍රාවණයේ චලනය වන අයන ආරෝපණ ගෙන යයි. සීනි උදාසීන අණු ලෙස දියවේ. දැලිසේ ප්‍රබල ආකර්ෂණ නිසා ලුණුවල ද්‍රවාංකය ඉහළය.","உப்புக் கரைசலில் நகரும் அயன்கள் மின்னூட்டத்தைக் கடத்துகின்றன. சீனி நடுநிலை மூலக்கூறுகளாகக் கரைகிறது. வலுவான ஈர்ப்பால் உப்பின் உருகுநிலை உயர்வானது."],"Connect both solutions and compare the lamp.":["ද්‍රාවණ දෙකම සම්බන්ධ කර බල්බය සසඳන්න.","இரு கரைசல்களையும் இணைத்து விளக்கின் ஒளியை ஒப்பிடுங்கள்."],"Salt solution":["ලුණු ද්‍රාවණය","உப்புக் கரைசல்"],"Sugar solution":["සීනි ද්‍රාවණය","சீனிக் கரைசல்"],"Select a solution":["ද්‍රාවණයක් තෝරන්න","கரைசலைத் தேர்ந்தெடு"],"Lamp on · mobile ions":["බල්බය දැල්වේ · චලනය වන අයන","விளக்கு ஒளிர்கிறது · நகரும் அயன்கள்"],"Lamp off · neutral sugar molecules":["බල්බය නොදැල්වේ · උදාසීන සීනි අණු","விளக்கு ஒளிரவில்லை · நடுநிலை சீனி மூலக்கூறுகள்"],"Compared electrical conduction in salt and sugar solutions.":["ලුණු හා සීනි ද්‍රාවණවල සන්නායකතාව සැසඳුවා.","உப்பு, சீனிக் கரைசல்களின் கடத்துதிறனை ஒப்பிட்டேன்."],"Compare two changes":["වෙනස්කම් දෙකක් සසඳමු","இரு மாற்றங்களை ஒப்பிடுவோம்"],"Switch between melting ice and rusting iron. Use the slider to compare before and after.":["අයිස් ද්‍රව වීම හා යකඩ මල බැඳීම තෝරන්න. පෙර හා පසු අවස්ථා ස්ලයිඩරයෙන් සසඳන්න.","பனி உருகுதலையும் இரும்பு துருப்பிடித்தலையும் தேர்ந்தெடுத்து முன்பும் பின்பும் சறுக்கியால் ஒப்பிடுங்கள்."],"Melting changes the arrangement of H₂O molecules. Rusting forms iron compounds with oxygen in the presence of water. A colour change is a clue to investigate.":["අයිස් ද්‍රව වන විට H₂O අණුවල සැකැස්ම වෙනස් වේ. තෙතමනය ඇති විට යකඩ ඔක්සිජන් සමඟ සංයෝග සාදයි. වර්ණ වෙනස විමසා බලන්න.","பனி உருகும்போது H₂O மூலக்கூறுகளின் அமைப்பு மாறுகிறது. நீர் இருக்கும்போது இரும்பு ஒட்சிசனுடன் சேர்வைகளை உருவாக்குகிறது. நிறமாற்றத்தை ஆராயுங்கள்."],"Move each example all the way from before to after.":["උදාහරණ දෙකේම ස්ලයිඩරය අගට ගෙන යන්න.","இரு உதாரணங்களிலும் சறுக்கியை இறுதிக்கு நகர்த்துங்கள்."],"Iron":["යකඩ","இரும்பு"],"Change ·":["වෙනස ·","மாற்றம் ·"],"Before":["පෙර","முன்பு"],"Model":["ආකෘතිය","மாதிரி"],"Chemical change · rust forms":["රසායනික වෙනස · මල බැඳේ","இரசாயன மாற்றம் · துரு உருவாகிறது"],"Physical change · H₂O stays H₂O":["භෞතික වෙනස · H₂O නොවෙනස්ය","பௌதிக மாற்றம் · H₂O மாறாது"],"Compared melting with rusting and looked for a new substance.":["ද්‍රව වීම හා මල බැඳීම සසඳා නව ද්‍රව්‍යයක් සෙව්වා.","உருகுதலையும் துருப்பிடித்தலையும் ஒப்பிட்டுப் புதிய பொருளைத் தேடினேன்."],"Where did the atoms go?":["පරමාණු ගියේ කොහේද?","அணுக்கள் எங்கே சென்றன?"],"Rearrange iron and oxygen atoms into an iron oxide model. Highlight both kinds of atoms to check the totals.":["යකඩ හා ඔක්සිජන් පරමාණු යළි සකසා යකඩ ඔක්සයිඩ් සාදන්න. වර්ග දෙක වෙන්ව පෙන්වා ගණන් කරන්න.","இரும்பு, ஒட்சிசன் அணுக்களை மீளமைத்து இரும்பு ஒட்சைட்டை உருவாக்குங்கள். இரு வகைகளையும் தனித்தனியே எண்ணுங்கள்."],"This simplified reaction shows iron(III) oxide formation. The oxide is a lattice. Each group shows a formula ratio. Atoms are conserved.":["මෙය යකඩ(III) ඔක්සයිඩ් සෑදීමේ සරල ආකෘතියකි. ඔක්සයිඩය දැලිසකි. එක් කාණ්ඩයක් සූත්‍රයේ අනුපාතය දක්වයි. පරමාණු සංරක්ෂණය වේ.","இது இரும்பு(III) ஒட்சைட்டு உருவாகும் எளிய மாதிரி. ஒட்சைட்டு ஒரு வலைப்பின்னல். ஒவ்வொரு தொகுதியும் சூத்திர விகிதத்தைக் காட்டும். அணுக்கள் காக்கப்படுகின்றன."],"Rearrange the particles, then highlight Fe and O.":["අංශු යළි සකසා Fe හා O වෙන වෙනම පෙන්වන්න.","துகள்களை மீளமைத்து Fe, O ஐத் தனியே காட்டுங்கள்."],"Rearrange atoms":["පරමාණු යළි සකසන්න","அணுக்களை மீளமை"],"Highlight Fe":["Fe පෙන්වන්න","Fe காட்டு"],"Highlight O":["O පෙන්වන්න","O காட்டு"],"4 iron atoms · 6 oxygen atoms":["යකඩ පරමාණු 4 · ඔක්සිජන් පරමාණු 6","4 இரும்பு அணுக்கள் · 6 ஒட்சிசன் அணுக்கள்"],"After · same atoms, new arrangement":["පසු · එකම පරමාණු, නව සැකැස්ම","பின்பு · அதே அணுக்கள், புதிய அமைப்பு"],"Before · iron and oxygen":["පෙර · යකඩ හා ඔක්සිජන්","முன்பு · இரும்பும் ஒட்சிசனும்"],"Counted four Fe atoms and six O atoms before and after reaction.":["පෙර හා පසු Fe පරමාණු 4ක් හා O පරමාණු 6ක් ගණන් කළා.","முன்பும் பின்பும் 4 Fe, 6 O அணுக்களை எண்ணினேன்."],"Look for a new substance":["අලුත් ද්‍රව්‍යයක් සොයමු","புதிய பொருளைத் தேடுவோம்"],"Sort each change. Record evidence for one example of each kind in your notes.":["වෙනස්කම් වර්ග කර එක් වර්ගයකින් එක් උදාහරණයකට සාක්ෂි ලියන්න.","மாற்றங்களை வகைப்படுத்தி ஒவ்வொரு வகைக்கும் ஓர் உதாரணத்திற்குச் சான்று எழுதுங்கள்."],"A new substance indicates a chemical change. A change of state alone is physical.":["අලුත් ද්‍රව්‍යයක් සෑදීම රසායනික වෙනසකි. අවස්ථාව පමණක් වෙනස් වීම භෞතිකය.","புதிய பொருள் உருவானால் இரசாயன மாற்றம். நிலை மட்டும் மாறினால் பௌதிக மாற்றம்."],"Sort all six changes.":["වෙනස්කම් හයම වර්ග කරන්න.","ஆறு மாற்றங்களையும் வகைப்படுத்துங்கள்."],"Melting ice":["අයිස් ද්‍රව වීම","பனி உருகுதல்"],"The molecules remain H₂O.":["අණු තවමත් H₂O ය.","மூலக்கூறுகள் H₂O ஆகவே உள்ளன."],"Rusting iron":["යකඩ මල බැඳීම","துருப்பிடித்தல்"],"New iron compounds form.":["නව යකඩ සංයෝග සෑදේ.","புதிய இரும்புச் சேர்வைகள் உருவாகின்றன."],"Dissolving sugar":["සීනි දියවීම","சீனி கரைதல்"],"Sugar molecules stay intact.":["සීනි අණු නොවෙනස්ය.","சீனி மூலக்கூறுகள் மாறாது."],"Burning magnesium":["මැග්නීසියම් දැවීම","மக்னீசியம் எரிதல்"],"Magnesium oxide forms.":["මැග්නීසියම් ඔක්සයිඩ් සෑදේ.","மக்னீசியம் ஒட்சைட்டு உருவாகிறது."],"Boiling water":["ජලය නටීම","நீர் கொதித்தல்"],"Water changes state.":["ජලයේ අවස්ථාව වෙනස් වේ.","நீரின் நிலை மாறுகிறது."],"Browning toast":["පාන් දුඹුරු වීම","பாண் பழுப்பாதல்"],"Browning produces new substances.":["දුඹුරු වන විට අලුත් ද්‍රව්‍ය සෑදේ.","பழுப்பாகும்போது புதிய பொருட்கள் உருவாகின்றன."],"Physical":["භෞතික","பௌதிகம்"],"Chemical":["රසායනික","இரசாயனம்"],"Distinguished physical and chemical changes in six examples.":["උදාහරණ හයක භෞතික හා රසායනික වෙනස්කම් හඳුනාගත්තා.","ஆறு உதாரணங்களில் பௌதிக, இரசாயன மாற்றங்களை வேறுபடுத்தினேன்."],"Droplets on a cold glass":["සීතල වීදුරුවක බිඳු","குளிர்ந்த குவளையில் துளிகள்"],"Cool the glass below the dew point, then warm it again. The air in this model has a dew point of 15 °C.":["වීදුරුව තුෂාර අංකයට පහළට සිසිල් කර යළි උණුසුම් කරන්න. මෙහි තුෂාර අංකය 15 °C යි.","குவளையைப் பனிபடுநிலைக்குக் கீழே குளிர்வித்து மீண்டும் சூடாக்குங்கள். இங்கு பனிபடுநிலை 15 °C."],"Water vapour from the surrounding air condenses on the cold surface. The droplets can evaporate again as the glass warms.":["අවට වාතයේ ජල වාෂ්ප සීතල පෘෂ්ඨය මත ඝනීභවනය වේ. වීදුරුව උණුසුම් වන විට බිඳු යළි වාෂ්ප විය හැකිය.","காற்றிலுள்ள நீராவி குளிர்ந்த மேற்பரப்பில் ஒடுங்குகிறது. குவளை சூடாகும்போது துளிகள் மீண்டும் ஆவியாகலாம்."],"Cool below 15 °C. Then warm the glass above 20 °C.":["15 °C ට පහළට සිසිල් කර 20 °C ට ඉහළට රත් කරන්න.","15 °C க்குக் கீழே குளிர்வித்து 20 °C க்கு மேல் சூடாக்குங்கள்."],"Glass surface ·":["වීදුරු මතුපිට ·","குவளை மேற்பரப்பு ·"],"Surface temperature ·":["මතුපිට උෂ්ණත්වය ·","மேற்பரப்பு வெப்பநிலை ·"],"Droplets on the outside":["පිටත ජල බිඳු","வெளியே நீர்த்துளிகள்"],"No visible droplets":["බිඳු නොපෙනේ","துளிகள் தெரியவில்லை"],"Cooled a glass below the dew point and warmed it again.":["වීදුරුව තුෂාර අංකයට පහළට සිසිල් කර යළි රත් කළා.","குவளையைப் பனிபடுநிலைக்குக் கீழே குளிர்வித்து மீண்டும் சூடாக்கினேன்."],"Sugar in tea":["තේවල සීනි","தேநீரில் சீனி"],"Add 5 g of sugar to 200 g of tea. Stir and watch the mass as the particles spread.":["තේ 200 g ට සීනි 5 g එක් කරන්න. කලතමින් අංශු පැතිරෙන විට ස්කන්ධය බලන්න.","200 g தேநீரில் 5 g சீனி சேருங்கள். கலக்கும்போது துகள்கள் பரவுவதையும் திணிவையும் கவனியுங்கள்."],"Dissolving spreads sugar molecules between water molecules. If nothing enters or leaves the cup, total mass stays constant.":["සීනි අණු ජල අණු අතර පැතිරේ. බඳුනට කිසිවක් එක් නොවී හෝ ඉන් පිට නොවී නම් මුළු ස්කන්ධය නොවෙනස්ය.","சீனி மூலக்கூறுகள் நீர் மூலக்கூறுகளிடையே பரவுகின்றன. எதுவும் சேராமலும் வெளியேறாமலும் இருந்தால் மொத்தத் திணிவு மாறாது."],"Add the sugar, stir and read the balance.":["සීනි දමා කලතා තරාදිය කියවන්න.","சீனி சேர்த்துக் கலந்து தராசைப் பாருங்கள்."],"Add 5 g sugar":["සීනි 5 g එක් කරන්න","5 g சீனி சேர்"],"Stir tea":["තේ කලතන්න","தேநீரைக் கல"],"Balance excludes the cup · no water lost":["කෝප්පයේ ස්කන්ධය හැර · ජල හානියක් නැත","கோப்பை தவிர · நீர் இழப்பில்லை"],"Dissolved 5 g of sugar in 200 g of tea and measured 205 g.":["තේ 200 g ට සීනි 5 g දිය කර 205 g මැන්නා.","200 g தேநீரில் 5 g சீனி கரைத்து 205 g அளந்தேன்."],"Chemistry around us":["අප වටා රසායන විද්‍යාව","நம்மைச் சுற்றியுள்ள இரசாயனம்"],"Choose an observation and a model feature. Write your own particle explanation in My lab notes below.":["නිරීක්ෂණයක් හා ආකෘතියේ ලක්ෂණයක් තෝරන්න. අංශු ඇසුරින් පහත සටහන්වල ඔබේ පැහැදිලි කිරීම ලියන්න.","ஓர் அவதானிப்பையும் மாதிரிப் பண்பையும் தேர்ந்தெடுங்கள். துகள்களைக் கொண்டு உங்கள் விளக்கத்தைக் கீழே எழுதுங்கள்."],"Use the picture as a starting point. Explain how the motion, spacing or arrangement of particles accounts for what you can see.":["රූපය බලා අංශුවල චලනය, පරතරය හෝ සැකැස්ම මගින් දුටු දේ පැහැදිලි කරන්න.","படத்திலுள்ள நிகழ்வைத் துகள்களின் இயக்கம், இடைவெளி அல்லது அமைப்பால் விளக்குங்கள்."],"Choose an example and a feature. Write your explanation below.":["උදාහරණයක් හා ලක්ෂණයක් තෝරා පහත පැහැදිලි කිරීම ලියන්න.","உதாரணத்தையும் பண்பையும் தேர்ந்து கீழே விளக்கத்தை எழுதுங்கள்."],"Droplets on a glass":["වීදුරුවක ජල බිඳු","குவளையில் நீர்த்துளிகள்"],"A drying puddle":["වියළෙන දිය කඩිත්තක්","உலரும் நீர்த்தேக்கம்"],"Sugar dissolving in tea":["තේවල සීනි දියවීම","தேநீரில் சீனி கரைதல்"],"Motion":["චලනය","இயக்கம்"],"Spacing":["පරතරය","இடைவெளி"],"Arrangement":["සැකැස්ම","ஒழுங்கமைப்பு"],"Pick a model feature":["ලක්ෂණයක් තෝරන්න","பண்பைத் தேர்ந்தெடு"],"How are particles moving?":["අංශු චලනය වන්නේ කෙසේද?","துகள்கள் எப்படி நகர்கின்றன?"],"How far apart are the particles?":["අංශු අතර පරතරය කොපමණද?","துகள்களுக்கு இடையே எவ்வளவு இடைவெளி உள்ளது?"],"How are the particles distributed?":["අංශු පැතිරී ඇත්තේ කෙසේද?","துகள்கள் எப்படிப் பரவியுள்ளன?"],"Add explanation to report":["පැහැදිලි කිරීම වාර්තාවට එක් කරන්න","விளக்கத்தை அறிக்கையில் சேர்"],"Explained":["පැහැදිලි කළා","விளக்கினேன்"],"Add a sentence of at least 15 characters in the second notes box, then press the button again.":["දෙවන සටහන් කොටුවේ අකුරු 15කට නොඅඩු වාක්‍යයක් ලියා බොත්තම යළි ඔබන්න.","இரண்டாம் குறிப்புப் பெட்டியில் குறைந்தது 15 எழுத்துகளுள்ள வாக்கியம் எழுதி மீண்டும் அழுத்துங்கள்."],"matter":["පදාර්ථය","சடப்பொருள்"],"My progress":["මගේ ප්‍රගතිය","எனது முன்னேற்றம்"],"Review your results, badges and notes across all seven lessons.":["පාඩම් හතේම ප්‍රතිඵල, ලාංඡන හා සටහන් බලන්න.","ஏழு பாடங்களின் முடிவுகள், பதக்கங்கள், குறிப்புகளைப் பாருங்கள்."],"My course report →":["පාඨමාලා වාර්තාව →","பாடநெறி அறிக்கை →"],"to carry this learner’s points and notes into the seven-lesson course.":["ලකුණු හා සටහන් පාඩම් හතට මාරු කිරීමට.","புள்ளிகளையும் குறிப்புகளையும் ஏழு பாடங்களுக்கு மாற்ற."],"Play motion":["චලනය අරඹන්න","இயக்கத்தைத் தொடங்கு"],"neutrons":["නියුට්‍රෝන","நியூத்திரன்கள்"],"Lesson":["පාඩම","பாடம்"],"pts":["ලකුණු","புள்ளிகள்"],"points":["ලකුණු","புள்ளிகள்"],"badges":["ලාංඡන","பதக்கங்கள்"],"atoms":["පරමාණු","அணுக்கள்"],"electrons":["ඉලෙක්ට්‍රෝන","இலத்திரன்கள்"],"mass number":["ස්කන්ධ ක්‍රමාංකය","திணிவெண்"],"charge":["ආරෝපණය","மின்னூட்டம்"],"Next":["ඊළඟ","அடுத்து"],"Help":["උදව්","உதவி"],"2O":["2O","2O"],"Lab report":["විද්‍යාගාර වාර්තාව","ஆய்வறிக்கை"],"Grade 10 Science":["10 ශ්‍රේණිය විද්‍යාව","தரம் 10 விஞ்ஞானம்"],"Continue":["ඉදිරියට","தொடர்க"],"Water Lab":["ජල විද්‍යාගාරය","நீர் ஆய்வகம்"],"Helium":["හීලියම්","ஈலியம்"],"Lithium":["ලිතියම්","இலிதியம்"],"Beryllium":["බෙරිලියම්","பெரிலியம்"],"Boron":["බෝරෝන්","போரன்"],"Carbon":["කාබන්","காபன்"],"Nitrogen":["නයිට්‍රජන්","நைதரசன்"],"Fluorine":["ෆ්ලුවොරීන්","புளோரின்"],"Neon":["නියොන්","நியோன்"],"Silicon":["සිලිකන්","சிலிக்கன்"],"Phosphorus":["පොස්පරස්","பொசுபரசு"],"Sulfur":["සල්ෆර්","கந்தகம்"],"Chlorine":["ක්ලෝරීන්","குளோரின்"],"Argon":["ආගන්","ஆகன்"],"Potassium":["පොටෑසියම්","பொட்டாசியம்"],"molecules built":["අණු සාදා ඇත","மூலக்கூறுகள் உருவாயின"],"Your other profiles are unchanged.":["අනෙක් පැතිකඩ වෙනස් නොවීය.","மற்ற சுயவிவரங்கள் மாறவில்லை."],"to go":["ඉතිරියි","மீதம்"]};
+const sourceNodes=new WeakMap();
+const languages=['en','si','ta'];
+const tr=(key)=>lang==='en'?key:words[key]?.[lang==='si'?0:1]??key;
+const choose=(s,t)=>lang==='si'?s:t;
+const pieceKeys=Object.keys(words).filter(k=>k.length>2&&!/^[0-9]+$/.test(k)).sort((a,b)=>b.length-a.length);
+const phrasePattern=new RegExp('(?<![A-Za-z])(?:'+pieceKeys.map(k=>k.replace(/[.*+?^$()|[\]\\]/g,'\\$&')).join('|')+')(?![a-zA-Z])','g');
+function translate(value){
+ if(!value||lang==='en')return value;
+ const s=value.trim();if(words[s])return value.replace(s,tr(s));
+ let m;
+ if((m=s.match(/^(\d+) of 7 badges$/)))return choose('ලාංඡන '+m[1]+' / 7',m[1]+' / 7 பதக்கங்கள்');
+ if((m=s.match(/^(\d+) of (6 activities|7 lessons) complete$/)))return (m[2][0]==='6'?m[1]+' / 6':m[1]+' / 7')+choose(' සම්පූර්ණයි',' முடிந்தன');
+ if((m=s.match(/^Activity (\d) of 3$/)))return tr('Activity')+' '+m[1]+' / 3';
+ if((m=s.match(/^(\d+) of (\d+) (.+)$/)))return m[1]+' / '+m[2]+' '+tr(m[3]);
+ if((m=s.match(/^Particle Pro · (\d+) to go$/)))return tr('Particle Pro')+' · '+m[1]+choose(' ඉතිරියි',' மீதம்');
+ if((m=s.match(/^Try (.+?) next\. (.*)$/)))return tr(m[1])+' · '+tr(m[2]);
+ if((m=s.match(/^Change speed, currently (.+) times$/)))return tr('Change animation speed')+' · '+m[1]+'×';
+ if(s.startsWith('Hi, '))return choose('ආයුබෝවන් ','வணக்கம் ')+learner().name+'! '+tr('Explore the particles behind everyday changes, one experiment at a time.');
+ if(s.startsWith('Learner · '))return tr('Learner ·')+' '+(learner().name||tr('Guest'));
+ if(s.startsWith('Manage profile for '))return tr('Manage profile for')+' · '+learner().name;
+ if((m=s.match(/^Explained (.+) using (.+)\.$/)))return tr(m[1][0].toUpperCase()+m[1].slice(1))+' · '+tr(m[2][0].toUpperCase()+m[2].slice(1));
+ if((m=s.match(/^(\d+) \/ (\d+) (pts|points)$/)))return choose('ලකුණු '+m[1]+' / '+m[2],m[1]+' / '+m[2]+' புள்ளிகள்');
+ if(!/[A-Za-z]/.test(s))return value;
+ return value.replace(phrasePattern,k=>tr(k));
+}
+function original(node,key,v){
+ let record=sourceNodes.get(node);
+ if(!record){record=new Map();sourceNodes.set(node,record)}
+ const old=record.get(key);
+ const en=old&&old.out===v?old.en:v;
+ let out=translate(en);
+ if(key==='text'){
+  const el=node.parentElement;
+  if(el.id==='learnerName'&&learner().name)out=en;
+  if(el.closest('#rPrediction,#rReflection,#observations td')&&en!=='No response recorded.')out=en;
+  if(el.classList.contains('noteItem')){const split=en.indexOf(' · ');if(split>=0)out=tr(en.slice(0,split))+en.slice(split)}
+  if(el.closest('#profiles')&&en.includes(' · ')){const split=en.lastIndexOf(' · ');out=en.slice(0,split)+translate(en.slice(split))}
+  if(el.id==='reportDate')out=new Date().toLocaleDateString('en-GB',{day:'2-digit',month:lang==='en'?'long':'2-digit',year:'numeric'});
+ }
+ record.set(key,{en,out});
+ return out;
+}
+function localize(root){
+ if(!root?.isConnected)return;
+ if(root.nodeType===3){
+  if(!root.data.trim()||root.parentElement.closest('script,style,textarea,.languages'))return;
+  const v=original(root,'text',root.data);
+  if(root.data!==v)root.data=v;
+  return
+ }
+ if(root.nodeType!==1||root.matches('script,style,textarea,.languages'))return;
+ for(const key of ['placeholder','title','aria-label','aria-valuetext']){
+  if(!root.hasAttribute(key))continue;
+  const v=original(root,key,root.getAttribute(key));if(v!==root.getAttribute(key))root.setAttribute(key,v);
+ }
+ for(const child of root.childNodes)localize(child);
+}
+function fitLabels(){
+ if(!document.getElementById('visual')||$('work').hidden)return;
+ for(const el of document.querySelectorAll('#visual svg text')){
+  el.removeAttribute("textLength");el.removeAttribute("lengthAdjust");if(!el.textContent.match(/[\u0b80-\u0dff]/))continue;
+  const x=+el.getAttribute('x'),limit=Math.min(488,x*2-16,1024-x*2,el.classList.contains('tiny')?218:488);
+  const width=el.getComputedTextLength();
+  if(width>limit&&limit>0){el.setAttribute('lengthAdjust','spacingAndGlyphs');el.setAttribute('textLength',limit)}
+ }
+}
+function watch(){observer.observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['placeholder','title','aria-label','aria-valuetext']})}
+const observer=new MutationObserver(changes=>{
+ observer.disconnect();
+ for(const change of changes){
+  if(change.type==='attributes')localize(change.target);
+  else for(const node of change.addedNodes)localize(node);
+ }
+ watch();fitLabels();
+});
+function switchLanguage(code){
+ lang=code;
+ try{localStorage.setItem(languageKey,lang)}catch{}
+ document.documentElement.lang=lang;
+ document.title=tr('Seeing the Invisible')+' · '+tr('Grade 10 Science');
+ observer.disconnect();
+ for(const el of document.querySelectorAll('.languages button'))el.setAttribute('aria-pressed',el.lang===lang);
+ localize(document.body);
+ for(const el of document.querySelectorAll('textarea[placeholder]'))el.placeholder=original(el,'placeholder',el.placeholder);
+ watch();fitLabels();
+}
+for(const el of document.querySelectorAll('.languages button'))el.onclick=()=>switchLanguage(el.lang);
+switchLanguage(lang);
+</script>
+</body>
+</html>
